@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261129233741"><title>يَقَظة</title>
+<meta name="build" content="20261130001112"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +249,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261129233741';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261130001112';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -487,10 +487,16 @@ function nextDue(d,ev){const dd=arguments[2],x=new Date(d+'T12:00');if(ev==='w')
 function comLast(c){if(!(c.left>0))return '';let d=c.due;for(let i=1;i<c.left;i++)d=nextDue(d,c.every,c.dd);return d}
 function comDue(until){return Object.entries(L.com||{}).filter(([,c])=>c.on!==false&&!c.arch&&c.due&&c.due<=until).sort((a,b)=>a[1].due<b[1].due?-1:1)}
 const monthEnd=(p=ym())=>{const [y,m]=p.split('-').map(Number);return dkey(new Date(y,m,0))};
-function budget(p=ym()){const out=monthSum(p,'out'),inc=monthSum(p,'in');const sal=L.set.salary||0;const base=Math.max(sal,inc);
+// المحافظ: حساب له مبلغ شهري (fill). اللي ينصرف منها مغطى بتعبئتها، فما ينحسب مرتين
+const isPocket=id=>!!(id&&L.acc[id]&&L.acc[id].fill>0&&!L.acc[id].arch);
+const pockets=()=>Object.entries(L.acc).filter(([id])=>isPocket(id)).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0));
+const fillTotal=()=>pockets().reduce((a,[,x])=>a+x.fill,0);
+function budget(p=ym()){const all=monthSum(p,'out'),inc=monthSum(p,'in');const sal=L.set.salary||0;const base=Math.max(sal,inc);
+ const out=txIn(p,'out').filter(([,x])=>!isPocket(x.acc)).reduce((a,[,x])=>a+x.h,0);
  const planned=txIn(p,'out',false).filter(([,x])=>!isPaid(x)).reduce((a,[,x])=>a+x.h,0);
- const reserved=p===ym()?comDue(monthEnd(p)).reduce((a,[,c])=>a+c.h,0):0;
- return {sal,inc,base,paid:out,planned,reserved,total:out+planned+reserved,avail:base-out-planned-reserved,pct:base?out/base*100:0}}
+ const reserved=p===ym()?comDue(monthEnd(p)).filter(([,c])=>!isPocket(c.acc)).reduce((a,[,c])=>a+c.h,0):0;
+ const fills=p===ym()?fillTotal():Object.values(L.tx).filter(x=>x.fillm===p).reduce((a,x)=>a+x.h,0);
+ return {sal,inc,base,paid:out,all,planned,reserved,fills,total:out+planned+reserved+fills,avail:base-out-planned-reserved-fills,pct:base?(out+fills)/base*100:0}}
 function finTotals(){let bank=0,shown=[];for(const [id,a] of Object.entries(L.acc)){const b=accBal(id);if(a.kind!=='inv')bank+=b;shown.push([id,b])}const na=noAccNet();const pf=portfolio();
  const invCash=Object.entries(L.acc).filter(([,a])=>a.kind==='inv').reduce((s,[id])=>s+accBal(id),0);
  return {bank:bank+na,na,inv:pf.value+invCash,total:bank+na+pf.value+invCash,pf}}

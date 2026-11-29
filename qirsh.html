@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261130004450"><title>قِرش</title>
+<meta name="build" content="20261130005800"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -213,6 +213,10 @@ a.tileapp{text-decoration:none;color:inherit}
 
 .qhd2{display:flex;align-items:flex-end;gap:12px;padding:2px 2px 8px}.qhd2>div{flex:1;display:flex;flex-direction:column;gap:2px}.qhd2 .r{flex:0 0 auto;align-items:flex-end}.qhd2 small{font-size:12.5px;color:rgba(255,255,255,.82)}.qhd2 b{font-size:15px;color:#fff}.qhd2 b .kn{font-size:28px;color:#FFE3A5}.qhd2 b small{color:rgba(255,255,255,.8)}
 .qhb{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}.qhb em{display:block;height:100%;background:#D9A441;border-radius:4px}
+
+.qhd2 .qhb{position:relative;display:flex;gap:0}.qhd2 .qhb em{flex:none}.qhd2 .qhb em.w{background:#F0A35A}.qhd2 .qhb em.x{background:#E5533F}.qhd2 .qhb s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.85;text-decoration:none}
+.qhm{font-size:12.5px;color:rgba(255,255,255,.88);margin-top:3px}.qhd2.warn .qhm{color:#FFD39A;font-weight:700}.qhd2.bad .qhm{color:#fff;font-weight:700;background:#A8322D;border-radius:7px;padding:2px 8px;align-self:flex-start}.qhd2.bad b .kn{color:#FFB4A8}
+.qhd2 .r b.kn{font-size:20px;color:#fff}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -295,7 +299,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261130004450';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261130005800';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -632,8 +636,15 @@ function payInfo(){const pd=L.set.payday||27,t=new Date();let nx=new Date(t.getF
  const dd=Math.round((new Date(dkey(nx)+'T12:00')-new Date(TODAY()+'T12:00'))/864e5);return dd===0?T('اليوم','today'):dd===1?T('بكرة','tomorrow'):dd===2?T('يومين','2 days'):dd+' '+T(dd<=10?'أيام':'يوم','days')}
 function dueName(d){if(!d)return T('بدون موعد','No date');const k=TODAY(),n=Math.round((new Date(d+'T12:00')-new Date(k+'T12:00'))/864e5);return n<0?T('متأخر','overdue'):n===0?T('اليوم','today'):n===1?T('بكرة','tomorrow'):dshort(d)}
 // ---------- الملخص ----------
-function qHeader(){const x=$('hx');if(!x)return;const b=budget(),base=Math.max(b.base,1),pd=L.set.payday||27,t=new Date();let nx=new Date(t.getFullYear(),t.getMonth(),pd);if(dkey(nx)<TODAY())nx=new Date(t.getFullYear(),t.getMonth()+1,pd);
- x.innerHTML=`<div class="qhd2"><div><small>${T('المتاح لين الراتب','Left until payday')}</small><b><span class="kn">${MN(b.avail)}</span> <small>${T('ر.س','SAR')}</small></b><i class="qhb"><em style="width:${Math.max(0,Math.min(100,b.avail/base*100))}%"></em></i></div><div class="r"><small>${T('الراتب بعد','Payday in')}</small><b>${payInfo()}</b><small>${DAYS[nx.getDay()]} ${nx.getDate()}</small></div></div>`}
+// الهيدر: دخل الشهر، ومصاريفك مقابل الراتب. بعد الراتب تحذير، وبعد حد العمولة خطر
+function salState(p){const b=budget(p),sal=L.set.salary||0,ext=L.set.extra==null?100000:L.set.extra,used=b.total;
+ return {b,sal,ext,used,lvl:!sal?'':used<=sal?'ok':used<=sal+ext?'warn':'bad',left:sal-used,over:used-sal-ext}}
+function qHeader(){const x=$('hx');if(!x)return;const st=salState(),b=st.b;
+ const cap=Math.max(st.sal+st.ext,st.used,1),w1=Math.min(st.used,st.sal)/cap*100,w2=Math.max(0,Math.min(st.used,st.sal+st.ext)-st.sal)/cap*100,w3=Math.max(0,st.used-st.sal-st.ext)/cap*100,mk=st.sal/cap*100;
+ const msg=!st.sal?T('حط راتبك من المزيد','Set your salary in More'):st.lvl==='ok'?T('باقي من راتبك','Left of your salary')+' '+MN(st.left):st.lvl==='warn'?T('من العمولة','From commission')+' '+MN(st.used-st.sal)+' '+T('من','of')+' '+MN(st.ext):T('تعديت الحد بـ','Over your limit by')+' '+MN(st.over);
+ x.innerHTML=`<div class="qhd2 ${st.lvl}"><div><small>${T('صرفت وحجزت هالشهر','Spent & set aside')}</small><b><span class="kn">${MN(st.used)}</span> <small>${st.sal?T('من راتبك','of salary')+' '+MN(st.sal):''}</small></b>
+  ${st.sal?`<i class="qhb" aria-hidden="true"><em style="width:${w1}%"></em><em class="w" style="width:${w2}%"></em><em class="x" style="width:${w3}%"></em><s style="inset-inline-start:${mk}%"></s></i>`:''}<span class="qhm">${msg}</span></div>
+  <div class="r"><small>${T('دخل هالشهر','Income this month')}</small><b class="kn">${MN(b.inc)}</b><small>${T('الراتب بعد','Payday in')} ${payInfo()}</small></div></div>`}
 let QD=null;
 function qdName(k){const t=TODAY();return k===t?T('اليوم','Today'):k===addDays(t,-1)?T('أمس','Yesterday'):dshort(k)}
 function kWins(){const has=new Set(Object.values(L.tx).filter(x=>!x.fillm).map(x=>x.date));let d=TODAY();if(!has.has(d))d=addDays(d,-1);let n=0;while(has.has(d)&&n<999){n++;d=addDays(d,-1)}
@@ -872,7 +883,7 @@ function mopen(kind,id,pre){MF={kind,id,pre:pre||{}};const s=$('sbox');const tod
   ${Object.keys(L.acc).length?`<div class="f"><label>${d.dir==='in'?T('دخلت أي حساب؟','Into which account?'):T('من أي حساب؟','From which account?')}</label>${accPick('acc',MF.x.acc)}</div>`:''}
 `}
  if(kind==='bud'){h=`<h3>${T('حد شهري لكل تصنيف','Monthly limit per category')}</h3><p class="empty">${T('اترك الخانة فاضية إذا ما تبي حد.','Leave empty for no limit.')}</p>`+catOpts('out').map(([c,x])=>`<div class="li"><div class="t"><b>${x.icon} ${esc(catName(c))}</b></div><input data-bud="${c}" inputmode="decimal" value="${L.bud[c]?L.bud[c]/100:''}" class="qin" aria-label="${esc(catName(c))}"></div>`).join('')}
- if(kind==='set'){h=`<h3>${T('الراتب','Salary')}</h3><div class="two"><div class="f"><label>${T('الراتب الشهري (ر.س)','Monthly salary')}</label><input id="m-amt" inputmode="decimal" value="${L.set.salary?L.set.salary/100:''}"></div><div class="f"><label>${T('يوم نزوله','Payday')}</label><input id="m-day" inputmode="numeric" value="${L.set.payday||''}"></div></div><p class="note">${T('الراتب يستخدم لحساب المتاح. لما ينزل سجّله كدخل عشان يدخل رصيدك.','Used for the budget. Log it as income when it arrives.')}</p>`}
+ if(kind==='set'){h=`<h3>${T('الراتب','Salary')}</h3><div class="two"><div class="f"><label>${T('الراتب الشهري (ر.س)','Monthly salary')}</label><input id="m-amt" inputmode="decimal" value="${L.set.salary?L.set.salary/100:''}"></div><div class="f"><label>${T('يوم نزوله','Payday')}</label><input id="m-day" inputmode="numeric" value="${L.set.payday||''}"></div></div><div class="f"><label>${T('تسمح لنفسك تصرف من العمولة لين','Commission you allow yourself to spend')}</label><input id="m-extra" inputmode="decimal" value="${(L.set.extra==null?100000:L.set.extra)/100}"></div>`}
  if(kind==='confirm'){h=pre.html}
  s.innerHTML=h+`<div class="msg" id="m-msg"></div><div class="acts">${kind==='confirm'?'':`${(kind==='out'||kind==='in'||kind==='tr')&&id?`<button class="sbtn bad" type="button" data-qdel="tx">🗑️ ${T('حذف','Delete')}</button>`:''}<button class="sbtn" data-close type="button">${T('إلغاء','Cancel')}</button><button class="sbtn ok" id="m-save" type="button">${T('حفظ','Save')}</button>`}</div>`;
  $('sheet').classList.remove('hidden');const f=s.querySelector('#m-amt,#m-name');if(f&&!id)setTimeout(()=>{const ae=document.activeElement;if(!ae||!s.contains(ae)||ae.tagName!=='INPUT')f.focus()},50)}
@@ -912,7 +923,7 @@ function msave(){const k=MF.kind,x=MF.x,msg=t=>{$('m-msg').textContent=t};let id
  if(k==='dpay'){const d=L.debt[x.debt];const h=toH(mval('m-amt'));if(!(h>0))return msg(T('اكتب المبلغ','Enter amount'));const t=uid();L.tx[t]={type:d.dir==='in'?'in':'out',h,date:mval('m-date')||TODAY(),desc:(d.dir==='in'?T('سداد من ','Repaid by '):T('سداد لـ ','Repaid to '))+d.name,debt:x.debt,t:Date.now()};if(x.acc)L.tx[t].acc=x.acc;
   toast(debtLeft(x.debt)<=0?T('🎉 انسدّ كامل','🎉 Settled'):T('انسجل ✓ باقي ','Saved ✓ left ')+M(debtLeft(x.debt)))}
  if(k==='bud'){document.querySelectorAll('[data-bud]').forEach(i=>{const h=i.value.trim()?toH(i.value):0;if(h>0)L.bud[i.dataset.bud]=h;else delete L.bud[i.dataset.bud]});toast(T('انحفظت الحدود ✓','Saved ✓'))}
- if(k==='set'){const h=mval('m-amt')?toH(mval('m-amt')):0;if(isNaN(h))return msg(T('اكتب الراتب صح','Bad amount'));L.set.salary=h;const d=parseInt(mval('m-day'));L.set.payday=d>=1&&d<=31?d:'';toast(T('انحفظ ✓','Saved ✓'))}
+ if(k==='set'){const h=mval('m-amt')?toH(mval('m-amt')):0;if(isNaN(h))return msg(T('اكتب الراتب صح','Bad amount'));L.set.salary=h;{const e=mval('m-extra');if(e!==''&&!isNaN(toH(e)))L.set.extra=toH(e)}const d=parseInt(mval('m-day'));L.set.payday=d>=1&&d<=31?d:'';toast(T('انحفظ ✓','Saved ✓'))}
  save();close();MF=null;render()}
 // ---- حذف آمن: يوضح الأثر ويطلب تأكيد ----
 function askDelete(kind){const id=MF.id;let txt='',opts='';

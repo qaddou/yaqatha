@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261130011057"><title>يَقَظة</title>
+<meta name="build" content="20261130012528"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +249,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261130011057';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261130012528';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -591,7 +591,7 @@ function gapsFor(D){const busy=busyFor(D).filter(b=>!b.inWork),S=SCH(),s=S.sleep
  if(s.from-15>cur+14)gs.push({from:cur,to:s.from-15});return gs}
 const HAT={fajr:'f',asr:'a',evening:'i'};
 function habDueOn(h,k){if(h.paused||k<(h.from||''))return false;if(h.t)return true;return !h.days||!h.days.length||h.days.includes(dow(k))}
-const habDone=(h,k)=>(h.log[k]||0)>=(h.x||1);
+const habDone=(h,k)=>(h.log[k]||0)>=(h.min||h.x||1);
 const wkStart=k=>addDays(k,-dow(k));
 function weekCount(h,k){let n=0;for(let x=wkStart(k);x<=k;x=addDays(x,1))if(habDone(h,x))n++;return n}
 function openFor(D){return Object.entries(L.tasks).filter(([,t])=>!t.done&&(t.rep?repDue(t,D):projOpen(t)))}
@@ -602,6 +602,7 @@ function dayPlan(D){const gs=gapsFor(D).map(g=>({...g,cur:g.from})),placed=[],un
  const isFoot=S=>S.blocks.some(b=>b.days.includes(dow(D))&&/كور/.test(b.name));
  Object.entries(L.habits).forEach(([id,h])=>{if(!h.est||!habDueOn(h,D))return;if(h.t&&(weekCount(h,D)>=h.t&&!habDone(h,D)))return;if(h.t&&isFoot(SCH())&&!habDone(h,D))return;
   const at=HAT[h.at],pb=at?busyFor(D).find(b=>b.pk===at):null;put({hab:id,h},h.est,at?(pb?pb.to:prayers(D)[at]+30):h.at==='morning'?gapsFor(D)[0]&&gapsFor(D)[0].from:null)});
+ try{if(D>=TODAY())studyFor(D).forEach(x=>{if(put({study:x},x.min,null))tm+=x.min})}catch(e){}
  const ts=openFor(D).filter(([,t])=>!(t.q===4&&!(t.due&&t.due<=D))).sort((a,b)=>rank(a[1],D)-rank(b[1],D));
  const now_=t=>!t.due||t.due<=D||(t.rep&&repDue(t,D));
  ts.filter(([,t])=>now_(t)).forEach(([id,t])=>{const e=t.est||30;if(tm+e>cap||!put({task:id,t},e,t.tm??null))un.push([id,t]);else tm+=e});

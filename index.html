@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261129180020"><title>يَقَظة</title>
+<meta name="build" content="20261129233741"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +249,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261129180020';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261129233741';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -367,6 +367,7 @@ function rowInfo(k,j){let v={};try{v=JSON.parse(j||'{}')}catch(e){}const r=k.sli
  if(r==='inv')return {t:'سهم',n:v.name||'',a:v.price||''};
  if(r==='iop')return {t:'عملية سهم',n:v.type||'',a:v.qty||'',x:v.date||''};
  if(r==='acc')return {t:'حساب',a:(v.open||0)/100,n:v.name||''};
+ if(r==='debt')return {t:v.dir==='in'?'لي عند':'علي لـ',a:(v.h||0)/100,n:v.name||'',x:v.date||''};
  if(r==='tasks')return {t:v.done?'مهمة منجزة':'مهمة',n:v.t||'',x:v.due||''};
  if(r==='habits')return {t:'عادة',n:v.name||''};
  return {t:r}}
@@ -421,7 +422,7 @@ const OLDKIND={'بنك':'cur','توفير':'sav','كاش':'cash','أخرى':'oth
 const EVERY=[['m','شهري','Monthly'],['w','أسبوعي','Weekly'],['y','سنوي','Yearly'],['once','مرة وحدة','Once']];
 const QTABS=[['sum','📊','الملخص','Overview'],['tx','🧾','الحركات','Activity'],['bud','🎯','الميزانية','Budget'],['inv','📈','الاستثمار','Invest'],['more','⚙️','المزيد','More']];
 // يجهّز البيانات: تصنيفات افتراضية + تحويل البيانات القديمة بدون ما يضيع شي
-function finPrep(L){
+function finPrep(L){L.debt=L.debt||{};
  L.set=Object.assign({salary:0,payday:27,defAcc:'',lang:'ar',tabs:QTABS.map(x=>x[0]),off:[]},L.set||{});
  if(!Object.keys(L.cat).length){for(const k of ['out','in'])DEFCATS[k].forEach(([id,a,e,ic,co],i)=>L.cat['c_'+id]={name:a,en:e,icon:ic,color:co,kind:k,parent:'',ord:i})}
  const byName={};for(const [id,c] of Object.entries(L.cat))byName[c.kind+':'+c.name]=id;
@@ -438,7 +439,9 @@ const catOf=id=>{const c=L.cat[id]||{name:T('بدون تصنيف','Uncategorized
 const catName=id=>{const c=catOf(id);return (LANG()==='en'&&c.en?c.en:c.name)};
 const catFull=id=>{const c=catOf(id);return (c.parent&&L.cat[c.parent]?catName(c.parent)+' › ':'')+catName(id)};
 const topCat=id=>{const c=L.cat[id];return c&&c.parent&&L.cat[c.parent]?c.parent:id};
-const accName=id=>id?(L.acc[id]?(L.acc[id].bank&&L.acc[id].bank!==L.acc[id].name?L.acc[id].bank+' · ':'')+L.acc[id].name:T('حساب محذوف','Deleted account')):'';
+const accName=id=>id?(L.acc[id]?(L.acc[id].parent&&L.acc[L.acc[id].parent]?L.acc[L.acc[id].parent].name+' › ':L.acc[id].bank&&L.acc[id].bank!==L.acc[id].name?L.acc[id].bank+' · ':'')+L.acc[id].name:T('حساب محذوف','Deleted account')):'';
+const accKids=id=>Object.keys(L.acc).filter(k=>L.acc[k].parent===id&&!L.acc[k].arch);
+const accSum=id=>accBal(id)+accKids(id).reduce((a,k)=>a+accBal(k),0);
 const isPaid=x=>x.paid!==false;
 function iopCash(o){const t=Math.round((o.qty||0)*(o.price||0)*100);return o.type==='buy'?-(t+(o.fee||0)):o.type==='sell'?t-(o.fee||0):o.type==='div'?(o.h||0):o.type==='fee'?-(o.fee||0):0}
 function accBal(id){const a=L.acc[id];if(!a)return 0;let b=a.open||0;
@@ -447,11 +450,13 @@ function accBal(id){const a=L.acc[id];if(!a)return 0;let b=a.open||0;
 function noAccNet(){let b=0;for(const x of Object.values(L.tx)){if(!isPaid(x)||x.acc)continue;if(x.type==='in')b+=x.h;else if(x.type==='out')b-=x.h}return b}
 const ym=(off=0,base)=>{const d=base?new Date(base+'T12:00'):new Date();d.setDate(1);d.setMonth(d.getMonth()+off);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
 const ymName=k=>{const [y,m]=k.split('-');return LANG()==='en'?new Date(+y,+m-1,1).toLocaleString('en-US',{month:'short',year:'numeric'}):MONTHS[+m-1]+' '+y};
-function txIn(p,type,paidOnly=true){return Object.entries(L.tx).filter(([,x])=>x.date&&x.date.startsWith(p)&&(!type||x.type===type)&&(!paidOnly||isPaid(x)))}
+function txIn(p,type,paidOnly=true){return Object.entries(L.tx).filter(([,x])=>x.date&&x.date.startsWith(p)&&!x.debt&&(!type||x.type===type)&&(!paidOnly||isPaid(x)))}
+// الديون: المتبقي = المبلغ ناقص اللي انسدّ
+function debtLeft(id){const d=L.debt[id];if(!d)return 0;return d.h-Object.values(L.tx).filter(x=>x.debt===id&&isPaid(x)&&!x.dopen).reduce((a,x)=>a+x.h,0)}
 function monthSum(p,type){return txIn(p,type).reduce((a,[,x])=>a+x.h,0)}
 function byCat(p){const b={};for(const [,x] of txIn(p,'out')){const c=topCat(x.cat);b[c]=(b[c]||0)+x.h}return b}
 // ---- الاستثمار: متوسط التكلفة (العمولة داخلة في التكلفة) ----
-function holding(id){const h=L.inv[id];const ops=Object.entries(L.iop||{}).filter(([,o])=>o.inv===id).sort((a,b)=>(a[1].date||'')<(b[1].date||'')?-1:(a[1].date||'')>(b[1].date||'')?1:(a[1].t||0)-(b[1].t||0));
+function holding(id,at){const h=L.inv[id];const ops=Object.entries(L.iop||{}).filter(([,o])=>o.inv===id&&(!at||(o.date||'')<=at)).sort((a,b)=>(a[1].date||'')<(b[1].date||'')?-1:(a[1].date||'')>(b[1].date||'')?1:(a[1].t||0)-(b[1].t||0));
  let qty=0,cost=0,real=0,div=0,fees=0,put=0,got=0;
  for(const [,o] of ops){const t=Math.round((o.qty||0)*(o.price||0)*100);
   if(o.type==='buy'){qty+=o.qty;cost+=t+(o.fee||0);put+=t+(o.fee||0);fees+=o.fee||0}
@@ -460,12 +465,26 @@ function holding(id){const h=L.inv[id];const ops=Object.entries(L.iop||{}).filte
   else if(o.type==='fee'){cost+=o.fee||0;fees+=o.fee||0;put+=o.fee||0}
   else if(o.type==='adj'){qty=o.qty}}
  if(Math.abs(qty)<1e-9)qty=0;if(!qty)cost=0;
- const price=h.price!=null&&h.price!==''?+h.price:null;const value=price!=null?Math.round(qty*price*100):Math.round(cost);
+ const price=at?priceAt(id,at):h.price!=null&&h.price!==''?+h.price:null;const value=price!=null?Math.round(qty*price*100):Math.round(cost);
  const unreal=value-cost,total=unreal+real+div;
- return {qty,cost:Math.round(cost),avg:qty?cost/qty/100:0,value,unreal:Math.round(unreal),real:Math.round(real),div,fees,put,got,total:Math.round(total),pct:put?total/put*100:0,price,closed:!qty&&ops.length>0,ops}}
+ return {qty,cost:Math.round(cost),avg:qty?cost/qty/100:0,value,unreal:Math.round(unreal),real:Math.round(real),div,fees,put,got,total:Math.round(total),pct:put?total/put*100:0,price,closed:!qty&&ops.length>0,ops,known:!qty||price!=null}}
 function portfolio(){let cost=0,value=0,total=0,div=0,put=0;const rows=[];for(const id of Object.keys(L.inv||{})){const h=holding(id);if(L.inv[id].arch)continue;cost+=h.cost;value+=h.value;total+=h.total;div+=h.div;put+=h.put;rows.push([id,h])}return {cost,value,total,div,put,pct:put?total/put*100:0,rows}}
+// ---- تاريخ الأسعار: كل تحديث ينحفظ بتاريخه عشان نقارن بالشهر الماضي ----
+function setPrice(id,v,d){const x=L.inv[id];if(!x)return;d=d||TODAY();x.ph=x.ph||{};if(x.pdate&&x.price!==''&&x.price!=null&&!(x.pdate in x.ph))x.ph[x.pdate]=+x.price;x.ph[d]=+v;if(!x.pdate||d>=x.pdate){x.price=+v;x.pdate=d}
+ const ks=Object.keys(x.ph).sort();if(ks.length>420)ks.slice(0,ks.length-420).forEach(k=>delete x.ph[k])}
+function priceAt(id,d){const x=L.inv[id];if(!x)return null;let bk='',b=null;const ph=x.ph||{};for(const k in ph)if(k<=d&&k>bk){bk=k;b=+ph[k]}
+ if(x.pdate&&x.pdate<=d&&x.pdate>bk&&x.price!==''&&x.price!=null)b=+x.price;return b}
+function pfAt(d){let total=0,value=0,ok=true;for(const id of Object.keys(L.inv||{})){if(L.inv[id].arch)continue;const h=holding(id,d);if(!h.known)ok=false;total+=h.total;value+=h.value}return {total,value,ok}}
+// يقارن أسهمك الحالية بسعرها قبل كذا يوم
+function invMove(days){const now=TODAY(),then=addDays(now,-days);let a=0,b=0,n=0,miss=0;const rows=[];
+ for(const id of Object.keys(L.inv||{})){if(L.inv[id].arch)continue;const h=holding(id);if(!h.qty||h.price==null)continue;const p0=priceAt(id,then);if(p0==null||!(p0>0)){miss++;continue}
+  const v1=h.qty*h.price*100,v0=h.qty*p0*100;a+=v1;b+=v0;n++;rows.push([id,(h.price/p0-1)*100,Math.round(v1-v0)])}
+ const p0=pfAt(then),p1=pfAt(now);
+ return {days,then,n,miss,diff:Math.round(a-b),pct:b?(a/b-1)*100:0,rows:rows.sort((x,y)=>y[1]-x[1]),tot0:p0.ok?Math.round(p0.total):null,tot1:Math.round(p1.total)}}
+function lastPriceDate(){let d='';for(const x of Object.values(L.inv||{}))if(!x.arch&&x.pdate&&x.pdate>d)d=x.pdate;return d}
 // ---- الالتزامات: ما تنخصم إلا لما تسجل دفعها ----
 function nextDue(d,ev){const dd=arguments[2],x=new Date(d+'T12:00');if(ev==='w'){x.setDate(x.getDate()+7);return dkey(x)}const day=dd||x.getDate();x.setDate(1);if(ev==='y')x.setFullYear(x.getFullYear()+1);else x.setMonth(x.getMonth()+1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return dkey(x)}
+function comLast(c){if(!(c.left>0))return '';let d=c.due;for(let i=1;i<c.left;i++)d=nextDue(d,c.every,c.dd);return d}
 function comDue(until){return Object.entries(L.com||{}).filter(([,c])=>c.on!==false&&!c.arch&&c.due&&c.due<=until).sort((a,b)=>a[1].due<b[1].due?-1:1)}
 const monthEnd=(p=ym())=>{const [y,m]=p.split('-').map(Number);return dkey(new Date(y,m,0))};
 function budget(p=ym()){const out=monthSum(p,'out'),inc=monthSum(p,'in');const sal=L.set.salary||0;const base=Math.max(sal,inc);

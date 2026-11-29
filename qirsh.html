@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261127145918"><title>قِرش</title>
+<meta name="build" content="20261129104150"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -237,7 +237,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261127145918';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261129104150';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -453,7 +453,7 @@ function holding(id){const h=L.inv[id];const ops=Object.entries(L.iop||{}).filte
  return {qty,cost:Math.round(cost),avg:qty?cost/qty/100:0,value,unreal:Math.round(unreal),real:Math.round(real),div,fees,put,got,total:Math.round(total),pct:put?total/put*100:0,price,closed:!qty&&ops.length>0,ops}}
 function portfolio(){let cost=0,value=0,total=0,div=0,put=0;const rows=[];for(const id of Object.keys(L.inv||{})){const h=holding(id);if(L.inv[id].arch)continue;cost+=h.cost;value+=h.value;total+=h.total;div+=h.div;put+=h.put;rows.push([id,h])}return {cost,value,total,div,put,pct:put?total/put*100:0,rows}}
 // ---- الالتزامات: ما تنخصم إلا لما تسجل دفعها ----
-function nextDue(d,ev){const x=new Date(d+'T12:00');if(ev==='w')x.setDate(x.getDate()+7);else if(ev==='y')x.setFullYear(x.getFullYear()+1);else x.setMonth(x.getMonth()+1);return dkey(x)}
+function nextDue(d,ev){const dd=arguments[2],x=new Date(d+'T12:00');if(ev==='w'){x.setDate(x.getDate()+7);return dkey(x)}const day=dd||x.getDate();x.setDate(1);if(ev==='y')x.setFullYear(x.getFullYear()+1);else x.setMonth(x.getMonth()+1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return dkey(x)}
 function comDue(until){return Object.entries(L.com||{}).filter(([,c])=>c.on!==false&&!c.arch&&c.due&&c.due<=until).sort((a,b)=>a[1].due<b[1].due?-1:1)}
 const monthEnd=(p=ym())=>{const [y,m]=p.split('-').map(Number);return dkey(new Date(y,m,0))};
 function budget(p=ym()){const out=monthSum(p,'out'),inc=monthSum(p,'in');const sal=L.set.salary||0;const base=Math.max(sal,inc);
@@ -680,7 +680,7 @@ function msave(){const k=MF.kind,x=MF.x,msg=t=>{$('m-msg').textContent=t};let id
   if(k==='tr'){if(!x.acc||!x.to)return msg(T('اختر الحسابين','Pick both accounts'));if(x.acc===x.to)return msg(T('اختر حسابين مختلفين','Pick two different accounts'));delete x.cat}
   else{x.desc=mval('m-desc');if(!x.cat)x.cat='c_'+(k==='in'?'iother':'other');if(!x.acc)delete x.acc}
   if(!id){id=uid();x.t=Date.now()}
-  if(k==='out'&&MF.rep&&!x.com){const cid=uid();L.com[cid]={name:x.desc||catName(x.cat),h:x.h,cat:x.cat,acc:x.acc||'',every:MF.rep,due:nextDue(x.date,MF.rep),on:true};x.com=cid}
+  if(k==='out'&&MF.rep&&!x.com){const cid=uid();L.com[cid]={name:x.desc||catName(x.cat),h:x.h,cat:x.cat,acc:x.acc||'',every:MF.rep,dd:+x.date.slice(8,10),due:nextDue(x.date,MF.rep),on:true};x.com=cid}
   L.tx[id]=x;
   if(k==='out'&&L.bud[topCat(x.cat)]){const s=byCat(x.date.slice(0,7))[topCat(x.cat)]||0,p=s/L.bud[topCat(x.cat)];toast(p>=1?T('⚠️ تجاوزت حد ','⚠️ Over limit: ')+catName(topCat(x.cat)):p>=.8?T('انتبه: صرفت ','Careful: ')+Math.round(p*100)+'% '+T('من حد ','of ')+catName(topCat(x.cat)):T('انحفظ ✓','Saved ✓'))}else toast(T('انحفظ ✓','Saved ✓'))}
  if(k==='acc'){x.name=mval('m-name');x.bank=mval('m-bank');if(!x.name&&!x.bank)return msg(T('اكتب اسم الحساب أو البنك','Enter a name or bank'));if(!x.name)x.name=x.bank;
@@ -728,7 +728,7 @@ function doDelete(what){const b=MF.back,id=b.id;
  if(what==='iop')delete L.iop[id];
  save();close();MF=null;render();toast(what.endsWith('arch')?T('انأرشف ✓','Archived ✓'):T('انحذف','Deleted'))}
 function payCom(id){const c=L.com[id];const tid=uid();L.tx[tid]={type:'out',h:c.h,cat:c.cat||'c_other',acc:c.acc||undefined,date:TODAY(),desc:c.name,com:id,t:Date.now()};if(!L.tx[tid].acc)delete L.tx[tid].acc;
- if(c.every==='once')c.on=false;else c.due=nextDue(c.due,c.every);
+ if(c.every==='once')c.on=false;else c.due=nextDue(c.due,c.every,c.dd);
  save();render();toast(T('انسجل الدفع ✓ ','Payment logged ✓ ')+M(c.h))}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
 // ---- الأحداث ----

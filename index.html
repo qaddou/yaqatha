@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261201194953"><title>يَقَظة</title>
+<meta name="build" content="20261201204255"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +249,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261201194953';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261201204255';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -483,12 +483,18 @@ function setPrice(id,v,d){const x=L.inv[id];if(!x)return;d=d||TODAY();x.ph=x.ph|
 function priceAt(id,d){const x=L.inv[id];if(!x)return null;let bk='',b=null;const ph=x.ph||{};for(const k in ph)if(k<=d&&k>bk){bk=k;b=+ph[k]}
  if(x.pdate&&x.pdate<=d&&x.pdate>bk&&x.price!==''&&x.price!=null)b=+x.price;return b}
 function pfAt(d){let total=0,value=0,ok=true;for(const id of Object.keys(L.inv||{})){if(L.inv[id].arch)continue;const h=holding(id,d);if(!h.known)ok=false;total+=h.total;value+=h.value}return {total,value,ok}}
-// يقارن أسهمك الحالية بسعرها قبل كذا يوم
-function invMove(days){const now=TODAY(),then=addDays(now,-days);let a=0,b=0,n=0,miss=0;const rows=[];
- for(const id of Object.keys(L.inv||{})){if(L.inv[id].arch)continue;const h=holding(id);if(!h.qty||h.price==null)continue;const p0=priceAt(id,then);if(p0==null||!(p0>0)){miss++;continue}
-  const v1=h.qty*h.price*100,v0=h.qty*p0*100;a+=v1;b+=v0;n++;rows.push([id,(h.price/p0-1)*100,Math.round(v1-v0)])}
- const p0=pfAt(then),p1=pfAt(now);
- return {days,then,n,miss,diff:Math.round(a-b),pct:b?(a/b-1)*100:0,rows:rows.sort((x,y)=>y[1]-x[1]),tot0:p0.ok?Math.round(p0.total):null,tot1:Math.round(p1.total)}}
+// يقارن أسهمك الحالية بسعرها قبل كذا يوم (أثر السعر بس، بنفس الكمية اللي معك الحين)
+const IPER=[['d','يوم','Day',1],['w','أسبوع','Week',7],['m','شهر','Month',30],['q','٣ شهور','3 months',91],['y','سنة','Year',365]];
+const iperGet=()=>{const k=load('q-iper','m');return IPER.some(p=>p[0]===k)?k:'m'};
+// «يوم» = إغلاق آخر يوم تداول قبل آخر سعر (لو اليوم سبت يقارن الخميس بالأربعاء)
+function iperThen(k){const p=IPER.find(x=>x[0]===k)||IPER[2];if(p[0]==='d'){const lp=lastPriceDate()||TODAY();return addDays(lp,-1)}return addDays(TODAY(),-p[3])}
+function invRow(id,then){const h=holding(id);if(!h.qty||h.price==null)return null;const p0=priceAt(id,then);if(p0==null||!(p0>0))return {id,h,miss:true};
+ const v1=Math.round(h.qty*h.price*100),v0=Math.round(h.qty*p0*100);return {id,h,p0,p1:h.price,v0,v1,diff:v1-v0,pct:(h.price/p0-1)*100}}
+function invMoveAt(then){let a=0,b=0,n=0,miss=0;const rows=[],all=[];
+ for(const id of Object.keys(L.inv||{})){if(L.inv[id].arch)continue;const r=invRow(id,then);if(!r)continue;all.push(r);if(r.miss){miss++;continue}a+=r.v1;b+=r.v0;n++;rows.push([id,r.pct,r.diff])}
+ return {then,n,miss,v0:b,v1:a,diff:a-b,pct:b?(a/b-1)*100:0,rows:rows.sort((x,y)=>y[1]-x[1]),all}}
+function invMove(days){const now=TODAY(),then=addDays(now,-days),r=invMoveAt(then);
+ const p0=pfAt(then),p1=pfAt(now);return Object.assign(r,{days,tot0:p0.ok?Math.round(p0.total):null,tot1:Math.round(p1.total)})}
 function lastPriceDate(){let d='';for(const x of Object.values(L.inv||{}))if(!x.arch&&x.pdate&&x.pdate>d)d=x.pdate;return d}
 // ---- الالتزامات: ما تنخصم إلا لما تسجل دفعها ----
 function nextDue(d,ev){const dd=arguments[2],x=new Date(d+'T12:00');if(ev==='w'){x.setDate(x.getDate()+7);return dkey(x)}const day=dd||x.getDate();x.setDate(1);if(ev==='y')x.setFullYear(x.getFullYear()+1);else x.setMonth(x.getMonth()+1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return dkey(x)}

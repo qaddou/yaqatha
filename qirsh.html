@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261130194416"><title>قِرش</title>
+<meta name="build" content="20261201085930"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -227,6 +227,7 @@ a.tileapp{text-decoration:none;color:inherit}
 .qh3m{display:flex;justify-content:space-between;gap:8px;font-size:12px;opacity:.82;margin-top:6px}
 .qh3d{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border-top:1px solid rgba(255,255,255,.2);margin-top:10px;padding-top:10px;font-size:13px}.qh3d div{display:flex;justify-content:space-between;gap:6px}.qh3d span{opacity:.82}.qh3d b{font-weight:600}
 :root[data-mode="night"] .a-qirsh .yh{background:#1E1B2E}
+.qhd2 .qsal{margin-top:4px;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;background:#FFE3A5;color:#5a3d00;cursor:pointer}.qhd2 .qsal:focus-visible{outline:2px solid #fff;outline-offset:2px}.qhd2 small.qsok{color:#c9f2d4;font-weight:700}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -309,7 +310,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261130194416';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261201085930';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -647,6 +648,10 @@ function payInfo(){const pd=L.set.payday||27,t=new Date();let nx=new Date(t.getF
 function dueName(d){if(!d)return T('بدون موعد','No date');const k=TODAY(),n=Math.round((new Date(d+'T12:00')-new Date(k+'T12:00'))/864e5);return n<0?T('متأخر','overdue'):n===0?T('اليوم','today'):n===1?T('بكرة','tomorrow'):dshort(d)}
 // ---------- الملخص ----------
 // الهيدر: دخل الشهر، ومصاريفك مقابل الراتب. بعد الراتب تحذير، وبعد حد العمولة خطر
+// الراتب: نزل هالشهر؟ ويوم نزوله وصل؟
+const salTx=(p=ym())=>txIn(p,'in').find(([,x])=>x.cat==='c_salary'||/راتب/.test(x.desc||x.note||''));
+const salDue=()=>{const pd=L.set.payday||27,t=new Date(TODAY()+'T12:00'),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getDate()>=Math.min(pd,last)};
+function salRecord(){if(!(L.set.salary>0))return;L.tx[uid()]={type:'in',h:L.set.salary,cat:L.cat.c_salary?'c_salary':undefined,acc:L.set.defAcc&&L.acc[L.set.defAcc]?L.set.defAcc:undefined,date:TODAY(),desc:T('الراتب','Salary'),t:Date.now()};save();render();toast(T('سجّلت الراتب ✓','Salary added ✓'))}
 function salState(p){const b=budget(p),sal=L.set.salary||0,ext=L.set.extra||0,used=b.total;
  return {b,sal,ext,used,lvl:!sal?'':used<=sal?'ok':used<=sal+ext?'warn':'bad',left:sal-used,over:used-sal-ext}}
 function qHeader(){const x=$('hx');if(!x)return;const st=salState(),b=st.b;
@@ -654,7 +659,7 @@ function qHeader(){const x=$('hx');if(!x)return;const st=salState(),b=st.b;
  const msg=!st.sal?T('حط راتبك من المزيد','Set your salary in More'):st.lvl==='ok'?T('باقي من راتبك','Left of your salary')+' '+MN(st.left):st.lvl==='warn'?T('فوق الراتب','Over salary')+' '+MN(st.used-st.sal)+' '+T('من حدك','of your limit')+' '+MN(st.ext):T('فوق الراتب','Over salary')+' '+MN(st.used-st.sal)+(st.ext?' · '+T('حدك','limit')+' '+MN(st.ext):'');
  x.innerHTML=`<div class="qhd2 ${st.lvl}"><div><small>${T('صرفت وحجزت هالشهر','Spent & set aside')}</small><b><span class="kn">${MN(st.used)}</span> <small>${st.sal?T('من راتبك','of salary')+' '+MN(st.sal):''}</small></b>
   ${st.sal?`<i class="qhb" aria-hidden="true"><em style="width:${w1}%"></em><em class="cw" style="width:${w2}%"></em><em class="cx" style="width:${w3}%"></em><s style="inset-inline-start:${mk}%"></s></i>`:''}<span class="qhm">${msg}</span></div>
-  <div class="r"><small>${T('دخل هالشهر','Income this month')}</small><b class="kn">${MN(b.inc)}</b><small>${T('الراتب بعد','Payday in')} ${payInfo()}</small></div></div>`}
+  <div class="r"><small>${T('دخل هالشهر','Income this month')}</small><b class="kn">${MN(b.inc)}</b>${!st.sal?'':salTx()?`<small class="qsok">${T('✓ نزل الراتب','✓ Salary in')}</small>`:salDue()?`<button type="button" class="qsal" data-qsal="1">${T('نزل الراتب؟ سجّله','Salary in? Add it')}</button>`:`<small>${payInfo()===T('بكرة','tomorrow')?T('الراتب ينزل بكرة','Payday tomorrow'):T('الراتب بعد','Payday in')+' '+payInfo()}</small>`}</div></div>`}
 let QD=null;
 function qdName(k){const t=TODAY();return k===t?T('اليوم','Today'):k===addDays(t,-1)?T('أمس','Yesterday'):dshort(k)}
 function kWins(){const has=new Set(Object.values(L.tx).filter(x=>!x.fillm).map(x=>x.date));let d=TODAY();if(!has.has(d))d=addDays(d,-1);let n=0;while(has.has(d)&&n<999){n++;d=addDays(d,-1)}
@@ -1014,6 +1019,7 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
  if(d.qdpay){mopen('dpay',null,{debt:d.qdpay});return}
  if(d.qauto){autoPrices(true);return}
  if(d.qfill){fillWallets();return}
+ if(d.qsal){salRecord();return}
  if(d.qmark){const x=L.tx[d.qmark];delete x.paid;x.date=TODAY();save();render();toast(T('انسجل الدفع ✓','Marked paid ✓'));return}
  if(d.qacc){QF={q:'',m:'all',cat:'',acc:d.qacc,type:''};location.hash='tx';return}
  if(d.qm){if(d.qm==='all')QF.m=QF.m==='all'?'':'all';else QF.m=ym(-(+d.qm),(QF.m&&QF.m!=='all'?QF.m:ym())+'-01');render();return}

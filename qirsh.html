@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261201085930"><title>قِرش</title>
+<meta name="build" content="20261201194953"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -310,7 +310,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261201085930';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261201194953';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -418,8 +418,15 @@ async function push(){if(!GAS||!isMain()||busy||!PEND.length)return;busy=true;co
  busy=false;if(PEND.length)setTimeout(push,30000)}
 async function pull(){if(!GAS||!isMain())return;
  try{const j=await gas('apiLifeGet',SYNC.pin,APP_KEY);if(!j||!j.ok)return authFail(j);
-  const ch=ingest(j.rows);if(ch&&window.__gen===GEN)onData();syncMsg('متزامن ✓ '+tnow(),true);if(PEND.length)push()}
+  const ch=ingest(j.rows);if(ch&&window.__gen===GEN)onData();syncMsg('متزامن ✓ '+tnow(),true);if(PEND.length)push();flushOthers()}
  catch(e){syncMsg('ما فيه نت. محفوظ بالجهاز ويرتفع لحاله.',false)}}
+// يرفع اللي تسجّل بدون نت في تطبيق ثاني (قِرش/مُفكّرة/الرئيسية) حتى لو ما فتحته
+let flushing=false;
+async function flushOthers(){if(!GAS||!isMain()||flushing)return;flushing=true;
+ for(const a of ['nafas','qirsh','mufakkira']){if(a===APP_ID)continue;const pk=a+'-pending',ik=a+'-items',P0=load(pk,[]);if(!P0.length)continue;
+  const I=load(ik,{}),rows=P0.filter(k=>I[k]).map(k=>Object.assign({d:k,u:I[k].u,j:I[k].j},rowInfo(k,I[k].j)));
+  try{const j=await gas('apiLifePost',{key:SYNC.pin,rows});if(j&&j.ok){const I2=load(ik,{});store(pk,load(pk,[]).filter(k=>!rows.some(r=>r.d===k&&(!I2[k]||I2[k].u<=r.u))))}}catch(e){break}}
+ flushing=false}
 function rowInfo(k,j){let v={};try{v=JSON.parse(j||'{}')}catch(e){}const r=k.slice(2).split(':')[0];
  if(!j)return {t:'محذوف'};
  if(r==='tx')return {t:v.type==='in'?'دخل':v.type==='tr'?'تحويل':'مصروف',a:(v.h||0)/100,n:v.desc||v.cat||'',x:v.date||''};
@@ -460,6 +467,7 @@ async function checkBuild(){if(!GAS||window.__gen!==GEN||bchk)return;const a=doc
 window.__iv.push(setInterval(()=>{if(document.visibilityState==='visible')checkBuild()},30000));
 window.__iv.push(setInterval(()=>{if(document.visibilityState==='visible')pull()},60000));
 document.addEventListener('visibilitychange',()=>{if(window.__gen!==GEN)return;if(document.visibilityState==='visible'){pull();checkBuild()}else push()});
+window.addEventListener('online',()=>{if(window.__gen!==GEN)return;push();pull()});
 setTimeout(checkBuild,4000);
 
 const LOAD=()=>finPrep(itemsTo({tx:{},acc:{},bud:{},cat:{},com:{},inv:{},iop:{},debt:{},set:{}}));let L;

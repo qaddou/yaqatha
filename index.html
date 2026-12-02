@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261202093549"><title>يَقَظة</title>
+<meta name="build" content="20261202100545"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
@@ -256,7 +256,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261202093549';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261202100545';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -694,7 +694,7 @@ const cmpY=(t,y,fmt_,goodUp)=>{if(y==null)return '';const d=t-y,f=fmt_||(v=>Stri
 function tileHtml(id){const T0=TILES[id],c=APPC[T0.app];let big='',unit='',extra='',line='',cmp='';const Y=addDays(TODAY(),-1);
  if(id==='lq'){const s=lqSum();if(s){big=s.k.toLocaleString('en-US');unit=`من ${s.tk.toLocaleString('en-US')} سعرة`;extra=bar(s.k/s.tk*100,c);line=s.k<s.tk?`باقي ${(s.tk-s.k).toLocaleString('en-US')} سعرة و${Math.max(0,s.tp-s.p)} جم بروتين`:'خلصت سعراتك اليوم'}else{big='0';unit='سعرة اليوم';line='ما سجلت أكل اليوم'}const yh=(load('yq-lqh',{})||{})[Y];if(yh)cmp=`<span class="hcmp">أمس ${yh.k.toLocaleString('en-US')} من ${yh.tk.toLocaleString('en-US')} · بروتين ${yh.p} جم</span>`}
  else if(id==='spend'){const tx=todayTx(),sum=tx.reduce((a,x)=>a+x.h,0);big=MN(sum);unit='ر.س صرفتها اليوم';line=tx.length?tx.slice(0,3).map(x=>`${esc(x.desc||catName(x.cat))} ${MN(x.h)}`).join(' · '):'ما صرفت شي اليوم';const ys=Object.values(L.tx||{}).filter(x=>x.date===Y&&x.type==='out').reduce((a,x)=>a+x.h,0);cmp=cmpY(sum,ys,MN,false)}
- else if(id==='weight'){const s=lqAny();if(s&&s.w){big=String(s.w);unit='كجم';const d=s.w7?Math.round((s.w-s.w7)*10)/10:null;line=d==null?'سجّل وزنك كل صبح وأوريك تغيّرك':d<0?`<b class="good">نزلت ${-d}</b> هالأسبوع`:d>0?`<b class="bad">زدت ${d}</b> هالأسبوع`:'ثابت هالأسبوع'}else{big='—';unit='كجم';line=''}}
+ else if(id==='weight'){const s=lqAny();const a=s&&(s.wa||s.w);if(a){big=String(Math.round(a*10)/10);unit='كجم متوسط الأسبوع';const d=s.wa&&s.wa0?Math.round((s.wa-s.wa0)*10)/10:null;line=d==null?'سجّل وزنك كل صبح وأطلع لك المتوسط':d<0?`<b class="good">↘ ${-d}</b> عن الأسبوع اللي فات`:d>0?`<b class="bad">↗ ${d}</b> عن الأسبوع اللي فات`:'→ ثابت عن الأسبوع اللي فات'}else{big='—';unit='كجم';line=''}}
  else if(id==='habits'){const k=TODAY(),hs=Object.values(L.habits||{}).filter(h=>habDueOn(h,k)),dn=hs.filter(h=>habDone(h,k));big=String(dn.length);unit=`من ${hs.length} اليوم`;extra=bar(hs.length?dn.length/hs.length*100:0,c);const left=hs.filter(h=>!habDone(h,k)).map(h=>esc(h.name));line=hs.length?(left.length?'باقي: '+left.slice(0,2).join('، '):'خلصت عاداتك اليوم'):'ما عندك عادات';const yd=Object.values(L.habits||{}).filter(h=>habDueOn(h,Y)),yn=yd.filter(h=>habDone(h,Y)).length;if(yd.length)cmp=`<span class="hcmp">أمس ${yn} من ${yd.length}</span>`}
  else if(id==='pray'){const n=prayDone(TODAY()),np=nextPrayer();big=String(n);unit='من 5 صلوات';extra=bar(n/5*100,c);line=`${np.n} ${fmt(np.at)}`;cmp=`<span class="hcmp">أمس ${prayDone(Y)} من 5</span>`}
  else if(id==='budget'){const b=budget();big=MN(b.avail);unit='ر.س متاح';line=`صرفت ${MN(monthSum(ym(),'out'))} هالشهر`}

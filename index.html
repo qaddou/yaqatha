@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261202124324"><title>يَقَظة</title>
+<meta name="build" content="20261202214032"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
@@ -256,7 +256,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261202124324';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261202214032';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -528,6 +528,14 @@ function money(){const p=ym();const t=finTotals();return {inc:monthSum(p,'in'),o
 
 // ===== المساعد: يفهم الجمل ويجاوب من بياناتك فقط (قواعد ثابتة، مو ذكاء اصطناعي) =====
 const BANKAL=[['snb','الاهلي','الاهلي السعودي','snb','ncb'],['rajhi','الراجحي','rajhi'],['inma','الانماء','alinma','inma'],['riyad','الرياض','riyad'],['d360','d360','دي360','دي 360'],['stc','stc','اس تي سي','stc bank','stcpay','stc pay'],['cash','كاش','نقد','نقدي','cash','الكاش'],['bilad','البلاد','bilad'],['sab','ساب','الاول','sab'],['anb','العربي','anb'],['fransi','الفرنسي','fransi'],['jazira','الجزيره','jazira']];
+const BCOL={snb:'#00875A',rajhi:'#25408F',inma:'#8C5A2B',riyad:'#0067B1',d360:'#2B2D42',stc:'#4F008C',cash:'#5E7D2B',bilad:'#D9822B',sab:'#D7262E',anb:'#0E7C86',fransi:'#4C8C2B',jazira:'#A8791B'};
+const ACOLS=['#00875A','#25408F','#4F008C','#D7262E','#D9822B','#0E7C86','#8C5A2B','#C2185B','#2B2D42','#6D7F2B','#0067B1','#A8791B'];
+function bankKey(a){const s=qn((a.bank||'')+' '+(a.name||''));for(const g of BANKAL)if(g.slice(1).some(w=>s.includes(qn(w))))return g[0];return ''}
+function accCols(){const m={},used=new Set();const tops=Object.entries(L.acc).filter(([,a])=>!a.parent||!L.acc[a.parent]).sort((x,y)=>(x[1].arch?1:0)-(y[1].arch?1:0)||(x[1].ord||0)-(y[1].ord||0));
+ for(const [id,a] of tops)if(a.col){m[id]=a.col;used.add(a.col.toLowerCase())}
+ for(const [id,a] of tops){if(m[id])continue;const b=BCOL[bankKey(a)];m[id]=b&&!used.has(b.toLowerCase())?b:(ACOLS.find(c=>!used.has(c.toLowerCase()))||ACOLS[0]);used.add(m[id].toLowerCase())}
+ return m}
+function accCol(id){const a=L.acc[id];if(!a)return '#8A8F98';if(a.col)return a.col;if(a.parent&&L.acc[a.parent])return accCol(a.parent);return accCols()[id]||'#8A8F98'}
 const CATKW={fuel:['بنزين','وقود','محطه','ديزل'],rest:['غدا','غداء','عشا','عشاء','فطور','مطعم','قهوه','كوفي','شاورما','برجر','بيتزا','هرفي','البيك','ماكدونالدز','كرك','ستاربكس','دانكن','وجبه'],food:['مقاضي','بقاله','سوبرماركت','خضار','لحم','دجاج','تموينات','لولو','الدانوب','بنده','العثيم','كارفور','معكرونه','رز'],uni:['جامعه','رسوم','كتب','دراسه','كورس'],bills:['كهربا','كهرباء','مويه','فاتوره','فواتير','غاز'],net:['نت','انترنت','باقه','جوال','موبايلي','زين'],car:['سياره','زيت','غسيل','تامين','صيانه','كفرات','ميكانيكي','تقويم','مخالفه','ورشه'],shop:['ملابس','تسوق','امازون','نون','شي ان','جزمه','ثلاجه','سخانه','جهاز','شنطه','عطر'],health:['صيدليه','دوا','دواء','مستشفى','دكتور','اسنان','تحاليل','نظاره'],fun:['العاب','سينما','ترفيه','بلايستيشن','ستيم','نزهه','ملاهي'],subs:['اشتراك','نتفلكس','شاهد','سبوتيفاي','يوتيوب','icloud','chatgpt','claude','تابي','تمارا'],sadaqa:['صدقه','زكاه','تبرع'],travel:['سفر','طيران','تذكره','فندق','جواز'],family:['اهلي','الوالده','الوالد','امي','ابوي','اخوي','العائله','كوثر','عيدي'],salary:['راتب','الراتب'],bonus:['مكافاه','بونص'],invinc:['توزيعات','ارباح'],extra:['دخل اضافي','شغل حر','فريلانس']};
 function accFind(t){const s=' '+qn(t)+' ';const acc=Object.entries(L.acc).filter(([,a])=>!a.arch);let best=null,bl=0;
  for(const [id,a] of acc){for(const nm of [a.name,a.bank].filter(Boolean)){const n=qn(nm);if(n.length>=2&&s.includes(n)&&n.length>bl){best=id;bl=n.length}}}
@@ -551,7 +559,7 @@ function finParse(text){const s=qn(text);if(!s)return null;
  const r={type,h,date:dateFind(text),paid:!/ما دفعت|ما سددت|لسا ما|باقي ادفع|بدفع|بسدد/.test(s)};
  if(type==='tr'){const tm=s.match(/\s(?:الي\s|الى\s|لحساب|للحساب|ل(?=\S))\s*(?:حساب\s*)?(.+)$/),fm=s.match(/\sمن\s+(?:حساب\s+)?(.+?)(?=\s(?:الي|الى|لحساب|ل\S)|$)/);
   r.to=tm?accFind(tm[1]):null;r.acc=fm?accFind(fm[1]):null;if(!r.acc)r.acc=L.set.defAcc&&L.set.defAcc!==r.to?L.set.defAcc:Object.keys(L.acc).find(id=>id!==r.to&&!L.acc[id].arch)||null}
- else{const fm=s.match(/(?:من|ب|في|على)\s*(?:حساب\s+)?([a-z0-9\u0600-\u06ff]+(?:\s+[a-z0-9]+)?)/g);let a=null;if(fm)for(const x of fm){a=accFind(x);if(a)break}r.acc=a||L.set.defAcc||'';
+ else{const fm=s.match(/(?:من|ب|في|على)\s*(?:حساب\s+)?([a-z0-9\u0600-\u06ff]+(?:\s+[a-z0-9]+)?)/g);let a=null;if(fm)for(const x of fm){a=accFind(x);if(a)break}r.acc=a||L.set.defAcc||'';r.accGuess=!a&&!!r.acc;
   r.cat=catFind(text,type==='in'?'in':'out')||(type!=='in'&&window.yqIsFood&&yqIsFood(text)&&L.cat.c_rest?'c_rest':'')||('c_'+(type==='in'?'iother':'other'))}
  let d=' '+String(text)+' ';d=d.replace(/\s(\d[\d,٬.٫]*|[٠-٩][٠-٩,٬.٫]*)\s*(الف|ألف)?\s*(ريال|ر\.س|ر س|sar)?(?=\s)/i,' ').replace(/ريال|ر\.س|sar/gi,' ');
  d=d.replace(/^\s*(انا\s+|اليوم\s+|امس\s+|أمس\s+)?(دفعت|اشتريت|صرفت|حطيت|سددت|حولت|استلمت|جاني|نزل|وصلني|شريت)\s*/,' ');

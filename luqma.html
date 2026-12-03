@@ -2503,7 +2503,7 @@ function slSave(){const {k,yk}=SLP,d=slDur();const r=rec(k);r.slp={s:SLP.s,w:SLP
  if(SLP.water){const y=rec(yk);if(!(y.wl||[]).length||y.wqa){y.wl=[SLW[SLP.water][0]];y.wqa=1}y.wq=SLP.water;LOG[yk]=y;touch(yk)}
  SLP.done=true;slRender();buzz(15);setTimeout(()=>{slClose();renderToday();setTimeout(nudgeCheck,600)},1300)}
 function slCheck(){try{if((navigator.webdriver&&!localStorage.getItem('sl-test'))||$('slpop')||$('nudge')||QL)return;let kd=false;try{kd=KID()}catch(e){}if(kd)return;
- const t=new Date(),k=key(t);if(t.getHours()<4||(LOG[k]&&LOG[k].slp)||sessionStorage.getItem('sl-later')===k)return;
+ const t=new Date(),k=key(t);if((t.getHours()<4&&localStorage.getItem('sl-test')!=='any')||(LOG[k]&&LOG[k].slp)||sessionStorage.getItem('sl-later')===k)return;
  let sh={};try{sh=JSON.parse(localStorage.getItem('sl-shown')||'{}')}catch(e){}if(sh.k===k&&sh.n>=2)return;
  localStorage.setItem('sl-shown',JSON.stringify({k,n:sh.k===k?sh.n+1:1}));slOpen(k)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-slst],[data-slc],[data-slnap],[data-slsave],[data-sllater],[data-slopen]');if(!b)return;e.stopPropagation();const d=b.dataset;

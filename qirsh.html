@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261203200329"><title>قِرش</title>
+<meta name="build" content="20261203202947"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
@@ -339,7 +339,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261203200329';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261203202947';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -409,7 +409,7 @@ const isMain=()=>SYNC.who==='main'&&!!SYNC.pin;
 let URL0=load('nafas-url','');
 const PAGE={'':'./',home:'./',luqma:'luqma.html',qirsh:'qirsh.html',mufakkira:'mufakkira.html'};
 function appUrl(app){if(SITE)return PAGE[app||'']||'./';return URL0?URL0+(app?'?app='+app:''):'#'}
-function linkAll(){document.querySelectorAll('a[data-go]').forEach(a=>{a.href=appUrl(a.dataset.go);if(!SITE)a.target='_top'});document.querySelectorAll('a[data-goqa]').forEach(a=>{a.href=appUrl('mufakkira')+(SITE?'#qa':'#')})}
+function linkAll(){document.querySelectorAll('a[data-go]').forEach(a=>{a.href=appUrl(a.dataset.go)+(SITE&&a.dataset.hash?'#'+a.dataset.hash:'');if(!SITE)a.target='_top'});document.querySelectorAll('a[data-goqa]').forEach(a=>{a.href=appUrl('mufakkira')+(SITE?'#qa':'#')})}
 // داخل غلاف الجوال القديم: الأزرار تطلب من الغلاف يفتح البرنامج
 let SHELL=false;
 if(INGAS&&google.script.url)google.script.url.getLocation(l=>{SHELL=!!(l&&l.parameter&&l.parameter.shell==='1')});

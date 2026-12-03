@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261203200329"><title>يَقَظة</title>
+<meta name="build" content="20261203202947"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
@@ -168,6 +168,19 @@ a.tileapp{text-decoration:none;color:inherit}
 .hrow .tx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .a-home #sync{display:none}
 .htile .hcmp{display:block;font-size:12px;color:var(--muted);margin-top:4px;padding-top:6px;border-top:1px dashed var(--line)}.htile .hcmp .good{color:var(--good)}.htile .hcmp .bad{color:var(--bad)}
+.hlite{display:flex;flex-direction:column;gap:12px}
+.hnudge{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid #F6E3B8;border-radius:16px;padding:12px 14px;color:inherit;text-decoration:none;min-height:56px}
+.hnudge>svg{flex:none;color:#7A5310}
+.hnudge>span{display:flex;flex-direction:column;min-width:0}.hnudge b{font-size:15px}.hnudge small{font-size:12.5px;color:var(--muted)}
+.hnudge em{font-style:normal;margin-inline-start:auto;background:var(--gold);color:var(--goldink,#1E1B2E);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;flex:none}
+:root[data-mode="night"] .hnudge{border-color:#4A3D22}:root[data-mode="night"] .hnudge>svg{color:#E9C98F}
+.htile.hwide,.htile.hrowq{min-height:0;border-radius:20px;padding:14px 16px;gap:8px}
+.htile .hn{display:flex;align-items:baseline;gap:6px}.htile .hn b{font-size:15px}.htile .hn small{margin-inline-start:auto;font-size:12.5px;font-weight:400;color:var(--muted)}
+.hcols{display:flex;gap:16px}.hlc{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.hlc .hv b,.hrowq .hv b{font-size:26px}.hlc .hbar{height:7px}
+.hl2{font-size:13px}
+.htile.hrowq{flex-direction:row;align-items:center}.hrowq .hn{flex-direction:column;align-items:flex-start;gap:0}.hrowq .hn small{margin:0}
+.hrowq .hv{margin-inline-start:auto;flex-wrap:nowrap}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -256,7 +269,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261203200329';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261203202947';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -326,7 +339,7 @@ const isMain=()=>SYNC.who==='main'&&!!SYNC.pin;
 let URL0=load('nafas-url','');
 const PAGE={'':'./',home:'./',luqma:'luqma.html',qirsh:'qirsh.html',mufakkira:'mufakkira.html'};
 function appUrl(app){if(SITE)return PAGE[app||'']||'./';return URL0?URL0+(app?'?app='+app:''):'#'}
-function linkAll(){document.querySelectorAll('a[data-go]').forEach(a=>{a.href=appUrl(a.dataset.go);if(!SITE)a.target='_top'});document.querySelectorAll('a[data-goqa]').forEach(a=>{a.href=appUrl('mufakkira')+(SITE?'#qa':'#')})}
+function linkAll(){document.querySelectorAll('a[data-go]').forEach(a=>{a.href=appUrl(a.dataset.go)+(SITE&&a.dataset.hash?'#'+a.dataset.hash:'');if(!SITE)a.target='_top'});document.querySelectorAll('a[data-goqa]').forEach(a=>{a.href=appUrl('mufakkira')+(SITE?'#qa':'#')})}
 // داخل غلاف الجوال القديم: الأزرار تطلب من الغلاف يفتح البرنامج
 let SHELL=false;
 if(INGAS&&google.script.url)google.script.url.getLocation(l=>{SHELL=!!(l&&l.parameter&&l.parameter.shell==='1')});
@@ -694,8 +707,9 @@ const APPN={luqma:'لُقمة',qirsh:'قِرش',mufakkira:'مُفكّرة'};
 const TILES={
  lq:{n:'لُقمة',app:'luqma'},spend:{n:'قِرش',app:'qirsh'},weight:{n:'وزنك',app:'luqma'},habits:{n:'عاداتك',app:'mufakkira'},
  pray:{n:'صلاتك',app:'mufakkira'},budget:{n:'الميزانية',app:'qirsh'},tasks:{n:'مهامك',app:'mufakkira'}};
-const TDEF=['lq','spend','weight','habits'];
-const tilesOn=()=>{const t=load('yq-tiles',null);return Array.isArray(t)&&t.length?t.filter(x=>TILES[x]).slice(0,4):TDEF};
+const TDEF=['lq','spend'];
+// نسخة 2: الرئيسية الخفيفة (لُقمة + قِرش بس). الاختيار القديم ما يرجع إلا لو اخترت من جديد
+const tilesOn=()=>{const t=load('yq-tiles2',null);return Array.isArray(t)&&t.length?t.filter(x=>TILES[x]).slice(0,4):TDEF};
 const lqSum=()=>{const s=load('yq-lq',null);return s&&s.d===TODAY()?s:null};
 const lqAny=()=>load('yq-lq',null);
 function nextPrayer(){const k=TODAY(),P=prayers(k),nm=nowMin();for(const [x,n] of PR){if(P[x]>nm)return {n,at:P[x],left:P[x]-nm}}const t=prayers(addDays(k,1));return {n:'الفجر',at:t.f,left:t.f+1440-nm,tom:1}}
@@ -711,6 +725,16 @@ function remRows(){const rows=[],k=TODAY();
  return rows.slice(0,4)}
 // مقارنة بأمس تحت كل مربع: «أمس X» والفرق (أخضر إذا أحسن)
 const cmpY=(t,y,fmt_,goodUp)=>{if(y==null)return '';const d=t-y,f=fmt_||(v=>String(v));if(!d)return `<span class="hcmp">أمس ${f(y)} · نفس أمس</span>`;const good=goodUp?d>0:d<0;return `<span class="hcmp">أمس ${f(y)} · <b class="${good?'good':'bad'}">${d>0?'↑':'↓'} ${f(Math.abs(d))}</b></span>`};
+function wideLq(){const c=APPC.luqma,s=lqSum(),yh=(load('yq-lqh',{})||{})[addDays(TODAY(),-1)],N=v=>Number(v||0).toLocaleString('en-US');
+ const col=(v,of,u,pct,cl,rest)=>`<div class="hlc"><span class="hv"><b>${v}</b><small>/ ${of} ${u}</small></span>${bar(pct,cl)}<span class="hl2">${rest}</span></div>`;
+ const k=s?s.k:0,tk=s?s.tk:0,p=s?s.p:0,tp=s?s.tp:0;
+ return `<a class="htile hwide" data-go="luqma"><span class="hn"><b style="color:${c}">لُقمة</b>${yh?`<small>أمس ${N(yh.k)}</small>`:''}</span>${s?`<div class="hcols">${col(N(k),N(tk),'سعرة',k/tk*100,c,k<=tk?'باقي '+N(tk-k):'زدت '+N(k-tk))}${col(p,tp,'جم بروتين',p/tp*100,'var(--gold)',p>=tp?'كملت البروتين':'باقي '+(tp-p)+' جم')}</div>`:'<span class="hl2">ما سجلت أكل اليوم. خطتك جاهزة</span>'}</a>`}
+function rowQ(){const c=APPC.qirsh,Y=addDays(TODAY(),-1),sum=todayTx().reduce((a,x)=>a+x.h,0),ys=Object.values(L.tx||{}).filter(x=>x.date===Y&&x.type==='out').reduce((a,x)=>a+x.h,0);
+ return `<a class="htile hrowq" data-go="qirsh"><span class="hn"><b style="color:${c}">قِرش</b><small>أمس ${MN(ys)}</small></span><span class="hv"><b>${MN(sum)}</b><small>ر.س صرفتها اليوم</small></span></a>`}
+function nudges(){const s=lqSum(),out=[];
+ if(!s||!s.sl){const h=new Date().getHours();if(h>=4)out.push(`<a class="hnudge" data-go="luqma" data-hash="sleep">${HI('M20 14a8 8 0 1 1-10-10a7 7 0 0 0 10 10z')}<span><b>سجّل نومك</b><small>متى نمت وصحيت، وكم شربت ماي أمس</small></span><em>سجّل</em></a>`)}
+ if(s&&s.wd)out.push(`<a class="hnudge" data-go="luqma" data-hash="body">${HI('M5 7h14l-1.5 12h-11zM9 7a3 3 0 0 1 6 0')}<span><b>اليوم يوم وزن</b><small>يطلع لك بس يوم الوزن</small></span><em>سجّله</em></a>`);
+ return out.join('')}
 function tileHtml(id){const T0=TILES[id],c=APPC[T0.app];let big='',unit='',extra='',line='',cmp='';const Y=addDays(TODAY(),-1);
  if(id==='lq'){const s=lqSum();if(s){big=s.k.toLocaleString('en-US');unit=`من ${s.tk.toLocaleString('en-US')} سعرة`;extra=bar(s.k/s.tk*100,c);line=s.k<s.tk?`باقي ${(s.tk-s.k).toLocaleString('en-US')} سعرة و${Math.max(0,s.tp-s.p)} جم بروتين`:'خلصت سعراتك اليوم'}else{big='0';unit='سعرة اليوم';line='ما سجلت أكل اليوم'}const yh=(load('yq-lqh',{})||{})[Y];if(yh)cmp=`<span class="hcmp">أمس ${yh.k.toLocaleString('en-US')} من ${yh.tk.toLocaleString('en-US')} · بروتين ${yh.p} جم</span>`}
  else if(id==='spend'){const tx=todayTx(),sum=tx.reduce((a,x)=>a+x.h,0);big=MN(sum);unit='ر.س صرفتها اليوم';line=tx.length?tx.slice(0,3).map(x=>`${esc(x.desc||catName(x.cat))} ${MN(x.h)}`).join(' · '):'ما صرفت شي اليوم';const ys=Object.values(L.tx||{}).filter(x=>x.date===Y&&x.type==='out').reduce((a,x)=>a+x.h,0);cmp=cmpY(sum,ys,MN,false)}
@@ -727,12 +751,11 @@ function homeHeader(){const h=new Date().getHours(),np=nextPrayer(),k=TODAY(),pd
  x.innerHTML=`<span class="hdate">${dshort(k)} · ${now}</span>
  <a class="hpray" data-go="mufakkira">${HI('M20 14a8 8 0 1 1-10-10a7 7 0 0 0 10 10z')}<span><b>${np.n} ${fmt(np.at)}</b> · ${leftTxt(np.left)}</span><span class="dots" aria-label="صليت ${prayDone(k)} من 5">${PR.map(([p])=>`<i class="${pd[p]?'on':''}"></i>`).join('')}</span></a>`}
 function viewHome(){homeHeader();
- const rows=remRows();
- return `<section class="w hrem"><div class="hh"><h2>باقي عليك اليوم</h2><small>${rows.length?rows.length+(rows.length>2?' أشياء':rows.length===2?' شيئين':' شي'):''}</small></div>
- ${rows.length?rows.map(r=>`<a class="hrow" data-go="${r.app}"><i style="background:${APPC[r.app]}"></i><span class="tx"><span>${esc(r.t)}</span><small>${APPN[r.app]} · ${esc(r.s)}</small></span>${CHEV}</a>`).join(''):'<p class="empty">ما عليك شي الحين.</p>'}</section>
- <div class="htiles">${tilesOn().map(tileHtml).join('')}</div>
+ const on=tilesOn(),rest=on.filter(x=>x!=='lq'&&x!=='spend');
+ return `<div class="hlite">${nudges()}${on.includes('lq')?wideLq():''}${on.includes('spend')?rowQ():''}</div>
+ ${rest.length?`<div class="htiles">${rest.map(tileHtml).join('')}</div>`:''}
  <button class="hedit" type="button" data-tiles="1">${HI('M4 20h4L19 9l-4-4L4 16zM14 6l4 4')}غيّر المربعات</button>`}
-function tilesSheet(){const on=tilesOn();$('sbox').innerHTML=`<h3>اختر مربعاتك</h3><p class="empty">اختر 4 تطلع لك بالرئيسية</p>
+function tilesSheet(){const on=tilesOn();$('sbox').innerHTML=`<h3>اختر مربعاتك</h3><p class="empty">لُقمة وقِرش تكفي، والباقي لو تبيه (4 بالكثير)</p>
  <div class="hpick">${Object.entries(TILES).map(([id,t])=>`<button type="button" data-tpick="${id}" class="${on.includes(id)?'on':''}"><i style="background:${APPC[t.app]}"></i>${t.n}</button>`).join('')}</div>
  <div class="acts"><button class="sbtn ok" type="button" data-tsave="1">حفظ</button><button class="sbtn" type="button" data-close>إلغاء</button></div>`;$('sheet').classList.remove('hidden')}
 function acctSheet(){$('sbox').innerHTML=`<h3>حسابك</h3>
@@ -747,7 +770,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='mode2'){setMode(document.documentElement.dataset.mode==='night'?'day':'night');$('sheet').classList.add('hidden');return}
  if(b.id==='refresh2'){$('sheet').classList.add('hidden');Promise.all([push(),pull()]).then(()=>{render();toast('تمت المزامنة')});return}
  if(b.dataset.tpick){const on=[...document.querySelectorAll('[data-tpick].on')];if(!b.classList.contains('on')&&on.length>=4){toast('اختر 4 بس. شيل واحد أول');return}b.classList.toggle('on');return}
- if(b.dataset.tsave){const sel=[...document.querySelectorAll('[data-tpick].on')].map(x=>x.dataset.tpick);if(!sel.length){toast('اختر مربع واحد على الأقل');return}store('yq-tiles',sel);$('sheet').classList.add('hidden');render();toast('تم');return}
+ if(b.dataset.tsave){const sel=[...document.querySelectorAll('[data-tpick].on')].map(x=>x.dataset.tpick);if(!sel.length){toast('اختر مربع واحد على الأقل');return}store('yq-tiles2',sel);$('sheet').classList.add('hidden');render();toast('تم');return}
 },true);
 window.__iv.push(setInterval(()=>{if(document.visibilityState==='visible'&&L)try{homeHeader()}catch(e){}},60000));
 // ===== sheets (forms) =====

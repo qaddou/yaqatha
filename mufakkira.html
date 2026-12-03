@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261203200329"><title>مُفكّرة</title>
+<meta name="build" content="20261203202947"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
@@ -519,7 +519,7 @@ svg.yi{width:1.1em;height:1.1em;vertical-align:-0.18em;display:inline-block;flex
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261203200329';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261203202947';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['study',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7\"/></svg>",'المذاكرة'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات'],['proj',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19l4-1 9-9a3 3 0 0 0-4-4l-9 9zM14 6l4 4\"/></svg>",'المشاريع']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -589,7 +589,7 @@ const isMain=()=>SYNC.who==='main'&&!!SYNC.pin;
 let URL0=load('nafas-url','');
 const PAGE={'':'./',home:'./',luqma:'luqma.html',qirsh:'qirsh.html',mufakkira:'mufakkira.html'};
 function appUrl(app){if(SITE)return PAGE[app||'']||'./';return URL0?URL0+(app?'?app='+app:''):'#'}
-function linkAll(){document.querySelectorAll('a[data-go]').forEach(a=>{a.href=appUrl(a.dataset.go);if(!SITE)a.target='_top'});document.querySelectorAll('a[data-goqa]').forEach(a=>{a.href=appUrl('mufakkira')+(SITE?'#qa':'#')})}
+function linkAll(){document.querySelectorAll('a[data-go]').forEach(a=>{a.href=appUrl(a.dataset.go)+(SITE&&a.dataset.hash?'#'+a.dataset.hash:'');if(!SITE)a.target='_top'});document.querySelectorAll('a[data-goqa]').forEach(a=>{a.href=appUrl('mufakkira')+(SITE?'#qa':'#')})}
 // داخل غلاف الجوال القديم: الأزرار تطلب من الغلاف يفتح البرنامج
 let SHELL=false;
 if(INGAS&&google.script.url)google.script.url.getLocation(l=>{SHELL=!!(l&&l.parameter&&l.parameter.shell==='1')});
@@ -1197,6 +1197,14 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
  if(d.htsave){e.stopImmediatePropagation();const [id,k]=d.htsave.split('|');const h=L.habits[id];h.log[k]=Math.max(2,+$('ht-m').value);$('sheet').classList.add('hidden');save();render();habCheer(id,k);if(!habDone(h,k))toast('انسجل');return}
  if(d.htdel){e.stopImmediatePropagation();const [id,k]=d.htdel.split('|');delete L.habits[id].log[k];$('sheet').classList.add('hidden');save();render();return}
 },true);
+// عادات النوم والصحيان: تتعبى من سؤال الصبح في لُقمة (بس الأيام الفاضية، ما نغيّر شي سجلته هنا)
+function slImport(){try{if(typeof APP_ID==='undefined'||APP_ID!=='mufakkira'||!L||!L.habits)return;const F=JSON.parse(localStorage.getItem('fit-log')||'{}');
+ const hs=Object.values(L.habits),sl=hs.find(h=>h.kind==='sleep'),wk=hs.find(h=>h.kind==='wake');if(!sl&&!wk)return;const from=addDays(TODAY(),-30);let ch=false;
+ for(const [k,r] of Object.entries(F)){if(!r||!r.slp||k<from||k>TODAY())continue;const nk=addDays(k,-1);
+  if(sl){sl.log=sl.log||{};if(sl.log[nk]==null){sl.log[nk]=Math.max(2,r.slp.s);ch=true}}
+  if(wk){wk.log=wk.log||{};if(wk.log[k]==null){wk.log[k]=Math.max(2,r.slp.w);ch=true}}}
+ if(ch){save();if(typeof render==='function')render()}}catch(e){}}
+if(typeof APP_ID!=='undefined'&&APP_ID==='mufakkira'){addEventListener('load',()=>setTimeout(slImport,800));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(slImport,900)})}
 // ----- مُفكّرة (شكل ج: خط اليوم) -----
 const MI={mosque:'M4 20h16M6 20v-7h12v7M12 4c-3 2-4 4-4 6h8c0-2-1-4-4-6z',cut:'M6 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4M6 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4M8 7l12 10M8 17L20 7',car:'M5 16h14M6 16l1.5-5h9L18 16M7 16v2M17 16v2M4 13h16',rocket:'M5 19l4-1 9-9a3 3 0 0 0-4-4l-9 9zM14 6l4 4',rep:'M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5',grad:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',work:'M4 8h16v11H4zM9 8V5h6v3',me:'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 20c1-4 4-6 8-6s7 2 8 6',heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',gym:'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10',coin:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9 9h4.5a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3H15',home:'M4 11l8-7 8 7v9H4z',book:'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z',up:'M4 19h16M7 15l4-4 3 3 5-6',dot:'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',fire:'M12 21c4 0 7-3 7-7 0-5-5-7-5-11-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 8 0 4 3 7 7 7z'};
 const MCAT={'العبادة':['#B9A7F2','mosque'],'العناية الشخصية':['#F6B38E','cut'],'البيت':['#7FD8B4','home'],'السيارة':['#F2D27A','car'],'المشاريع':['#F6B38E','rocket'],'الجامعة':['#8EC7F2','grad'],'العمل':['#8EC7F2','work'],'شخصي':['#B9A7F2','me'],'الصحة':['#FFB4A8','heart'],'اللياقة':['#7FD8B4','gym'],'المال':['#F2D27A','coin'],'العائلة':['#F6B38E','home'],'التعلم':['#B9A7F2','book'],'المسار المهني':['#8EC7F2','up'],'أخرى':['#C9D3DA','dot']};

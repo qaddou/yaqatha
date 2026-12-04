@@ -839,6 +839,44 @@ button.lqr{cursor:pointer;min-height:52px}
 #lqhbars>div>span:first-child .lqbn{margin:0;flex:none}
 #lqhbars>div>b{justify-self:auto;align-self:flex-start;font-size:20px;line-height:1.15}
 #lqhbars i{margin-top:2px}
+.stline{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:8px 10px 8px 12px;margin:4px 0 10px}
+.stline .trk-ic{margin:0}.stline b{font-size:15px}
+.stline button,.slmini button{margin-inline-start:auto;border-radius:12px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.stline button{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.stpanel{display:flex;flex-direction:column;gap:8px;margin:-2px 0 12px;padding:10px;border-radius:14px;border:1.5px solid var(--line)}
+.stpanel #stgoal{font-size:12.5px;color:var(--muted)}.stpanel .opts{margin:0}.stpanel .qrow{margin:0}
+.wtiles{display:flex;gap:10px}
+.wtile{flex:1;min-width:0;background:var(--soft);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.wth{display:flex;align-items:center;gap:6px;min-height:28px}.wth>span{font-size:13.5px;color:var(--muted)}.wth>small{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.wth .sbtn{margin-inline-start:auto;padding:3px 10px;min-height:28px;font-size:12px;border-radius:999px}
+.wtn{display:flex;align-items:baseline;gap:4px}.wtn output{font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.wtn small{font-size:13px;color:var(--muted)}
+.wtq{display:flex;align-items:center;gap:6px}
+.wtq button{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wtq input{flex:1;min-width:0;width:auto!important;text-align:center;font:inherit;font-size:14px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.wtfoot{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.gymc .gh{display:flex;align-items:center}.gymc .gh h2{margin:0}.gymc .gh small{margin-inline-start:auto;font-size:12px;color:var(--muted);background:var(--soft);border-radius:999px;padding:2px 9px}
+.gmsg{margin:10px 0 0;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;background:var(--soft)}
+.gmsg.bad{background:#F7E3E0;color:#7A231F}.gmsg.good{background:#E6EEDD;color:#2F4720}
+:root[data-mode="night"] .gmsg.bad{background:#3A2422;color:#F1C2BC}:root[data-mode="night"] .gmsg.good{background:#26331C;color:#C9DDB3}
+.gact{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.gact small{font-size:12.5px;color:var(--muted)}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px}
+.ggrid>div{display:flex;flex-direction:column;gap:4px}.ggrid span{display:flex;font-size:13px}.ggrid span b{font-weight:500}.ggrid span em{margin-inline-start:auto;font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
+.ggrid .low span b,.ggrid .low span em{color:#A8322D}:root[data-mode="night"] .ggrid .low span b,:root[data-mode="night"] .ggrid .low span em{color:#F08C84}
+.ggrid i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ggrid i u{display:block;height:100%;background:#3F5A2A;border-radius:3px}
+:root[data-mode="night"] .ggrid i u{background:#7FA35C}
+.gnote{display:block;margin-top:10px;font-size:12px;color:var(--muted)}.linkbtn{background:none;border:0;padding:0;font:inherit;color:#A8322D;text-decoration:underline;cursor:pointer}
+.ckh small{font-size:12px;color:var(--muted);background:var(--soft);border-radius:999px;padding:2px 9px}
+.ckn{display:flex;align-items:flex-end;margin-top:8px}.ckn>div{display:flex;flex-direction:column}.ckn>div+div{margin-inline-start:auto;align-items:flex-end}
+.ckn small,.ckc small{font-size:12.5px;color:var(--muted)}.ckn b{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.ckn b.g,.ckc b.g{color:#3F5A2A}
+:root[data-mode="night"] .ckn b.g,:root[data-mode="night"] .ckc b.g{color:#A9C98A}
+.ckbar{display:flex;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 10px}.ckbar u{display:block;height:100%;background:#3F5A2A}.ckbar em{display:block;height:100%;background:#D9A441}
+.ckc{display:flex;gap:8px}.ckc>div{flex:1;background:var(--soft);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column}.ckc b{font-size:16px}.ckc b.o{color:#8A5A12}
+:root[data-mode="night"] .ckc b.o{color:#E9C98F}
+.ckv{margin:10px 0 6px;border-radius:14px;padding:12px;font-size:14.5px;line-height:1.6}.ckv.ck-warn{background:#FDF3DC;color:#5E3F0A}.ckv.ck-bad{background:#F7E3E0;color:#7A231F}.ckv.ck-good{background:#E6EEDD;color:#2F4720}
+:root[data-mode="night"] .ckv.ck-warn{background:#3A3020;color:#F0D9A8}:root[data-mode="night"] .ckv.ck-bad{background:#3A2422;color:#F1C2BC}:root[data-mode="night"] .ckv.ck-good{background:#26331C;color:#C9DDB3}
+.ckf{display:block;font-size:12.5px;color:var(--muted)}
+
+.ckv{border:0!important}.wtq input[type=number]{-moz-appearance:textfield;appearance:textfield}.wtq input::-webkit-outer-spin-button,.wtq input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 </style></head><body>
 <div class="wrap">
 <header><div class="top"><div style="display:flex;gap:6px;align-items:center"><a id="gohome" href="./" hidden></a><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>لُقمة</h1></div><div style="display:flex;gap:6px"><a class="mode yqi" href="#shop" aria-label="المقاضي" style="text-decoration:none;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7M9 19a1 1 0 1 0 0 .1M17 19a1 1 0 1 0 0 .1"/></svg><span id="cartn" class="yqb" hidden></span></a><a class="mode" href="#plan" aria-label="خطتي" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM6 6h12v15H6zM9 11h6M9 15h4"/></svg></a><button class="mode" id="refresh" type="button" aria-label="تحديث" title="تحديث" style="padding:6px 10px"><svg class="ic" viewBox="0 0 24 24" style="width:17px;height:17px;vertical-align:-3px"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button class="mode" id="mode" type="button">مسائي</button></div></div>
@@ -864,19 +902,20 @@ button.lqr{cursor:pointer;min-height:52px}
  <div class="card"><h2>رياضة اليوم</h2><div id="sportbox"></div></div>
  
  </div><div class="grp g-track"><div id="bodybox"></div><div class="card"><h2>المتابعة اليومية</h2>
-  <div class="row" style="display:block"><label><span class="trk-ic c-s"><svg class="ic" viewBox="0 0 24 24"><path d="M8 20l1-5M15 20l-1-4M9 15c-2-1-3-3-2-6 1-2 4-3 5 0 1 2 0 4-1 6M14 16c2 0 4-2 3-5"/></svg></span>الخطوات <span class="chip" id="stv"></span><small>كل مشيك باليوم (الدوام والبيت والمشي). تلقاه في تطبيق الصحة بجوالك. <b id="stgoal"></b></small></label>
-   <div class="opts" style="margin-top:6px" id="stchips"></div>
-   <div class="qrow" style="margin-top:6px"><button type="button" data-stp="-500" aria-label="أقل 500">−</button><output id="stout"></output><button type="button" data-stp="500" aria-label="أكثر 500">+</button><input type="number" id="f-steps" inputmode="numeric" min="0" step="100" placeholder="أو اكتب" aria-label="الخطوات بالرقم" style="width:100px"></div></div>
+  <div class="stline"><span class="trk-ic c-s"><svg class="ic" viewBox="0 0 24 24"><path d="M8 20l1-5M15 20l-1-4M9 15c-2-1-3-3-2-6 1-2 4-3 5 0 1 2 0 4-1 6M14 16c2 0 4-2 3-5"/></svg></span><b id="stv"></b><button type="button" id="stedit" aria-expanded="false" aria-controls="stpanel">عدّل</button></div>
+  <div id="stpanel" class="stpanel" hidden><small id="stgoal"></small><div class="opts" id="stchips"></div>
+   <div class="qrow"><button type="button" data-stp="-500" aria-label="أقل 500">−</button><output id="stout"></output><button type="button" data-stp="500" aria-label="أكثر 500">+</button><input type="number" id="f-steps" inputmode="numeric" min="0" step="100" placeholder="أو اكتب" aria-label="الخطوات بالرقم" style="width:100px"></div></div>
   <div id="slcard"></div><div class="row" hidden style="display:block"><label><span class="trk-ic c-w"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span>الماء <span id="wl" class="chip"></span><small>الهدف 3 لتر · سجّل أي ماء تشربه، حتى اللي مع الأكل</small></label><div class="mbar"><i id="wbar" style="background:#3b82c4"></i></div><div class="wbtns" id="wbtns"></div></div>
   <div class="row" hidden style="display:block"><label><span class="trk-ic c-z"><svg class="ic" viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/></svg></span>النوم <span class="chip" id="slv"></span><small id="slnote">الهدف 7 ساعات</small></label>
    <div class="opts" style="margin-top:6px" id="slchips"></div></div>
  </div>
  <div class="card"><h2>الوزن والقياس</h2>
-  <div class="row" style="display:block"><label><span class="trk-ic c-k"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9 10l3 3 3-3"/></svg></span>الوزن (كجم)<small id="wdue"></small></label>
-   <div class="qrow" style="margin-top:6px;justify-content:center"><button type="button" data-wt="-0.5" aria-label="ناقص نص كيلو" style="width:44px;font-size:14px">−½</button><button type="button" data-wt="-0.1" aria-label="ناقص 100 جرام">−</button>
-   <output id="wtout" style="font-size:24px;min-width:90px"></output><button type="button" data-wt="0.1" aria-label="زائد 100 جرام">+</button><button type="button" data-wt="0.5" aria-label="زائد نص كيلو" style="width:44px;font-size:14px">+½</button></div>
-   <div class="acts" style="justify-content:center"><button type="button" class="sbtn" id="wtsave"></button><input type="text" id="f-weight" inputmode="decimal" autocomplete="off" placeholder="أو اكتب" aria-label="الوزن بالرقم" style="width:100px"></div></div>
-  <div class="row"><label for="f-waist">مقاس الخصر (سم)<small>كل أسبوعين عند السرة</small></label><input type="number" id="f-waist" inputmode="decimal" min="50" max="160" step="0.5"></div>
+  <div class="wtiles">
+   <div class="wtile"><div class="wth"><span>الوزن</span><button type="button" class="sbtn" id="wtsave"></button></div><div class="wtn"><output id="wtout"></output><small>كجم</small></div>
+    <div class="wtq"><button type="button" data-wt="-0.1" aria-label="ناقص 100 جرام">−</button><input type="text" id="f-weight" inputmode="decimal" autocomplete="off" placeholder="اكتب" aria-label="الوزن بالرقم"><button type="button" data-wt="0.1" aria-label="زائد 100 جرام">+</button></div></div>
+   <div class="wtile"><div class="wth"><span>الخصر</span><small>كل أسبوعين</small></div><div class="wtn"><output id="wsout"></output><small>سم</small></div>
+    <div class="wtq"><button type="button" data-ws="-0.5" aria-label="ناقص نص سنتي">−</button><input type="number" id="f-waist" inputmode="decimal" min="50" max="160" step="0.5" placeholder="اكتب" aria-label="الخصر بالسنتي"><button type="button" data-ws="0.5" aria-label="زائد نص سنتي">+</button></div></div>
+  </div><small class="wtfoot" id="wdue"></small>
   <div class="row" hidden style="display:block"><label for="f-note">ملاحظات</label><textarea id="f-note" placeholder="مثلاً: ألم بالظهر، أكلت برا، تعبان..."></textarea></div>
  </div>
  </div>
@@ -1337,9 +1376,9 @@ function renderToday(){
   `<div class="spadd">${['football','padel','walk','run','swim'].map(k=>`<button type="button" data-spadd="${k}">+ ${SPORTS[k][0]}</button>`).join('')}<button type="button" id="spmore">+ أخرى</button></div>`}
  {const sp=r.slp;$('slcard').innerHTML=sp||r.sleep!=null?`<div class="slmini"><span aria-hidden="true">${SLI.s}</span><b>نمت ${sp?slDurTxt(((sp.w-sp.s)%1440+1440)%1440+(sp.nap?30:0)):r.sleep+' ساعات'}</b><button type="button" data-slopen="${k}">عدّل</button></div>`:`<div class="slmini no"><span aria-hidden="true">${SLI.s}</span><b>ما سجلت نومك</b><button type="button" data-slopen="${k}">سجّل</button></div>`;const sl=sleepOf(k,r),au=r.sleep==null;$('slv').textContent=(sl==null?'—':sl)+' ساعات';$('slnote').textContent='الهدف 7 ساعات';
   $('slchips').innerHTML=[5,5.5,6,6.5,7,7.5,8,9].map(v=>`<button type="button" data-slset="${v}" class="${sl===v?'on':''}">${v}</button>`).join('')}
- {const st=r.steps||0,es=stepsOf(r);{const big=(r.sport||[]).some(x=>x.t!=='walk'&&x.m>=45)||r.workout;$('stgoal').textContent=big?'اليوم التمرين أو الرياضة تغنيك عن المشي':(workoutOf(cur)||footballDay(cur))?'اليوم ما تحتاج تمشي، التمرين أو الكورة يغنيك':restFri(cur)?'الجمعة راحة، المشي ما ينحسب بنقاطك':'هدف اليوم 7,000'}$('stv').textContent=st?fmt(st):es?'≈ '+fmt(es)+' من مشيك':'ما سجلت';$('stout').textContent=fmt(st);
+ {const st=r.steps||0,es=stepsOf(r);{const big=(r.sport||[]).some(x=>x.t!=='walk'&&x.m>=45)||r.workout;$('stgoal').textContent=big?'اليوم التمرين أو الرياضة تغنيك عن المشي':(workoutOf(cur)||footballDay(cur))?'اليوم ما تحتاج تمشي، التمرين أو الكورة يغنيك':restFri(cur)?'الجمعة راحة، المشي ما ينحسب بنقاطك':'هدف اليوم 7,000'}$('stv').textContent=st?fmt(st)+' خطوة':es?'≈ '+fmt(es)+' خطوة من مشيك':'ما سجلت خطواتك';$('stedit').textContent=st?'عدّل':'سجّل';$('stpanel').hidden=!stOpen;$('stedit').setAttribute('aria-expanded',stOpen);$('stout').textContent=fmt(st);
   $('stchips').innerHTML=[3000,5000,7000,8000,10000,12000].map(v=>`<button type="button" data-stset="${v}" class="${st===v?'on':''}">${v>=12000?'12,000+':fmt(v)}</button>`).join('');
-  const lw=lastWeight(key(cur));const w=wDraft||r.weight||lw||84.5;$('wtout').textContent=(+w).toFixed(1);
+  const lw=lastWeight(key(cur));const w=wDraft||r.weight||lw||84.5;$('wtout').textContent=(+w).toFixed(1);$('wsout').textContent=r.waist?(+r.waist).toFixed(1).replace(/\.0$/,''):'—';
   wtBtn(r,lw)}
  renderNow(r);renderTiles(r);showG(false);partyCheck(r);
  for(const f of ['workout'])$('f-'+f).setAttribute('aria-pressed',!!r[f]);
@@ -1347,9 +1386,10 @@ function renderToday(){
  if(document.activeElement!==$('f-note'))$('f-note').value=r.note||'';
  const ml=wml(r);$('wl').textContent=fmt(ml)+' مل من 3,000';$('wbar').style.width=Math.min(100,ml/30)+'%';
  $('wbtns').innerHTML=[[250,'كوب'],[330,'علبة صغيرة'],[600,'قارورة'],[1500,'قارورة كبيرة']].map(([v,n])=>`<button type="button" data-wadd="${v}"><b>+${v>=1000?v/1000+' لتر':v+' مل'}</b>${n}</button>`).join('')+`<input type="number" id="wcustom" inputmode="numeric" placeholder="مل" aria-label="كمية ثانية بالمل"><button type="button" data-wadd="c"><b>+</b>إضافة</button>`+((r.wl||[]).length?`<button type="button" data-wundo="1"><b>↩︎</b>تراجع ${r.wl[r.wl.length-1]} مل</button>`:'');
- $('wdue').textContent=weighDay(cur)?'يوم وزن: الصبح بعد الحمام وقبل الأكل':'اختياري اليوم';
+ $('wdue').textContent=weighDay(cur)?'اليوم يوم وزن: الصبح بعد الحمام وقبل الأكل. ضغطة طويلة على − أو + تمشي أسرع':'ضغطة طويلة على − أو + تمشي أسرع';
 }
-let wDraft=null; function wtBtn(r,lw){const ch=wDraft&&wDraft!==+r.weight;$('wtsave').textContent=ch?(r.weight?'احفظ التعديل':'احفظ الوزن'):(r.weight?'✓ محفوظ':(lw?'نفس آخر وزن؟ احفظ':'احفظ الوزن'));$('wtsave').className='sbtn'+(ch?'':(r.weight?' ok':''))} function wParse(t){t=String(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,،]/g,'.').replace(/[^0-9.]/g,'');const v=Math.round(parseFloat(t)*10)/10;return v>=30&&v<=250?v:null}
+let wDraft=null,stOpen=false; function wtBtn(r,lw){const ch=wDraft&&wDraft!==+r.weight;$('wtsave').textContent=ch?(r.weight?'احفظ التعديل':'احفظ الوزن'):(r.weight?'✓ محفوظ':(lw?'نفس آخر وزن؟ احفظ':'احفظ الوزن'));$('wtsave').className='sbtn'+(ch?'':(r.weight?' ok':''))} function wParse(t){t=String(t).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,،]/g,'.').replace(/[^0-9.]/g,'');const v=Math.round(parseFloat(t)*10)/10;return v>=30&&v<=250?v:null}
+function lastWaist(k){const ks=Object.keys(LOG).filter(x=>x<k&&LOG[x].waist).sort();return ks.length?+LOG[ks[ks.length-1]].waist:null}
 function lastWeight(k){const ks=Object.keys(LOG).filter(x=>x<k&&LOG[x].weight).sort();return ks.length?+LOG[ks[ks.length-1]].weight:null}
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function wml(r){return (r.wl||[]).reduce((a,b)=>a+b,0)}
@@ -1416,9 +1456,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.eat!==undefined||ds.set!==undefined||ds.wadd!==undefined||t.classList.contains('bkd')||ds.nowdo!==undefined)sparks(t);
  if(ds.eat!==undefined){const s=+ds.eat;const r=rec(key(cur));setMeal(s,{eaten:!(r.meals[s]||{}).eaten});return}
  if(ds.slset!==undefined){const k=key(cur);LOG[k]=Object.assign(rec(k),{sleep:+ds.slset});touch(k);renderToday();return}
- if(ds.stset!==undefined){setF('steps',+ds.stset);return}
+ if(ds.tradd){const pr=SET.prof;if(!pr)return;pr.add=(pr.add||[]).concat(ds.tradd.split(','));saveSET();renderToday();toast('انضافت لخطتك ✓ تلقاها في التمرين');return}
+ if(ds.traddclr){const pr=SET.prof;if(!pr)return;delete pr.add;saveSET();renderToday();toast('رجعت خطتك مثل قبل');return}
+ if(t.id==='stedit'){stOpen=!stOpen;renderToday();return}
+ if(ds.stset!==undefined){stOpen=false;setF('steps',+ds.stset);return}
  if(ds.stp!==undefined){const r=rec(key(cur));setF('steps',Math.max(0,(r.steps||0)+ +ds.stp));return}
  if(ds.wt!==undefined){const r=rec(key(cur));const base=wDraft||r.weight||lastWeight(key(cur))||84.5;wDraft=Math.round((base+ +ds.wt)*10)/10;$('f-weight').value='';renderToday();return}
+ if(ds.ws!==undefined){const k=key(cur),r=rec(k);const base=r.waist||lastWaist(k)||90;const v=Math.round((base+ +ds.ws)*2)/2;$('f-waist').value='';setF('waist',v);return}
  if(t.id==='wtsave'){const r=rec(key(cur));const v=wDraft||r.weight||lastWeight(key(cur));if(v){wDraft=null;$('f-weight').value='';setF('weight',v);buzz&&buzz(20)}return}
  if(t.id==='bkquick'){const r=rec(key(cur));if(!r.bkq)stamp(r,'back');LOG[key(cur)]=Object.assign(r,{bkq:!r.bkq});touch(key(cur));renderToday();return}
  if(t.id==='fastbtn'){const r=rec(key(cur));setF('fast',!isFast(cur,r));return}
@@ -1652,11 +1696,18 @@ function renderCheckin(ws){const today=new Date();today.setHours(0,0,0,0);const 
  const wIn=ws.filter(p=>p.d>=from);const fd=[];for(let i=1;i<=14;i++){const d=new Date(today);d.setDate(d.getDate()-i);const r=rec(key(d));if(hasFood(r)&&Object.values(r.meals).filter(m=>m&&m.eaten).length>=3)fd.push(dayTot(d,r)[0])}
  if(wIn.length<4||fd.length<10){$('checkin').innerHTML=`<p class="note" style="margin-top:0">بعد أسبوعين من تسجيل الأكل والوزن، بحسب لك كم يحرق جسمك فعلاً باليوم، وأقترح هدف سعرات جديد إذا احتجت. هذا أدق من أي حاسبة.</p><p class="note">اللي عندك الحين: ${fd.length} من 10 أيام أكل مسجل، و${wIn.length} من 4 أوزان بآخر أسبوعين.</p>`;return}
  const avgK=fd.reduce((a,b)=>a+b,0)/fd.length;const days=Math.max(7,dayDiff(wIn[wIn.length-1].d,wIn[0].d));const dkg=wIn[wIn.length-1].t-wIn[0].t;
- const tdee=avgK-dkg*7700/days;const perWeek=dkg/days*7;let target=Math.round((tdee-550)/50)*50;target=Math.max(1500,Math.min(2400,target));
- let msg=perWeek<-1.0?'تنزل بسرعة زيادة، وهذا ممكن يأكل من عضلك. زيد أكلك شوي.':perWeek>-0.25?'النزول بطيء. نقّص السعرات شوي أو زيد المشي.':'معدل النزول ممتاز. كمّل كذا.';
- $('checkin').innerHTML=`<p style="margin-top:0">متوسط أكلك: <b>${fmt(avgK)}</b> سعرة · تغير وزنك: <b>${perWeek.toFixed(2)}</b> كجم بالأسبوع</p><p>جسمك يحرق تقريباً <b>${fmt(tdee)}</b> سعرة باليوم.</p><p>${msg}</p>
- <p>الهدف المقترح عشان تنزل نص كيلو بالأسبوع: <b>${fmt(target)}</b> سعرة ${target!==SET.tk?`<button type="button" class="sbtn ok" id="applyT">طبّقه</button>`:'(هو هدفك الحالي)'}</p>`;
- const b=$('applyT');if(b)b.onclick=()=>{SET.tk=target;SET.tkSrc='checkin';SET.u=Date.now();store('fit-set',SET);if(!PEND.includes('settings'))PEND.push('settings');store('fit-pending',PEND);push();renderProgress()}}
+ const tdee=avgK-dkg*7700/days;const perWeek=dkg/days*7;const R=NE(),base=R.ok?R.target:SET.tk,over=Math.round(avgK-base),pw=Math.round(perWeek*100)/100,keep=Math.round((tdee-base)*7/7700*10)/10;
+ const under=over<-300&&perWeek>-0.25;
+ const v=under?['warn','أكلك المسجل أقل من هدفك بكثير، ووزنك ما نزل كفاية.','غالبًا فيه أكل ما ينسجل (مشروبات، صوصات، لقمات). سجّل كل شي أسبوع، وبعدها الأرقام تصير أصدق.']:perWeek<-1.0?['bad','تنزل بسرعة زيادة، وهذا ممكن يأكل من عضلك.','زيد أكلك شوي (تقريبًا 200 سعرة).']
+  :perWeek>-0.25?(over>100?['warn',`${perWeek>=0?'وزنك ما نزل':'النزول بطيء'} لأنك فوق هدفك، مو لأن الهدف غلط.`,keep>0?`لو التزمت بـ${fmt(base)} بتنزل ${keep>=0.45&&keep<=0.6?'نص كيلو':keep+' كجم'} بالأسبوع تقريبًا.`:`التزم بـ${fmt(base)} وزيد المشي شوي.`]:['warn',`${perWeek>=0?'وزنك ما نزل':'النزول بطيء'} مع إنك ملتزم بهدفك.`,'نقّص 150 سعرة أو زيد المشي، وشوف بعد أسبوعين.'])
+  :['good','معدل النزول ممتاز.','كمّل كذا.'];
+ const fill=Math.min(100,Math.min(avgK,base)/Math.max(avgK,base)*100);
+ $('checkin').innerHTML=`<div class="ckh"><small>آخر أسبوعين</small></div>
+ <div class="ckn"><div><small>تاكل بالمتوسط</small><b>${fmt(avgK)}</b></div><div><small>هدفك</small><b class="g">${fmt(base)}</b></div></div>
+ <i class="ckbar"><u style="width:${fill}%"></u>${avgK>base?`<em style="width:${100-fill}%"></em>`:''}</i>
+ <div class="ckc"><div><small>${over>0?'فوق هدفك':'تحت هدفك'}</small><b class="${over>100?'o':''}">${over>0?'+':'−'}${fmt(Math.abs(over))} باليوم</b></div><div><small>وزنك</small><b class="${pw<0?'g':'o'}">${pw>0?'+':pw<0?'−':''}${Math.abs(pw).toFixed(2)} كجم/أسبوع</b></div></div>
+ <p class="ckv ck-${v[0]}"><b>${v[1]}</b><br>${v[2]}</p>
+ ${under?'':`<small class="ckf">حرقك الفعلي من أكلك ووزنك (ومعه رياضتك): ${fmt(Math.round(tdee/10)*10)} تقريبًا</small>`}`}
 
 // ---------- plan ----------
 let planDay=new Date().getDay(),bankTab=0,fGroup='دجاج ولحوم';
@@ -2380,9 +2431,16 @@ function bodyCard(){const B=bodyNow(),v=weekSets(),P=planSets();if(!B.now)return
  return `<div class="card bodyc"><h2>جسمك</h2><div class="bfigs">${B.then?bodyFig(B.f0,B.l0,null,'قبل '+(B.ago>=28?Math.round(B.ago/7)+' أسابيع':B.ago+' يوم'),0):''}${bodyFig(B.f1,B.l1,v,'الحين',1)}</div>
  <div class="bstat"><div><small>الوزن (متوسط أسبوع)</small><b>${r1(B.now)}${B.then?` <em class="${B.now>B.then?'up':'dn'}">${B.now>B.then?'+':''}${r1(B.now-B.then)}</em>`:''}</b></div><div><small>الدهون تقريبًا</small><b>${Math.round(B.f1)}٪${fd!=null?` <em class="${fd>0?'up':'dn'}">${fd>0?'+':''}${r1(fd)}</em>`:''}</b></div><div><small>بدون دهون</small><b>${r1(B.l1)} كجم${ld!=null?` <em class="${ld>=0?'dn':'up'}">${ld>0?'+':''}${r1(ld)}</em>`:''}</b></div></div>
  ${verdict?`<p class="bver ${verdict[0]}">${verdict[1]}</p>`:''}<p class="note">${B.waist?'محسوب من وزنك وخصرك.':'تقدير من وزنك بس. سجّل الخصر كل أسبوعين (عند السرة) ويصير أدق بكثير.'} العضلات الملونة: اللي اشتغلت هالأسبوع.</p>
- <h3>هل تمرينك يكفي؟</h3>${!P?'<p class="note">سوّ خطة التمرين أول.</p>':`<p class="bver ${low.length?'bad':mid.length?'':'good'}">${low.length?'خطتك ناقصة: '+low.map(g=>g.n).join('، '):mid.length?'خطتك تمشي كبداية، بس تقدر تزيد: '+mid.map(g=>g.n).join('، '):'خطتك تكفي تبني عضل ✓ لو التزمت فيها'}</p>
- <div class="bgr">${gp.map(g=>`<div><span>${g.n}</span><i><em style="width:${Math.min(100,g.dn/g.tg*100)}%"></em><u style="inset-inline-start:${Math.min(100,g.pl/g.tg*100)}%"></u></i><b>${g.dn}<small>/${g.tg}</small></b></div>`).join('')}</div>
- <p class="note">الرقم: جولاتك هالأسبوع من ${'اللي يحتاجه العضل'} (١٠ تقريبًا لكل عضلة كبيرة). الخط الصغير: كم تعطيه خطتك.${low.length?' أزيد لك تمارين لها من «عدّل خطتي».':''}</p>`}</div>`}
+ </div>${gymCard(P,v,gp,low,mid)}`}
+// هل تمرينك يكفي: وش الناقص وليش، وزر يضيف تمارين للناقص
+const GADD={'الصدر':['fly'],'الظهر':['hpull'],'الأكتاف':['delt','rear'],'الرجول':['lunge'],'الذراع':['bi','tri'],'البطن':['core']};
+function gymCard(P,v,gp,low,mid){if(!P)return `<div class="card gymc"><h2>هل تمرينك يكفي؟</h2><p class="note">سوّ خطة التمرين أول.</p></div>`;
+ const p=trP()||{},add=p.add||[],pats=[].concat(...low.map(g=>GADD[g.n]||[])),mins=Math.round(pats.reduce((a,pt)=>{const c=trCands(pt,p,trEq(p))[0];if(!c)return a;const e=trScheme(c,p);return a+e.sets*((e.t?e.hi:40)+e.rest)},0)/60);
+ const sh=(p.min==null?2:p.min)<2,why=sh?'لأن جلستك قصيرة وتمارينهم تجي آخر شي':'لأن خطتك ما تعطيهم جولات كفاية';
+ const msg=low.length?`<p class="gmsg bad">${low.map(g=>g.n).join(' و')} ما ${low.length>1?'يوصلون':'يوصل'} حقهم، ${why}.</p>${pats.length?`<div class="gact"><button type="button" class="sbtn ok" data-tradd="${pats.join(',')}">أضف ${pats.length===1?'تمرين':pats.length===2?'تمرينين':pats.length+' تمارين'} ${low.length>1?'لهم':'له'}</button><small>تزيد جلساتك ${mins} دقيقة تقريبًا بالأسبوع</small></div>`:''}`:mid.length?`<p class="gmsg">خطتك تمشي كبداية، وتقدر تزيد ${mid.map(g=>g.n).join(' و')}.</p>`:'<p class="gmsg good">خطتك تكفي تبني عضل لو التزمت فيها ✓</p>';
+ return `<div class="card gymc"><div class="gh"><h2>هل تمرينك يكفي؟</h2><small>هالأسبوع</small></div>${msg}
+ <div class="ggrid">${gp.map(g=>`<div class="${low.includes(g)?'low':''}"><span><b>${g.n}</b><em>${g.dn}/${g.tg}</em></span><i><u style="width:${Math.min(100,g.dn/g.tg*100)}%"></u></i></div>`).join('')}</div>
+ <small class="gnote">الرقم: جولاتك هالأسبوع من اللي تحتاجه العضلة.${add.length?` أضفت ${add.length} تمارين لخطتك · <button type="button" class="linkbtn" data-traddclr="1">شيلها</button>`:''}</small></div>`}
 // أسبوعك: آخر 7 أيام. يوم بيوم (نومك وأكلك)، وزنك، نومك، تمارينك، والأرقام القياسية لو فيه
 const WKD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 function wkSpark(v){const W=140,H=40,lo=Math.min(...v)-.2,hi=Math.max(...v)+.2,n=v.length;if(n<2)return '';const P=v.map((x,i)=>[W-4-i*(W-8)/(n-1),H-4-(x-lo)/(hi-lo)*(H-8)]),L=P[n-1];return `<svg class="wksp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${L[0].toFixed(1)}" cy="${L[1].toFixed(1)}" r="4" fill="currentColor"/></svg>`}
@@ -2517,6 +2575,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-slst],[dat
  if(d.sllater){if(!SLP.had)sessionStorage.setItem('sl-later',SLP.k);slClose();setTimeout(nudgeCheck,600)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SLP&&!SLP.done){slClose()}});
 setTimeout(slCheck,1100);
+// − و+ بالوزن والخصر والخطوات: ضغطة طويلة تكرر
+(function(){let to=null,iv=null;const stop=()=>{clearTimeout(to);clearInterval(iv);to=iv=null};
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-wt],[data-ws],[data-stp]');if(!b)return;stop();to=setTimeout(()=>{iv=setInterval(()=>{if(document.body.contains(b))b.click();else{const k=b.dataset.wt!=null?'wt':b.dataset.ws!=null?'ws':'stp',n=document.querySelector(`[data-${k}="${b.dataset[k]}"]`);n?n.click():stop()}},120)},450)});
+ ['pointerup','pointercancel','pointerleave','blur'].forEach(ev=>document.addEventListener(ev,stop,true))})();
+
 // الأقسام تثبت فوق لما تنزل، ومعها أرقامك مختصرة
 (function(){const sb=$('segbar'),se=$('segsent');if(!sb||!se||!('IntersectionObserver' in window))return;se.parentNode.insertBefore(se,sb);new IntersectionObserver(es=>{for(const e of es)sb.classList.toggle('stuck',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(se)})();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(slCheck,1000)});
@@ -2542,7 +2605,9 @@ function trDays(){const W=weekPlan();return TRORD.filter(i=>W[i]==='train')}
 function trProgram(){const p=trP();if(!p)return null;const eq=trEq(p),days=trDays();if(!days.length)return {p,days,T:[]};
  const sp=trSplit(days.length,p),M=[30,45,60,75][p.min==null?2:p.min]*60-300;const used={};const est=e=>e.sets*((e.t?e.hi:40)+e.rest);
  const T=sp.map((tk,ti)=>{const L=[];let tt=0;TRT[tk].forEach((pat,si)=>{if(L.length>=3&&tt>=M-200)return;const c=trCands(pat,p,eq).filter(id=>!L.some(l=>l.id===id));if(!c.length)return;
-   const u=used[pat]||0;used[pat]=u+1;let id=c[u%c.length];const sw=(p.sw||{})[tk+':'+si];if(sw&&c.includes(sw))id=sw;const e={id,pat,si,...trScheme(id,p)};if(L.length>=3&&tt+est(e)>M+120)return;tt+=est(e);L.push(e)});return {tk,name:TRN[tk],L}});
+   const u=used[pat]||0;used[pat]=u+1;let id=c[u%c.length];const sw=(p.sw||{})[tk+':'+si];if(sw&&c.includes(sw))id=sw;const e={id,pat,si,...trScheme(id,p)};if(L.length>=3&&tt+est(e)>M+120)return;tt+=est(e);L.push(e)});return {tk,name:TRN[tk],L,tt}});
+ // تمارين أضافها من «هل تمرينك يكفي؟»: كل واحد لأخف يوم ما فيه نفس التمرين
+ (p.add||[]).forEach((pat,k)=>{const si=50+k,order=T.map((x,i)=>i).sort((a,b)=>T[a].tt-T[b].tt);for(const i of order){const D=T[i],c=trCands(pat,p,eq).filter(id=>!D.L.some(l=>l.id===id));if(!c.length)continue;let id=c[0];const sw=(p.sw||{})[D.tk+':'+si];if(sw&&c.includes(sw))id=sw;const e={id,pat,si,add:1,...trScheme(id,p)};D.L.push(e);D.tt+=est(e);break}});
  return {p,days,T}}
 function trScheme(id,p){const x=XDB[id],cmp=TRCMP.includes(x[1]),g=p.goal||0;
  if(x[8]==='t')return {sets:3,lo:30,hi:45,rest:45,t:1};

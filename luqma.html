@@ -427,6 +427,14 @@ body.kidm .card:has(#photos),body.kidm .card:has(#checkin){display:none}
 .lock .lkm{min-height:22px;font-size:14px;color:#A8322D;margin:6px 0}
 .lock .lkgo{width:100%;max-width:340px;background:#D9A441;color:#1E1B2E;border:0;border-radius:16px;padding:15px 0;font:inherit;font-weight:700;font-size:17px;cursor:pointer;min-height:52px}
 
+body.kidm .card:has(#s-pin){display:none}
+.kav{width:40px;height:40px;border-radius:999px;border:0;background:#D9A441;color:#1E1B2E;font:inherit;font-size:20px;display:grid;place-items:center;cursor:pointer;flex:none}
+.kacct{position:fixed;inset:0;z-index:120;background:rgba(20,16,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.kacct .kab{width:100%;max-width:560px;background:var(--bg,#F3ECE0);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+.kacct h3{margin:0 0 4px;font-size:18px;color:var(--ink)}
+.kacct button{min-height:48px;border-radius:14px;border:1.5px solid var(--line,#E6DCCB);background:var(--surface,#fff);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.kacct button.ghost{background:none;border-color:transparent;color:var(--muted)}
+
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--accent:#D9A441;--brand:#3F5A2A;--good:#3F5A2A;--display:'Reem Kufi','IBM Plex Sans Arabic',sans-serif;--body:'IBM Plex Sans Arabic','Tajawal',sans-serif;color-scheme:light}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--brand:#E8C27A;--good:#A9C98A;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="day"]){--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--brand:#E8C27A;--good:#A9C98A}}
@@ -2775,10 +2783,20 @@ function kidSkin(){try{document.body.classList.add('kidm');
  document.querySelectorAll('header h1, header .brand b').forEach(e=>{if(e.textContent.trim()==='لُقمة')e.textContent='البطل'});
  document.querySelectorAll('header *').forEach(e=>{if(e.children.length===0&&e.textContent.trim()==='لُقمة')e.textContent='البطل'});
  document.title='البطل';const g=document.querySelector('#seg [data-g="gym"]');if(g)g.textContent='الحركة';
+ // الوضع الصباحي هو الأساس عنده (حتى لو جواله على الداكن)، إلا لو اختار المسائي بنفسه
+ try{if(!load('fit-mode',null))setMode('day')}catch(e){}
+ // حسابه: نفس «حسابك» في الرئيسية (الوضع، المزامنة، ملفي، تبديل الحساب)
+ const md=$('mode');if(md&&!$('kacctb')){const b=document.createElement('button');b.type='button';b.id='kacctb';b.className='kav';b.setAttribute('aria-label','حسابك');b.textContent=(()=>{try{return kav()}catch(e){return '🦁'}})();md.insertAdjacentElement('afterend',b)}
  // بياناته من صفحته القديمة (المحفوظة بالجهاز، والباقي يجي من الشيت مع أول مزامنة)
  kidMigrate(load('kid-log',{})||{});
 }catch(e){}}
 if(KIDNS)kidSkin();
+function kacctOpen(){kacctClose();const n=document.documentElement.dataset.mode==='night';const w=document.createElement('div');w.id='kacct';w.className='kacct';w.setAttribute('role','dialog');w.setAttribute('aria-label','حسابك');
+ w.innerHTML=`<div class="kab"><h3>حسابك</h3><button type="button" data-ka="mode">${n?'الوضع الصباحي':'الوضع المسائي'}</button><button type="button" data-ka="sync">مزامنة الحين</button><button type="button" data-ka="prof">ملفي</button><button type="button" data-ka="out">تبديل الحساب</button><button type="button" data-ka="close" class="ghost">إغلاق</button></div>`;document.body.appendChild(w)}
+function kacctClose(){const e=$('kacct');if(e)e.remove()}
+document.addEventListener('click',e=>{if(e.target.closest('#kacctb')){kacctOpen();return}const w=$('kacct');if(!w)return;if(e.target===w){kacctClose();return}const b=e.target.closest('[data-ka]');if(!b)return;const a=b.dataset.ka;kacctClose();
+ if(a==='mode'){const m=$('mode');if(m)m.click()}else if(a==='sync'){Promise.all([push(),pull()]).catch(()=>{});toast('جاري المزامنة…')}else if(a==='prof'){location.hash='#prof'}else if(a==='out'){Promise.resolve(push()).catch(()=>{}).finally(()=>{SYNC={url:'',pin:''};store('fit-sync',SYNC);pinOpen()})}});
+
 addEventListener('hashchange',route);route();
 if(GAS){document.querySelectorAll('.nogas').forEach(e=>e.classList.add('hidden'));if(!SYNC.pin)pinOpen()}
 if(syncOn()){syncMsg('جاري المزامنة...');pull()}else syncMsg('');

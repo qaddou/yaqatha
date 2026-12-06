@@ -1265,8 +1265,8 @@ function recHtml(s,o){return `<div class="recipe"><ol>${D.REC[s][o].split('|').m
 function usage(){const u={};for(const r of Object.values(LOG)){for(const m of Object.values(r.meals||{}))for(const it of (m&&m.custom)||[]){const n=norm(it);if(n)u[n[0]]=(u[n[0]]||0)+1}for(const it of r.extras||[]){const n=norm(it);if(n)u[n[0]]=(u[n[0]]||0)+1}}RECENT.forEach((id,i)=>u[id]=(u[id]||0)+0.5);return u}
 let pcat='',pedit=false,msave=null;
 function fsearch(q){const n=nrm(q);if(!n)return [];const rm=SET.removed||[];const sc=[];for(const [id,x] of Object.entries(D.F)){if(rm.includes(id)||id==='noodles')continue;const nm=nrm(x[0]);const al=String((x[6]||{}).a||'').split('|').map(nrm);let s=0;
-  if(nm===n||al.includes(n))s=100;else if(nm.startsWith(n))s=80;else if(nm.includes(n))s=60;else if(al.some(a=>a&&(a.startsWith(n)||n.startsWith(a)&&a.length>=3)))s=50;else if(al.some(a=>a&&a.includes(n)))s=40;else if(x[2].some(v=>nrm(v[0]).includes(n))||nrm(x[1]).includes(n))s=20;
-  if(s)sc.push([id,s])}const u=usage();return sc.sort((a,b)=>(b[1]-a[1])||((u[b[0]]||0)-(u[a[0]]||0))).map(x=>x[0])}
+  if(nm===n||al.includes(n))s=100;else if(nm.startsWith(n))s=80;else if(nm.includes(n))s=60;else if(al.some(a=>a&&(a.startsWith(n)||n.startsWith(a)&&a.length>=3)))s=50;else if(al.some(a=>a&&a.includes(n)))s=40;else if(x[2].some((v,k)=>!((x[6]||{}).hv||[]).includes(k)&&nrm(v[0]).includes(n)))s=20;else if(nrm(x[1]).includes(n))s=10;
+  if(s)sc.push([id,s])}const u=usage();const top=sc.some(z=>z[1]>=40);return sc.filter(z=>!top||z[1]>10).sort((a,b)=>(b[1]-a[1])||((u[b[0]]||0)-(u[a[0]]||0))).map(x=>x[0])}
 const CATS=()=>[...new Set(Object.values(D.F).map(x=>x[1]))];
 function plistHtml(){const q=psearch.trim();const u=usage();const hid=SET.hidden||[];const rm=SET.removed||[];
  const btn=(id,c='')=>D.F[id]?`<button type="button" class="${c}" data-pf="${id}">${(SET.fav||[]).includes(id)?'★ ':''}${D.F[id][0]}</button>`:'';

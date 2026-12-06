@@ -1201,9 +1201,10 @@ async function push(){if(!syncOn()||busy||!PEND.length)return;busy=true;syncUI('
 async function pull(){if(!syncOn())return;syncUI('run');try{const j=GAS?await gas('apiGet',SYNC.pin):await (await fetch(SYNC.url+'?key='+encodeURIComponent(SYNC.pin)+'&t='+Date.now())).json();
   if(j.error==='pin'){syncMsg('الرمز السري غلط. صححه من صفحة التقدم.',false);syncUI('wait');return}
   let ch=false;for(const row of j.rows||[]){const u=+row.u||0;
-   if(KIDNS&&String(row.d)[0]!=='L')continue;
+   if(KIDNS&&String(row.d)[0]!=='L'){if(String(row.d)[0]==='d')(j.__old=j.__old||[]).push(row);continue}
    if(row.d===RS){if(u>(SET.u||0)){SET=JSON.parse(row.j);if(!SET.cf)SET.cf={};mergeCF();store('fit-set',SET);ch=true}continue}
    const k=String(row.d).slice(1);if(!LOG[k]||u>(LOG[k].u||0)){if(PEND.includes(k)&&LOG[k]&&(LOG[k].u||0)>=u)continue;LOG[k]=JSON.parse(row.j);ch=true}}
+  if(KIDNS&&j.__old){const o={};for(const r0 of j.__old){try{o[String(r0.d).slice(1)]=JSON.parse(r0.j)}catch(e){}}if(kidMigrate(o))ch=true}
   if(ch){store('fit-log',LOG);route()}syncMsg('متزامن ✓ '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'}),true);syncUI('ok');push();flushOthers()}
  catch(e){syncMsg('ما قدرت أتصل بـ Google Sheets. تأكد من النت ومن الرابط.',false);syncUI('wait')}}
 window.__fresh=true;setTimeout(()=>{window.__fresh=false},6000);
@@ -2752,6 +2753,20 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');i
 function sparks(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#e07a2f','#2f8f5b','#3b82c4','#f2c14e'];
  for(let i=0;i<10;i++){const p=document.createElement('i');p.className='spark';const a=i/10*Math.PI*2,d=28+Math.random()*16;p.style.left=cx-4+'px';p.style.top=cy-4+'px';p.style.background=cols[i%4];p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),650)}}
 
+
+// بيانات البطل من صفحته القديمة: ملفه، وأكله (بالوجبات) ووزنه. مرة وحدة لكل يوم
+function kidMigrate(o){try{if(!o)return false;let ch=false;const done=load('kidmig',{});
+ const S=o.set||{};if(!SET.prof&&(S.age||S.h)){SET.prof={sex:S.sex==='f'?'f':'m',sx:S.sex==='f'?1:0,age:+S.age||'',h:+S.h||'',w0:+S.w||'',tw:+S.gw||'',act:1,goal:S.mode==='health'?3:S.mode==='watch'?4:0,where:0,min:0,lvl:0};saveSET();ch=true}
+ const SLOT={b:0,l:1,s:2,d:3},KFm=(()=>{try{return KF()}catch(e){return {}}})();
+ for(const [k,r0] of Object.entries(o)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||done[k]||!r0)continue;const r=rec(k);let any=false;
+  const fd=r0.food||{};for(const [m,sl] of Object.entries(SLOT)){const its=(fd[m]||[]).map(it=>{try{const f=KFm[it.f];if(!f)return null;let mid,mv,ui,q=+it.q||1;
+     if(String(it.f).startsWith('m:')){[,mid,mv]=it.f.split(':');ui=Math.min(+it.u||0,D.F[mid][3].length-1)}
+     else if(f.ref){[,mid,mv]=f.ref.split(':');const [u2,qm]=kmu(it.f,D.F[mid],f.u[Math.min(+it.u||0,f.u.length-1)][0]);ui=u2;q=q*qm}else return null;
+     const X=D.F[mid];if(!X)return null;return [mid,+mv,ui,Math.round(q*100)/100,optDef(X)]}catch(e){return null}}).filter(Boolean);
+   if(its.length&&!(r.meals&&r.meals[sl]&&r.meals[sl].eaten)){r.meals=r.meals||{};r.meals[sl]={eaten:true,custom:its};any=true}}
+  if(r0.wt&&!r.weight){r.weight=+r0.wt;any=true}
+  done[k]=1;if(any){LOG[k]=r;touch(k);ch=true}}
+ store('kidmig',done);return ch}catch(e){return false}}
 // ---------- البطل: نفس لُقمة بلونه واسمه ----------
 function kidSkin(){try{document.body.classList.add('kidm');
  const M=[['#3F5A2A','#B5530F'],['#3f5a2a','#B5530F'],['#E8EDDD','#F7E1CF'],['#E6EEDD','#F7E1CF'],['#A9C98A','#F0B27A'],['#7FA35C','#E08A45'],['#2F4720','#7A3608'],['#26331C','#3A2414']];
@@ -2760,8 +2775,8 @@ function kidSkin(){try{document.body.classList.add('kidm');
  document.querySelectorAll('header h1, header .brand b').forEach(e=>{if(e.textContent.trim()==='لُقمة')e.textContent='البطل'});
  document.querySelectorAll('header *').forEach(e=>{if(e.children.length===0&&e.textContent.trim()==='لُقمة')e.textContent='البطل'});
  document.title='البطل';const g=document.querySelector('#seg [data-g="gym"]');if(g)g.textContent='الحركة';
- // ملفه من صفحته القديمة لو ما عنده ملف
- if(!SET.prof){const o=(load('kid-log',{})||{}).set;if(o&&(o.age||o.h)){SET.prof={sex:o.sex==='f'?'f':'m',sx:o.sex==='f'?1:0,age:+o.age||'',h:+o.h||'',w0:+o.w||'',tw:+o.gw||'',act:1,goal:o.mode==='health'?3:o.mode==='watch'?4:0,where:0,min:0,lvl:0};saveSET()}}
+ // بياناته من صفحته القديمة (المحفوظة بالجهاز، والباقي يجي من الشيت مع أول مزامنة)
+ kidMigrate(load('kid-log',{})||{});
 }catch(e){}}
 if(KIDNS)kidSkin();
 addEventListener('hashchange',route);route();
@@ -2769,7 +2784,7 @@ if(GAS){document.querySelectorAll('.nogas').forEach(e=>e.classList.add('hidden')
 if(syncOn()){syncMsg('جاري المزامنة...');pull()}else syncMsg('');
 // ----- تحديث تلقائي لما تنزل نسخة جديدة -----
 let bchk=false;
-async function checkBuild(){if(!GAS||window.__gen!==GEN||bchk)return;const a=document.activeElement;if(a&&a.matches('input,textarea')||!$('timer').classList.contains('hidden'))return;bchk=true;
+async function checkBuild(){if(!GAS||window.__gen!==GEN||bchk)return;const a=document.activeElement;if(a&&a.matches('input,textarea')||!$('timer').classList.contains('hidden'))return;if($('slpop')||$('nudge')||(typeof QL!=='undefined'&&QL)){window.__upd=1;return}bchk=true;
  try{if(SITE){const t=await (await fetch(location.href.split('#')[0],{cache:'no-store'})).text();const m=t.match(/name="build" content="(\d+)"/);if(m&&m[1]!==BUILD){if(!window.__fresh){window.__upd=1;bchk=false;return}try{await push()}catch(e){}store('fit-updated',1);location.reload();return}bchk=false;return}const b=await gas('apiBuild');if(b&&b!==BUILD&&!window.__fresh){window.__upd=1;bchk=false;return}if(b&&b!==BUILD){const html=await gas('apiPage');if(html&&html.length>5000){try{await push();await kpush()}catch(e){}window.__iv.forEach(clearInterval);window.__iv=[];store('fit-updated',1);document.open();document.write(html);document.close();return}}}catch(e){}bchk=false}
 window.__iv.push(setInterval(()=>{if(document.visibilityState==='visible')checkBuild()},30000));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkBuild()});

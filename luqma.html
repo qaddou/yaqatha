@@ -428,7 +428,7 @@ body.kidm .card:has(#photos),body.kidm .card:has(#checkin){display:none}
 .lock .lkgo{width:100%;max-width:340px;background:#D9A441;color:#1E1B2E;border:0;border-radius:16px;padding:15px 0;font:inherit;font-weight:700;font-size:17px;cursor:pointer;min-height:52px}
 
 body.kidm .card:has(#s-pin){display:none}
-.kav{width:40px;height:40px;border-radius:999px;border:0;background:#D9A441;color:#1E1B2E;font:inherit;font-size:20px;display:grid;place-items:center;cursor:pointer;flex:none}
+.kacb{width:40px;height:40px;border-radius:999px;border:0;background:#D9A441;color:#1E1B2E;font:inherit;font-weight:700;font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
 .kacct{position:fixed;inset:0;z-index:120;background:rgba(20,16,30,.45);display:flex;align-items:flex-end;justify-content:center}
 .kacct .kab{width:100%;max-width:560px;background:var(--bg,#F3ECE0);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
 .kacct h3{margin:0 0 4px;font-size:18px;color:var(--ink)}
@@ -1858,6 +1858,7 @@ function kidProf(){const x=$('profx');if(!x)return;const R={'عنك':'عني','�
  const G={0:'أخفّ وأقوى',3:'أحسّن صحني',4:'بس أراقب'};x.querySelectorAll('[data-yqp^="goal:"]').forEach(b=>{const i=+b.dataset.yqp.split(':')[1];if(G[i]!=null)b.textContent=G[i];else b.hidden=true});
  x.querySelectorAll('.pacts button').forEach((b,i)=>{const sm=b.querySelector('small');if(sm&&NE_ACTDK[i])sm.textContent=NE_ACTDK[i]});
  x.querySelectorAll('label').forEach(l=>{const t=l.firstChild;if(t&&t.nodeType===3)t.textContent=t.textContent.replace('عمرك','عمري').replace('طولك','طولي').replace('وزنك اللي تبي توصله','وزني الهدف').replace('وزنك','وزني')});
+ {const c=[...x.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&h.textContent==='عني'});if(c&&!$('pf-nm')){const d=document.createElement('div');d.className='row';d.innerHTML=`<label for="pf-nm">اسمي</label><input id="pf-nm" type="text" autocomplete="given-name" maxlength="24" placeholder="اكتب اسمك" value="${String((SET.prof&&SET.prof.nm)||'').replace(/[&<>"]/g,'')}">`;const h=c.querySelector('h2');h.insertAdjacentElement('afterend',d)}}
  [['pf-age','11'],['pf-h','140'],['pf-w','40'],['pf-tw','مثلًا 38']].forEach(([i,v])=>{const e=$(i);if(e)e.placeholder=v});
  const m=$('pf-msg');if(m&&/ذكر أو أنثى/.test(m.textContent))m.textContent='اختر ولد أو بنت'}
 function profSave(){const p=PROFD,n=id=>parseFloat(String($(id).value).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.'));
@@ -2815,13 +2816,15 @@ function kidSkin(){try{document.body.classList.add('kidm');
  // الوضع الصباحي هو الأساس عنده (حتى لو جواله على الداكن)، إلا لو اختار المسائي بنفسه
  try{if(!load('fit-mode',null))setMode('day')}catch(e){}
  // حسابه: نفس «حسابك» في الرئيسية (الوضع، المزامنة، ملفي، تبديل الحساب)
- const md=$('mode');if(md&&!$('kacctb')){const b=document.createElement('button');b.type='button';b.id='kacctb';b.className='kav';b.setAttribute('aria-label','حسابك');b.textContent=(()=>{try{return kav()}catch(e){return '🦁'}})();md.insertAdjacentElement('afterend',b)}
+ const md=$('mode');if(md&&!$('kacctb')){const b=document.createElement('button');b.type='button';b.id='kacctb';b.className='kacb';b.setAttribute('aria-label','حسابك');b.textContent=kidInit();md.insertAdjacentElement('afterend',b)}
  // بياناته من صفحته القديمة (المحفوظة بالجهاز، والباقي يجي من الشيت مع أول مزامنة)
  kidMigrate(load('kid-log',{})||{});
 }catch(e){}}
 if(KIDNS)kidSkin();
+function kidInit(){const n=String((SET.prof&&SET.prof.nm)||'').trim().replace(/^(ال)/,'');return n?n[0]:'ع'}
 function kacctOpen(){kacctClose();const n=document.documentElement.dataset.mode==='night';const w=document.createElement('div');w.id='kacct';w.className='kacct';w.setAttribute('role','dialog');w.setAttribute('aria-label','حسابك');
  w.innerHTML=`<div class="kab"><h3>حسابك</h3><button type="button" data-ka="mode">${n?'الوضع الصباحي':'الوضع المسائي'}</button><button type="button" data-ka="sync">مزامنة الحين</button><button type="button" data-ka="prof">ملفي</button><button type="button" data-ka="out">تبديل الحساب</button><button type="button" data-ka="close" class="ghost">إغلاق</button></div>`;document.body.appendChild(w)}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='pf-nm'&&KIDNS){SET.prof=SET.prof||{};SET.prof.nm=e.target.value.trim();saveSET();const b=$('kacctb');if(b)b.textContent=kidInit()}});
 function kacctClose(){const e=$('kacct');if(e)e.remove()}
 document.addEventListener('click',e=>{if(e.target.closest('#kacctb')){kacctOpen();return}const w=$('kacct');if(!w)return;if(e.target===w){kacctClose();return}const b=e.target.closest('[data-ka]');if(!b)return;const a=b.dataset.ka;kacctClose();
  if(a==='mode'){const m=$('mode');if(m)m.click()}else if(a==='sync'){Promise.all([push(),pull()]).catch(()=>{});toast('جاري المزامنة…')}else if(a==='prof'){location.hash='#prof'}else if(a==='out'){Promise.resolve(push()).catch(()=>{}).finally(()=>{SYNC={url:'',pin:''};store('fit-sync',SYNC);pinOpen()})}});

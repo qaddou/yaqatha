@@ -1,8 +1,46 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261206174054"><title>مُفكّرة</title>
+<meta name="build" content="20261207230343"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
+#yqsp.out{opacity:0;pointer-events:none}
+#yqsp .g{position:absolute;left:50%;bottom:-150px;width:460px;height:460px;margin-left:-230px;border-radius:50%}
+#yqsp .m{position:relative;width:132px;height:132px}
+#yqsp .m path,#yqsp .m rect{transform-origin:32px 32px;transform-box:view-box;animation:yqspi .38s cubic-bezier(.2,.8,.3,1.2) both}
+#yqsp .m .b{animation-delay:.12s}#yqsp .m .a{animation-delay:.24s}
+#yqsp .n{position:relative;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:44px;line-height:1.2;margin-top:8px;animation:yqspf .4s .38s both}
+#yqsp .t{position:relative;font-size:15px;animation:yqspf .4s .5s both}
+#yqsp .l{position:absolute;bottom:64px;left:50%;width:120px;height:3px;margin-left:-60px;border-radius:3px;overflow:hidden}
+#yqsp .l i{position:absolute;top:0;bottom:0;width:45%;background:#D9A441;border-radius:3px;animation:yqspl 1.1s ease-in-out infinite alternate}
+#yqsp .s{position:absolute;left:0;right:0;bottom:0;width:100%;height:18px;display:block}
+@keyframes yqspi{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes yqspf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes yqspl{from{right:0}to{right:55%}}
+@media (prefers-reduced-motion:reduce){#yqsp *{animation:none!important}}</style>
+<script>(function(){try{var T=localStorage.getItem('sp-test');if(navigator.webdriver&&!T)return;if(sessionStorage.getItem('yqsp')&&!T)return;sessionStorage.setItem('yqsp','1')}catch(e){return}
+var C={'الرياض':[24.71,46.68],'جدة':[21.54,39.17],'مكة':[21.39,39.86],'المدينة':[24.47,39.61],'الدمام':[26.43,50.10],'الخبر':[26.28,50.21],'الأحساء':[25.38,49.59],'الطائف':[21.27,40.42],'بريدة':[26.33,43.97],'حائل':[27.52,41.69],'تبوك':[28.38,36.57],'أبها':[18.22,42.51],'جازان':[16.89,42.55],'نجران':[17.49,44.13],'الجبيل':[27.01,49.66]};
+var ph='day';try{var s={};try{s=JSON.parse(localStorage.getItem('fit-set')||'{}')||{}}catch(e){}var L=C[s.city]||C['الرياض'],lat=L[0],lng=L[1],d=new Date(),rad=Math.PI/180;
+ var y=new Date(d.getFullYear(),0,0),n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-y)/864e5),g=2*Math.PI/365*(n-1);
+ var eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ var dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ var noon=720-4*lng-eq+180,ha=function(a){return Math.acos((Math.sin(a*rad)-Math.sin(lat*rad)*Math.sin(dec))/(Math.cos(lat*rad)*Math.cos(dec)))/rad*4};
+ var fajr=noon-ha(-18.5),rise=noon-ha(-0.833),magh=noon+ha(-0.833),isha=magh+90,t=d.getHours()*60+d.getMinutes();
+ ph=t>=fajr&&t<rise+20?'fajr':t>=rise+20&&t<magh?'day':t>=magh&&t<isha?'magh':'night';if(T&&T!=='1')ph=T}catch(e){}
+var P={fajr:['#1E1B2E','linear-gradient(180deg,#24223A 0%,#3B3A66 40%,#8A6A7E 72%,#E2B47A 100%)','rgba(240,200,130,.55)','#F3ECE0','#E6DCEB','rgba(255,255,255,.25)','#E2B47A'],
+ day:['#F3ECE0','','','#1E1B2E','#6B6478','#EDE4D3','#F3ECE0'],
+ magh:['#1E1B2E','linear-gradient(180deg,#1E1B2E 0%,#3A2440 42%,#7A2E33 74%,#C2562F 100%)','rgba(200,80,45,.5)','#F3ECE0','#E7C9C0','rgba(255,255,255,.22)','#C2562F'],
+ night:['#1E1B2E','','','#F3ECE0','#B9B2C6','#3A3650','#1E1B2E']}[ph];
+var e=document.createElement('div');e.id='yqsp';e.setAttribute('aria-hidden','true');e.style.background=P[1]||P[0];e.style.color=P[3];
+e.innerHTML=(P[2]?'<span class="g" style="background:radial-gradient(circle,'+P[2]+',rgba(0,0,0,0) 65%)"></span>':'')+
+ '<svg class="m" viewBox="0 0 64 64"><path class="a" d="M32 10 L54 32 L32 54 L10 32 Z" fill="#A8322D"/><path class="b" d="M32 21 L43 32 L32 43 L21 32 Z" fill="#D9A441"/><rect class="c" x="28.5" y="28.5" width="7" height="7" fill="#F3ECE0"/></svg>'+
+ '<b class="n">يَقَظة</b><span class="t" style="color:'+P[4]+'">يومك بوعيك</span>'+
+ '<span class="l" style="background:'+P[5]+'"><i></i></span>'+
+ '<svg class="s" preserveAspectRatio="none"><defs><pattern id="yqspp" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 18 L9 0 L18 18 Z" fill="#A8322D"/><path d="M18 18 L27 0 L36 18 Z" fill="#D9A441"/></pattern></defs><rect width="100%" height="18" fill="'+P[6]+'"/><rect width="100%" height="18" fill="url(#yqspp)"/></svg>';
+document.documentElement.appendChild(e);
+var mt=document.querySelector('meta[name="theme-color"]'),ot=mt&&mt.content;if(mt)mt.content=P[0];
+var t0=Date.now(),done=0;function go(){if(done)return;done=1;setTimeout(function(){e.classList.add('out');if(mt)mt.content=ot;setTimeout(function(){e.remove()},400)},Math.max(0,900-(Date.now()-t0)))}
+if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,3000)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
 <style>
 :root{--bg:#f3f5f8;--surface:#fff;--ink:#17202e;--muted:#5d6879;--line:#dde2ea;--accent:#e07a2f;--brand:#1f3a5f;--good:#2f8f5b;--bad:#c0392b;--warn:#c98a12;--soft:#eef2f7;color-scheme:light}
@@ -563,7 +601,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261206174054';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261207230343';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['study',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7\"/></svg>",'المذاكرة'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات'],['proj',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19l4-1 9-9a3 3 0 0 0-4-4l-9 9zM14 6l4 4\"/></svg>",'المشاريع']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

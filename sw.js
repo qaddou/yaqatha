@@ -1,6 +1,6 @@
 // يحفظ صفحات يَقَظة على الجوال عشان تفتح بسرعة وبدون نت. بياناتك نفسها في الشيت، ونسخة منها في الجهاز
 // الصفحة تفتح من المحفوظ فورًا، وتتحدث من النت بالخلفية (والصفحة نفسها تكتشف النسخة الجديدة وتحدّث)
-const CACHE = 'yaqatha-v5', FONTS = 'yaqatha-fonts-v1';
+const CACHE = 'yaqatha-v6', FONTS = 'yaqatha-fonts-v1';
 const FILES = ['./', 'index.html', 'luqma.html', 'qirsh.html', 'mufakkira.html', 'manifest.json', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable.png?v=2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

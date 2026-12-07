@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261207234413"><title>مُفكّرة</title>
+<meta name="build" content="20261207234543"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -601,7 +601,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261207234413';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261207234543';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['study',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7\"/></svg>",'المذاكرة'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات'],['proj',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19l4-1 9-9a3 3 0 0 0-4-4l-9 9zM14 6l4 4\"/></svg>",'المشاريع']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -999,7 +999,8 @@ function parse(raw){
  return P}
 const REM={none:'بدون تنبيه',at:'وقت الموعد',day:'قبلها بيوم',morning:'صباح يومها',hour:'قبلها بساعة'};
 
-const kmLeft=t=>t.km?(t.km.at||0)+t.km.every-(L.set.km||0):null;
+// عداد السيارة انشال (7 ديسمبر): كل شي بالتاريخ بس، أقل إدخال
+const kmLeft=t=>null;
 function roll(t,on){const T=on||TODAY();t.hist=[T,...(t.hist||[])].slice(0,12);t.last=T;if(t.km)t.km.at=L.set.km||0;
  if(t.fixed){let d=addRep(t.due||T,t.rep);while(d<=T)d=addRep(d,t.rep);t.due=d}else t.due=addRep(T,t.rep);t.skips=0}
 const REPS=['1d','wd','1w','2w','3w','1m','2m','3m','6m','1y'];
@@ -1363,7 +1364,7 @@ function viewTasks(){const today=TODAY();const fab=$('fab');if(fab){fab.dataset.
   if(MSUB==='rec'){const rec=rows.filter(([,t])=>t.rep).sort((a,b)=>(a[1].due||'')<(b[1].due||'')?-1:1);const du=rec.filter(([,t])=>repDue(t,today)),la=rec.filter(([,t])=>!repDue(t,today));
    const car=rec.some(([,t])=>t.km);
    const bar=t=>{if(!t.due||!t.last)return '';const tot=Math.max(1,diff(t.due,t.last)),el=diff(today,t.last);let f=Math.min(1,Math.max(0,el/tot));const kl=kmLeft(t);if(kl!=null)f=Math.max(f,Math.min(1,1-kl/t.km.every));return `<div class="mbar"><i style="width:${Math.round(f*100)}%;background:${f>=1?'var(--bad)':(MCAT[t.cat]||MCAT['أخرى'])[0]}"></i></div>`};
-   return sub+`<button type="button" class="mbigadd" data-qadd="r">${ic('M12 5v14M5 12h14',18,2.4)} مهمة دورية جديدة</button>`+(car?`<button type="button" class="mcar" data-car="1"><span>${ic(MI.car,30,1.8)}</span><span class="t"><span>عداد السيارة</span><b>${(L.set.km||0).toLocaleString('en')} كم</b></span><span class="sbtn">حدّث</span></button>`:'')+
+   return sub+`<button type="button" class="mbigadd" data-qadd="r">${ic('M12 5v14M5 12h14',18,2.4)} مهمة دورية جديدة</button>`+
     (rec.length?(du.length?`<div class="mh2"><h2>مستحقة</h2><small>${du.length}</small></div><div class="mlist">${du.map(([id,t])=>`<div class="mrc">${mRow(id,t)}${bar(t)}</div>`).join('')}</div>`:'')+(la.length?`<div class="mh2"><h2>الجاية</h2><small>${la.length}</small></div><div class="mlist">${la.map(([id,t])=>`<div class="mrc">${mRow(id,t)}${bar(t)}</div>`).join('')}</div>`:''):'<div class="empty">ما عندك مهام دورية. اكتب مثلًا «قص أظافري كل أسبوعين» أو «زيت السيارة كل 5000 كم».</div>')+
     ''}
   if(MSUB==='mx'){const QH={1:['سوّها الحين','#7A2420'],2:['حدد لها وقت','#3F6B3A'],3:['خلّصها بسرعة','#C98A1B'],4:['إذا فضيت','#6B7280']};
@@ -1408,7 +1409,7 @@ function openAdd(force){QA.text='';QA.ov={};QA.ed=null;QA.force=force||'';
 function pvHtml(){const p=curP();
  if(!p)return `<div class="mex"><span class="note">جرّب:</span>${EXS[QA.force||''].map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div><div class="acts"><button class="sbtn" type="button" data-close>إلغاء</button>${QA.force?'':'<button class="sbtn" type="button" data-oldform="1">أضف بالطريقة القديمة</button>'}</div>`;
  const ch=[['kind',KIND[p.kind]]];
- if(p.kind==='r'||p.kind==='h')ch.push(['rep',repLabel(p.rep)+(p.km?' أو '+p.km.toLocaleString('en')+' كم':'')]);
+ if(p.kind==='r'||p.kind==='h')ch.push(['rep',repLabel(p.rep)]);
  ch.push(['cat',p.cat]);
  if(p.kind==='h'&&p.est)ch.push(['est',hm(p.est)]);
  if(p.kind==='o'||p.kind==='r'){ch.push(['q',QS[p.q]]);ch.push(['est',hm(p.est||30)])}
@@ -1424,13 +1425,13 @@ function edHtml(k,p){const o=(arr,cur)=>`<div class="opts">${arr.map(([v,l])=>`<
  if(k==='est')return o([5,10,15,30,45,60,90,120,180].map(m=>[m,hm(m)]),p.est);
  if(k==='due')return o([[T,'اليوم'],[addDays(T,1),'بكرة'],[addDays(T,2),'بعد بكرة'],[nextDow(addDays(T,1),4),'الخميس'],[nextDow(addDays(T,1),0),'الأسبوع الجاي']].concat(p.kind==='r'?[['done','سويتها قريب']]:[['','بدون موعد']]),p.due||'')+`<input class="qin" type="date" id="due-in" value="${p.due&&p.due!=='done'?p.due:''}" style="width:auto;margin-top:8px" aria-label="تاريخ">`;
  return ''}
-function repCustom(p,pre='rc'){return `<div class="opts mcust">كل <input class="qin" id="${pre}-n" type="number" min="1" value="${p.rep&&p.rep.n||4}" style="width:64px" aria-label="العدد"><select class="qin" id="${pre}-u" style="width:auto" aria-label="الوحدة"><option value="d">يوم</option><option value="w" selected>أسبوع</option><option value="m">شهر</option><option value="y">سنة</option></select><button type="button" data-repc="${pre}">تم</button></div>`+((p.cat==='السيارة'||p.km)?`<div class="opts mcust">أو كل <input class="qin" id="${pre}-km" type="number" step="500" value="${p.km&&p.km.every||p.km||''}" style="width:96px" aria-label="كيلومتر"> كم <button type="button" data-kmc="${pre}">تم</button></div>`:'')}
+function repCustom(p,pre='rc'){return `<div class="opts mcust">كل <input class="qin" id="${pre}-n" type="number" min="1" value="${p.rep&&p.rep.n||4}" style="width:64px" aria-label="العدد"><select class="qin" id="${pre}-u" style="width:auto" aria-label="الوحدة"><option value="d">يوم</option><option value="w" selected>أسبوع</option><option value="m">شهر</option><option value="y">سنة</option></select><button type="button" data-repc="${pre}">تم</button></div>`}
 function renderPV(){const e=$('qa-pv');if(e)e.innerHTML=pvHtml()}
 function addFromP(p){const T=TODAY();
  if(p.src==='guess'&&Object.keys(QA.ov).some(k=>k!=='title'))L.learn[N(p.title)]={title:p.title,cat:p.cat,q:p.q,est:p.est,kind:p.kind,rep:p.rep,km:p.km};
  if(p.kind==='h'){const r=p.rep||{u:'d',n:1};if(/[wmy]/.test(r.u)){p.kind='r'}else{const hh={name:p.title,days:r.u==='days'?r.days:r.u==='wd'?[0,1,2,3,4]:[],est:p.est||0,cat:p.cat,log:{},from:T};if(r.u==='t')hh.t=r.n;if(r.x)hh.x=r.x;if(/ورد|قران|اذكار الصباح/.test(N(p.title)))hh.at='fajr';else if(/اذكار المسا/.test(N(p.title)))hh.at='asr';L.habits[uid()]=hh;save();toast('انضافت العادة ✓');if(TAB!=='habits')location.hash='habits';return}}
  const t={t:p.title,cat:p.cat,q:p.q,est:p.est||30,due:p.due&&p.due!=='done'?p.due:null,done:false,made:Date.now()};if(p.tm!=null)t.tm=p.tm;
- if(p.kind==='r'){t.rep=p.rep||{n:1,u:'w'};if(p.fixed)t.fixed=1;if(p.km)t.km={every:p.km,at:L.set.km||0};if(p.due==='done')roll(t);else if(!t.due)t.due=T;t.last=t.last||null}
+ if(p.kind==='r'){t.rep=p.rep||{n:1,u:'w'};if(p.fixed)t.fixed=1;if(p.due==='done')roll(t);else if(!t.due)t.due=T;t.last=t.last||null}
  L.tasks[uid()]=t;save();toast(t.rep?'انضافت ✓ الجاية '+rel(t.due):'انضافت المهمة ✓')}
 
 // ----- خيارات المهمة -----
@@ -1438,7 +1439,7 @@ let MID=null;
 function openMore(id){MID=id;const t=L.tasks[id];if(!t)return;const T=TODAY(),kl=kmLeft(t);
  const o=(k,arr,cur)=>`<div class="opts">${arr.map(([v,l])=>`<button type="button" data-me="${k}" data-v="${esc(v)}" class="${String(cur)===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
  $('sbox').innerHTML=`<div class="mpvh">${capOf(t)}<input id="me-t" value="${esc(t.t)}" aria-label="اسم المهمة"></div>
- <p class="note" style="margin:8px 2px">${t.rep?`${repLabel(t.rep)}${t.km?' أو '+t.km.every.toLocaleString('en')+' كم':''} · الجاية: <b>${rel(t.due)}</b>${t.last?' · آخر مرة: '+dshort(t.last):''}`:(t.done?'خلصت':rel(t.due))}${kl!=null?`<br>باقي <b>${Math.max(0,kl).toLocaleString('en')} كم</b> (العداد ${(L.set.km||0).toLocaleString('en')})`:''}</p>
+ <p class="note" style="margin:8px 2px">${t.rep?`${repLabel(t.rep)} · الجاية: <b>${rel(t.due)}</b>${t.last?' · آخر مرة: '+dshort(t.last):''}`:(t.done?'خلصت':rel(t.due))}${kl!=null?`<br>باقي <b>${Math.max(0,kl).toLocaleString('en')} كم</b> (العداد ${(L.set.km||0).toLocaleString('en')})`:''}</p>
  <div class="acts" style="justify-content:flex-start;flex-wrap:wrap;margin-top:4px">${t.done?`<button class="sbtn" type="button" data-m="undo">رجّعها مفتوحة</button>`:`<button class="sbtn ok" type="button" data-m="done">خلصتها اليوم</button>`}${t.rep?`<button class="sbtn" type="button" data-m="skip">تخطَّ هالمرة</button>`:''}</div>
  ${t.done?'':`<div class="f"><label>أجّل</label>${o('post',[[1,'يوم'],[3,'3 أيام'],[7,'أسبوع']],'')}</div>`}
  <div class="f"><label>${t.rep?'الموعد الجاي':'الموعد'}</label>${o('due',[[T,'اليوم'],[addDays(T,1),'بكرة'],[nextDow(addDays(T,1),4),'الخميس'],[nextDow(addDays(T,1),0),'الأسبوع الجاي']].concat(t.rep?[]:[['','بدون']]),t.due||'')}<input class="qin" type="date" id="me-due" value="${t.due||''}" style="width:auto;margin-top:8px" aria-label="تاريخ"></div>

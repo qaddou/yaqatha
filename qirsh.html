@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261207233347"><title>قِرش</title>
+<meta name="build" content="20261207233648"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -444,7 +444,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261207233347';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261207233648';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1105,7 +1105,8 @@ function mopen(kind,id,pre){MF={kind,id,pre:pre||{}};const s=$('sbox');const tod
   <div class="f"><label>${T('من','From')}</label>${accPick('acc',x.acc,false)}</div><div class="f"><label>${T('إلى','To')}</label>${accPick('to',x.to,false)}</div>
   <div class="f"><label>${T('التاريخ','Date')}</label><input type="date" id="m-date" value="${x.date}"></div><div class="f"><label>${T('ملاحظة','Note')}</label><input id="m-note" value="${esc(x.note||'')}"></div>`}
  if(kind==='acc'){const pp=(pre||{}).kind==='pocket'?(pre.par||(Object.entries(L.acc).find(([k])=>Object.values(L.acc).some(x=>x.parent===k&&!x.arch))||[''])[0]):'';const a=id?L.acc[id]:{name:'',bank:pp&&L.acc[pp]?L.acc[pp].bank||L.acc[pp].name:'',kind:(pre||{}).kind==='inv'?'inv':'cur',open:0,parent:pp||undefined};MF.x=JSON.parse(JSON.stringify(a));const cur=id?accBal(id):0;const used=id&&accUsed(id);
-  h=`<h3>${id?T('تعديل الحساب','Edit account'):T('حساب جديد','New account')}</h3><div class="two"><div class="f"><label>${T('البنك','Bank')}</label><input id="m-bank" value="${esc(a.bank||'')}" placeholder="D360, SNB, STC Bank" list="m-banks"><datalist id="m-banks">${['D360','SNB','STC Bank','الراجحي','الإنماء','الرياض','Cash'].map(b=>`<option value="${b}">`).join('')}</datalist></div><div class="f"><label>${T('اسم الحساب','Account name')}</label><input id="m-name" value="${esc(a.name||'')}" placeholder="${T('مثل: D360-1 أو الادخار','e.g. Savings')}"></div></div>
+  h=`<h3>${id?T('تعديل الحساب','Edit account'):T('حساب جديد','New account')}</h3><div class="two"><div class="f"><label>${T('البنك','Bank')}</label><input id="m-bank" value="${esc(a.bank||'')}" placeholder="${T('اكتب أو اختر تحت','Type or pick below')}"></div><div class="f"><label>${T('اسم الحساب','Account name')}</label><input id="m-name" value="${esc(a.name||'')}" placeholder="${T('مثل: D360-1 أو الادخار','e.g. Savings')}"></div></div>
+  <div class="opts qbanks">${[...new Set(Object.values(L.acc).map(x=>x.bank).filter(Boolean).concat(['الأهلي','الأهلي كابيتال','الراجحي','D360','STC Bank','الإنماء','الرياض','نقدي']))].slice(0,10).map(bk=>`<button type="button" data-qbank="${esc(bk)}" class="${a.bank===bk?'on':''}">${esc(bk)}</button>`).join('')}</div>
   <div class="f"><label>${T('النوع','Type')}</label>${chipRow('kind',ACCKINDS.map(k=>[k[0],T(k[1],k[2])]),a.kind)}</div>
   <div class="f"><label>${T('لون الحساب','Account color')}</label><div class="opts" data-qpick="col"><button type="button" data-v="" class="${a.col?'':'on'}">${id?adot(id):''}${T('تلقائي','Auto')}</button>${ACOLS.map(co=>`<button type="button" data-v="${co}" class="cdot${a.col===co?' on':''}" style="background:${co}" aria-label="${co}"></button>`).join('')}</div></div>
   ${(()=>{const tops=Object.entries(L.acc).filter(([k,v])=>k!==id&&!v.parent&&!v.arch);return tops.length&&!(id&&accKids(id).length)?`<div class="f"><label>${T('محفظة داخل حساب؟ (مثل جيوب D360)','Pocket inside an account?')}</label>${chipRow('parent',[['',T('لا، حساب مستقل','No, standalone')]].concat(tops.map(([k])=>[k,accName(k)])),a.parent||'')}</div>`:''})()}
@@ -1276,6 +1277,7 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
  if(d.qiva!==undefined){IVA=d.qiva;render();return}
  if(d.qilink){let n=0;for(const [id,aid] of Object.entries(ILINK))if(L.inv[id]&&!invAccOf(id)&&L.acc[aid]){L.inv[id].acc=aid;n++}ILINK={};save();render();toast(T(`انربط ${n} ✓`,`${n} linked ✓`));return}
  if(d.qicash){mopen('icash',d.qicash);return}
+ if(d.qbank!==undefined){const i=$('m-bank');if(i)i.value=d.qbank;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
  if(d.qdivinv){const pd=mval('m-date');mopen('div',null,{inv:d.qdivinv,date:pd||undefined});return}
  if(d.qdivin){const x=divUpcoming().find(u=>u.id===d.qdivin);mopen('div',null,{inv:d.qdivin,ps:x?x.ps:''});return}
  if(d.qdivon){L.set.divInc=!divOn();if(L.set.divInc)delete L.set.divInc;save();render();toast(divOn()?T('التوزيعات تنحسب من الدخل ✓','Dividends count as income ✓'):T('التوزيعات ما تنحسب من الدخل','Dividends not counted as income'));return}

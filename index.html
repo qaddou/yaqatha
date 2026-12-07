@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261207230921"><title>يَقَظة</title>
+<meta name="build" content="20261207232815"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -39,7 +39,7 @@ e.innerHTML=(P[2]?'<span class="g" style="background:radial-gradient(circle,'+P[
  '<svg class="s" preserveAspectRatio="none"><defs><pattern id="yqspp" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 18 L9 0 L18 18 Z" fill="#A8322D"/><path d="M18 18 L27 0 L36 18 Z" fill="#D9A441"/></pattern></defs><rect width="100%" height="18" fill="'+P[6]+'"/><rect width="100%" height="18" fill="url(#yqspp)"/></svg>';
 document.documentElement.appendChild(e);
 var mt=document.querySelector('meta[name="theme-color"]'),ot=mt&&mt.content;if(mt)mt.content=P[0];
-var t0=Date.now(),done=0;function go(){if(done)return;done=1;setTimeout(function(){e.classList.add('out');if(mt)mt.content=ot;setTimeout(function(){e.remove()},400)},Math.max(0,900-(Date.now()-t0)))}
+var t0=Date.now(),done=0;function go(){if(done)return;done=1;setTimeout(function(){e.classList.add('out');if(mt)mt.content=ot;setTimeout(function(){e.remove()},400)},Math.max(0,1500-(Date.now()-t0)))}
 if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(go,3000)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
 <style>
@@ -351,7 +351,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261207230921';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261207232815';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -598,6 +598,22 @@ function holding(id,at){const h=L.inv[id];const ops=Object.entries(L.iop||{}).fi
  const unreal=value-cost,total=unreal+real+div;
  return {qty,cost:Math.round(cost),avg:qty?cost/qty/100:0,value,unreal:Math.round(unreal),real:Math.round(real),div,fees,put,got,total:Math.round(total),pct:put?total/put*100:0,price,closed:!qty&&ops.length>0,ops,known:!qty||price!=null}}
 function portfolio(){let cost=0,value=0,total=0,div=0,put=0;const rows=[];for(const id of Object.keys(L.inv||{})){const h=holding(id);if(L.inv[id].arch)continue;cost+=h.cost;value+=h.value;total+=h.total;div+=h.div;put+=h.put;rows.push([id,h])}return {cost,value,total,div,put,pct:put?total/put*100:0,rows}}
+// ---- حسابات الاستثمار: كل سهم أو صندوق تحت حساب، والحساب = اللي داخل الأسهم + النقدي ----
+const invAccs=()=>Object.entries(L.acc).filter(([,a])=>a.kind==='inv'&&!a.arch).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0));
+const invAccOf=id=>{const a=(L.inv[id]||{}).acc;return a&&L.acc[a]?a:''};
+function invAccStat(aid,pf){pf=pf||portfolio();let hold=0,n=0,fund=0;for(const [id,h] of pf.rows){if(h.closed||invAccOf(id)!==aid)continue;hold+=h.value;n++;if(/صندوق|fund/i.test(L.inv[id].kind||''))fund++}const cash=accBal(aid);return {hold,cash,tot:hold+cash,n,fund:n>0&&fund===n}}
+// ---- التوزيعات: تنحسب من الدخل الشهري، والجاي يتوقع من تاريخ كل سهم ----
+const divOn=()=>(L.set||{}).divInc!==false;
+const divOps=()=>Object.entries(L.iop||{}).filter(([,o])=>o.type==='div'&&L.inv&&L.inv[o.inv]&&o.date);
+function divIn(p){return divOn()?divOps().filter(([,o])=>o.date.startsWith(p)).reduce((a,[,o])=>a+(o.h||0),0):0}
+function divPS(o){if(o.ps>0)return +o.ps;const q=holding(o.inv,o.date).qty;return q>0?(o.h||0)/100/q:0}
+const divGap=g=>g<=31?T('كل شهر','monthly'):g<=91?T('كل 3 شهور تقريبًا','about quarterly'):g<=182?T('مرتين بالسنة','twice a year'):T('كل سنة','yearly');
+function divNext(id){const h=holding(id);if(!h.qty)return null;const ds=divOps().filter(([,o])=>o.inv===id).map(([,o])=>o).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);if(!ds.length)return null;
+ const gs=[];for(let i=1;i<ds.length;i++){const g=Math.round((new Date(ds[i].date+'T12:00')-new Date(ds[i-1].date+'T12:00'))/864e5);if(g>20)gs.push(g)}gs.sort((a,b)=>a-b);
+ let g=gs.length?gs[Math.floor(gs.length/2)]:365;g=g<45?30:g<135?91:g<250?182:365;
+ const last=ds[ds.length-1],t=TODAY();let d=addDays(last.date,g);while(d<addDays(t,-20))d=addDays(d,g);
+ const ps=divPS(last);return {id,date:d,ps,qty:h.qty,h:Math.round(ps*h.qty*100),gap:g,n:ds.length,late:d<t}}
+function divUpcoming(){return Object.keys(L.inv||{}).filter(id=>!L.inv[id].arch).map(divNext).filter(x=>x&&x.h>0&&x.date<=addDays(TODAY(),400)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)}
 // ---- تاريخ الأسعار: كل تحديث ينحفظ بتاريخه عشان نقارن بالشهر الماضي ----
 function setPrice(id,v,d){const x=L.inv[id];if(!x)return;d=d||TODAY();x.ph=x.ph||{};if(x.pdate&&x.price!==''&&x.price!=null&&!(x.pdate in x.ph))x.ph[x.pdate]=+x.price;x.ph[d]=+v;if(!x.pdate||d>=x.pdate){x.price=+v;x.pdate=d}
  const ks=Object.keys(x.ph).sort();if(ks.length>420)ks.slice(0,ks.length-420).forEach(k=>delete x.ph[k])}
@@ -626,7 +642,7 @@ const monthEnd=(p=ym())=>{const [y,m]=p.split('-').map(Number);return dkey(new D
 const isPocket=id=>!!(id&&L.acc[id]&&L.acc[id].fill>0&&!L.acc[id].arch);
 const pockets=()=>Object.entries(L.acc).filter(([id])=>isPocket(id)).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0));
 const fillTotal=()=>pockets().reduce((a,[,x])=>a+x.fill,0);
-function budget(p=ym()){const all=monthSum(p,'out'),inc=monthSum(p,'in');const sal=L.set.salary||0;const base=Math.max(sal,inc);
+function budget(p=ym()){const all=monthSum(p,'out'),inc=monthSum(p,'in')+divIn(p);const sal=L.set.salary||0;const base=Math.max(sal,inc);
  const out=txIn(p,'out').filter(([,x])=>!isPocket(x.acc)).reduce((a,[,x])=>a+x.h,0);
  const planned=txIn(p,'out',false).filter(([,x])=>!isPaid(x)).reduce((a,[,x])=>a+x.h,0);
  const reserved=p===ym()?comDue(monthEnd(p)).filter(([,c])=>!isPocket(c.acc)).reduce((a,[,c])=>a+c.h,0):0;
@@ -636,7 +652,7 @@ function finTotals(){let bank=0,shown=[];for(const [id,a] of Object.entries(L.ac
  const invCash=Object.entries(L.acc).filter(([,a])=>a.kind==='inv').reduce((s,[id])=>s+accBal(id),0);
  return {bank:bank+na,na,inv:pf.value+invCash,total:bank+na+pf.value+invCash,pf}}
 // لنَفَس (الصفحة الرئيسية)
-function money(){const p=ym();const t=finTotals();return {inc:monthSum(p,'in'),out:monthSum(p,'out'),bal:t.total,by:byCat(p),save:monthSum(p,'in')-monthSum(p,'out')}}
+function money(){const p=ym();const t=finTotals(),inc=monthSum(p,'in')+divIn(p);return {inc,out:monthSum(p,'out'),bal:t.total,by:byCat(p),save:inc-monthSum(p,'out')}}
 
 // ===== المساعد: يفهم الجمل ويجاوب من بياناتك فقط (قواعد ثابتة، مو ذكاء اصطناعي) =====
 const BANKAL=[['snb','الاهلي','الاهلي السعودي','snb','ncb'],['rajhi','الراجحي','rajhi'],['inma','الانماء','alinma','inma'],['riyad','الرياض','riyad'],['d360','d360','دي360','دي 360'],['stc','stc','اس تي سي','stc bank','stcpay','stc pay'],['cash','كاش','نقد','نقدي','cash','الكاش'],['bilad','البلاد','bilad'],['sab','ساب','الاول','sab'],['anb','العربي','anb'],['fransi','الفرنسي','fransi'],['jazira','الجزيره','jazira']];

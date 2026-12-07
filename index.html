@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261207234543"><title>يَقَظة</title>
+<meta name="build" content="20261208000611"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -351,7 +351,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261207234543';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261208000611';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -761,7 +761,6 @@ function dayPlan(D){const gs=gapsFor(D).map(g=>({...g,cur:g.from})),placed=[],un
  const isFoot=S=>S.blocks.some(b=>b.days.includes(dow(D))&&/كور/.test(b.name));
  Object.entries(L.habits).forEach(([id,h])=>{if(!h.est||!habDueOn(h,D))return;if(h.t&&(weekCount(h,D)>=h.t&&!habDone(h,D)))return;if(h.t&&isFoot(SCH())&&!habDone(h,D))return;
   const at=HAT[h.at],pb=at?busyFor(D).find(b=>b.pk===at):null;put({hab:id,h},h.est,at?(pb?pb.to:prayers(D)[at]+30):h.at==='morning'?gapsFor(D)[0]&&gapsFor(D)[0].from:null)});
- try{if(D>=TODAY())studyFor(D).forEach(x=>{if(put({study:x},x.min,null))tm+=x.min})}catch(e){}
  const ts=openFor(D).filter(([,t])=>!(t.q===4&&!(t.due&&t.due<=D))).sort((a,b)=>rank(a[1],D)-rank(b[1],D));
  const now_=t=>!t.due||t.due<=D||(t.rep&&repDue(t,D));
  ts.filter(([,t])=>now_(t)).forEach(([id,t])=>{const e=t.est||30;if(tm+e>cap||!put({task:id,t},e,t.tm??null))un.push([id,t]);else tm+=e});
@@ -772,7 +771,7 @@ function bestDay(D){let b=null,bf=0;for(let i=1;i<7;i++){const k=addDays(D,i),f=
 function missRate(h){const T=TODAY();if(h.t){let bad=0;for(let i=1;i<=3;i++){const ws=addDays(wkStart(T),-7*i);if(ws<(h.from||''))continue;let c=0;for(let j=0;j<7;j++)if(habDone(h,addDays(ws,j)))c++;if(c<h.t)bad++}return {r:bad/3,txt:`ما وصلت ${h.t} مرات في ${bad} من آخر 3 أسابيع`}}
  let due=0,miss=0;for(let i=1;i<=14;i++){const k=addDays(T,-i);if(!habDueOn(h,k))continue;due++;if(!habDone(h,k))miss++}return {r:due>=5?miss/due:0,txt:`فوّتها ${miss} من آخر ${due} مرة`}}
 // الأسئلة
-const ASKS=[['study','عندي وقت أذاكر؟'],['fit','أخلص مهامي قبل النوم؟'],['first','وش أسوي أول؟'],['load','محمّل نفسي؟'],['free','كم وقتي الفاضي؟'],['week','وين راح وقتي؟']];
+const ASKS=[['fit','أخلص مهامي قبل النوم؟'],['first','وش أسوي أول؟'],['load','محمّل نفسي؟'],['free','كم وقتي الفاضي؟'],['week','وين راح وقتي؟']];
 function askKind(s){s=N(s);if(/ذاكر|مذاكره|ادرس|دراسه/.test(s))return 'study';if(/اخلص|قبل النوم|الحق/.test(s))return 'fit';if(/اول|ابدا|اولوي|ارتب/.test(s))return 'first';if(/محمل|ضغط|كثير|زحمه/.test(s))return 'load';if(/فاضي|فراغ|متاح/.test(s))return 'free';if(/ضاع|راح|ضيعت|وين/.test(s))return 'week';return ''}
 function answer(kind,D){const pl=dayPlan(D),isT=D===TODAY(),dl=isT?'اليوم':DAYS[dow(D)];const nm=isT?nowMin():0,left=pl.gs.reduce((a,g)=>a+Math.max(0,g.to-Math.max(g.from,nm)),0);
  if(kind==='study'){const st=openFor(addDays(D,7)).filter(([,t])=>t.cat==='الجامعة');if(!st.length)return `ما عندك مذاكرة مفتوحة. وقتك الفاضي ${dl}: <b>${hm(pl.free)}</b>.`;
@@ -795,7 +794,6 @@ function answer(kind,D){const pl=dayPlan(D),isT=D===TODAY(),dl=isT?'اليوم':
 const TPL={
  yt:{name:'قناة يوتيوب',ic:'video',ph:[['التخطيط',[['اختر مجال القناة',45],['شوف 5 قنوات منافسة وسجّل وش يميزها',60],['حدّد جمهورك',30],['حدّد هوية القناة: الأسلوب والألوان',45]]],['التجهيز',[['اختر اسم القناة',30],['سوّ الشعار والبانر',90],['جهّز المعدات: جوال، مايك، إضاءة',60],['تعلّم مونتاج أساسي',180],['أنشئ القناة',20],['حسابات تيك توك وانستقرام للقناة',20,1]]],['أول مقطع',[['اكتب 10 أفكار مقاطع',30],['اكتب سكربت أول مقطع',60],['صوّر المقطع',90],['المونتاج',120],['سوّ الصورة المصغرة',30]]],['النشر',[['ارفع واكتب العنوان والوصف',30],['انشر',10],['انشر مقطع قصير يروّج له',30,1],['راجع الأداء بعد أسبوع',20]]]]},
  video:{name:'مقطع',ic:'video',ph:[['التجهيز',[['حدّد فكرة المقطع',20],['اكتب السكربت',45],['جهّز المكان والإضاءة',20,1]]],['الإنتاج',[['صوّر',60],['المونتاج',90],['الصورة المصغرة',20]]],['النشر',[['انشر واكتب الوصف',15],['رد على التعليقات أول يوم',15,1]]]]},
- exam:{name:'مذاكرة',ic:'grad',ph:[['التجهيز',[['اجمع المحاضرات والملخصات',30],['قسّم المنهج لـ 4 أجزاء',20]]],['المذاكرة',[['ذاكر الجزء 1',90],['ذاكر الجزء 2',90],['ذاكر الجزء 3',90],['ذاكر الجزء 4',90],['حل أسئلة سنوات سابقة',90]]],['المراجعة',[['راجع النقاط الصعبة',60],['اختبار تجريبي بوقت',90,1],['مراجعة أخيرة خفيفة',45]]]]},
  raise:{name:'زيادة الراتب',ic:'coin',ph:[['التجهيز',[['اكتب إنجازاتك هالسنة بالأرقام',60],['اعرف رواتب نفس وظيفتك بالسوق',45],['حدّد الرقم اللي تطلبه وأقل رقم تقبله',20]]],['الطلب',[['جهّز كلامك وتدرّب عليه',30],['اطلب اجتماع مع مديرك',10],['الاجتماع',30]]],['بعده',[['أرسل ملخص الاجتماع بإيميل',15],['تابع بعد أسبوعين',10]]]]},
  learn:{name:'تعلّم',ic:'book',ph:[['البداية',[['اختر مصدر واحد: كورس أو كتاب',30],['قسّمه لدروس',20]]],['التعلّم',[['الدروس 1–3',90],['الدروس 4–6',90],['الدروس 7–9',90]]],['التطبيق',[['مشروع صغير تطبّق فيه',120],['شارك اللي تعلمته',30,1]]]]},
  trip:{name:'سفر',ic:'plane',ph:[['قبل',[['حدّد الميزانية في قِرش',20],['احجز الطيران والسكن',60],['تأكد من الجواز والتأشيرة',20]]],['التجهيز',[['قائمة الأغراض',20],['جهّز الشنطة',45]]]]},

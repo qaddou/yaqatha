@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208000611"><title>يَقَظة</title>
+<meta name="build" content="20261208011422"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -135,6 +135,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .lock .lkm{min-height:22px;font-size:14px;color:#A8322D;margin:6px 0}
 .lock .lkgo{width:100%;max-width:340px;background:#D9A441;color:#1E1B2E;border:0;border-radius:16px;padding:15px 0;font:inherit;font-weight:700;font-size:17px;cursor:pointer;min-height:52px}
 #login .box{background:none;box-shadow:none;padding:0;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center}
+.chv{display:block;flex:none}
+.qmonth{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}.qmonth b{min-width:110px;text-align:center}
+.qmonth [data-qm="-1"],.qmonth [data-qm="1"]{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;display:inline-grid;place-items:center}
+.qmonth [data-qm="all"]{margin-inline-start:6px}
+.kst [data-qd]{width:34px;height:34px;padding:0;display:inline-grid;place-items:center}
+.daybar button,.ydays button,.hwnav button{display:inline-grid;place-items:center}
 /* nav inside each app: bottom on phone, side rail on wide screens */
 nav.appnav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:4px 6px calc(6px + env(safe-area-inset-bottom))}
 nav.appnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;padding:6px 0;color:var(--muted);font-weight:700;border:0;background:none;cursor:pointer;border-radius:10px}
@@ -351,7 +357,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261208000611';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261208011422';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -772,11 +778,8 @@ function missRate(h){const T=TODAY();if(h.t){let bad=0;for(let i=1;i<=3;i++){con
  let due=0,miss=0;for(let i=1;i<=14;i++){const k=addDays(T,-i);if(!habDueOn(h,k))continue;due++;if(!habDone(h,k))miss++}return {r:due>=5?miss/due:0,txt:`فوّتها ${miss} من آخر ${due} مرة`}}
 // الأسئلة
 const ASKS=[['fit','أخلص مهامي قبل النوم؟'],['first','وش أسوي أول؟'],['load','محمّل نفسي؟'],['free','كم وقتي الفاضي؟'],['week','وين راح وقتي؟']];
-function askKind(s){s=N(s);if(/ذاكر|مذاكره|ادرس|دراسه/.test(s))return 'study';if(/اخلص|قبل النوم|الحق/.test(s))return 'fit';if(/اول|ابدا|اولوي|ارتب/.test(s))return 'first';if(/محمل|ضغط|كثير|زحمه/.test(s))return 'load';if(/فاضي|فراغ|متاح/.test(s))return 'free';if(/ضاع|راح|ضيعت|وين/.test(s))return 'week';return ''}
+function askKind(s){s=N(s);if(/اخلص|قبل النوم|الحق/.test(s))return 'fit';if(/اول|ابدا|اولوي|ارتب/.test(s))return 'first';if(/محمل|ضغط|كثير|زحمه/.test(s))return 'load';if(/فاضي|فراغ|متاح/.test(s))return 'free';if(/ضاع|راح|ضيعت|وين/.test(s))return 'week';return ''}
 function answer(kind,D){const pl=dayPlan(D),isT=D===TODAY(),dl=isT?'اليوم':DAYS[dow(D)];const nm=isT?nowMin():0,left=pl.gs.reduce((a,g)=>a+Math.max(0,g.to-Math.max(g.from,nm)),0);
- if(kind==='study'){const st=openFor(addDays(D,7)).filter(([,t])=>t.cat==='الجامعة');if(!st.length)return `ما عندك مذاكرة مفتوحة. وقتك الفاضي ${dl}: <b>${hm(pl.free)}</b>.`;
-  const need=st.reduce((a,[,t])=>a+(t.est||30),0),pp=pl.placed.filter(p=>p.it.t&&p.it.t.cat==='الجامعة'),big=Math.max(0,...pl.gs.map(g=>g.to-g.from));
-  return (pp.length?`إيه. حطيت لك ${pp.map(p=>`<b>${esc(p.it.t.t)}</b> من ${fmt(p.from)} لين ${fmt(p.to)}`).join('، و')}.`:`لا للأسف. أطول وقت فاضي ${dl} <b>${hm(big)}</b>، والمذاكرة تحتاج ${hm(need)}.`)+(need>pl.free?`<br>مذاكرتك كلها تحتاج ${hm(need)}، ووقتك ${dl} ${hm(pl.free)}. قسّمها، أو استغل ${bestDay(D)}.`:'')}
  if(kind==='fit'){const dd=t=>t.due&&t.due<=D;const ts=pl.placed.filter(p=>p.it.task&&!p.it.t.done&&dd(p.it.t)&&(!isT||p.to>nm)),un=pl.un.filter(([,t])=>dd(t));if(!ts.length&&!un.length)return `ما عندك مهام موعدها ${dl}. باقي لك <b>${hm(left)}</b> فاضية.`;
   const need=ts.reduce((a,p)=>a+(p.to-p.from),0)+un.reduce((a,[,t])=>a+(t.est||30),0);
   return need<=left?`إيه، تلحق. باقي لك <b>${hm(left)}</b> فاضية قبل النوم، ومهامك تحتاج ${hm(need)}.`:`لا. تحتاج <b>${hm(need)}</b> وباقي لك ${hm(left)} قبل النوم.${un.length?` أجّل: ${un.slice(0,3).map(([,t])=>esc(t.t)).join('، ')}.`:''}`}

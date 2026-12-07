@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208000611"><title>قِرش</title>
+<meta name="build" content="20261208011422"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -135,6 +135,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .lock .lkm{min-height:22px;font-size:14px;color:#A8322D;margin:6px 0}
 .lock .lkgo{width:100%;max-width:340px;background:#D9A441;color:#1E1B2E;border:0;border-radius:16px;padding:15px 0;font:inherit;font-weight:700;font-size:17px;cursor:pointer;min-height:52px}
 #login .box{background:none;box-shadow:none;padding:0;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center}
+.chv{display:block;flex:none}
+.qmonth{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}.qmonth b{min-width:110px;text-align:center}
+.qmonth [data-qm="-1"],.qmonth [data-qm="1"]{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;display:inline-grid;place-items:center}
+.qmonth [data-qm="all"]{margin-inline-start:6px}
+.kst [data-qd]{width:34px;height:34px;padding:0;display:inline-grid;place-items:center}
+.daybar button,.ydays button,.hwnav button{display:inline-grid;place-items:center}
 /* nav inside each app: bottom on phone, side rail on wide screens */
 nav.appnav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:4px 6px calc(6px + env(safe-area-inset-bottom))}
 nav.appnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;padding:6px 0;color:var(--muted);font-weight:700;border:0;background:none;cursor:pointer;border-radius:10px}
@@ -447,7 +453,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261208000611';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261208011422';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -889,7 +895,7 @@ function vSum(){const p=ym(),b=budget(),k=TODAY(),dk=QD||k;
  const t=finTotals(),own=Object.keys(L.debt||{}).reduce((a,id)=>{const d=L.debt[id];if(d.arch)return a;const l=Math.max(0,debtLeft(id));return a+(d.dir==='in'?l:-l)},0);
  return `${askBox()}${hero}${kWins()}${divCard()}
  ${up.length?kSt(T('القادم عليك','Coming up'),`<button type="button" data-qgob="bills">${T('كل الفواتير','All bills')} ${kic('back',14)}</button>`)+`<div class="kcard">${up.slice(0,4).map(([id,c])=>`<div class="krow"><span class="kico">${kic(kicOf(c.name,c.cat))}</span><button type="button" class="ktx qlink" data-qcom="${id}" style="background:none;border:0;text-align:start;font:inherit;color:inherit;padding:0"><b>${esc(c.name)}</b><small class="${c.due<k?'r':''}">${dueName(c.due)}${c.left>0?' · '+T('باقي ','left ')+c.left:''}</small></button><div class="kend">${c.vary?`<span class="kbadge">~${MN(c.h)}</span>`:kA(c.h)}<button type="button" class="kpay" data-qpay="${id}">${kic('check',14)} ${T('دفعت','Paid')}</button></div></div>`).join('')}</div>`:''}
- ${kSt(qdName(dk)+' · '+MN(ts)+' '+T('ر.س','SAR'),`<span style="display:flex"><button type="button" data-qd="-1" aria-label="${T('اليوم اللي قبل','Previous day')}">›</button>${dk<k?`<button type="button" data-qd="1" aria-label="${T('اليوم اللي بعد','Next day')}">‹</button>`:''}</span>`)}
+ ${kSt(qdName(dk)+' · '+MN(ts)+' '+T('ر.س','SAR'),`<span style="display:flex"><button type="button" data-qd="-1" aria-label="${T('اليوم اللي قبل','Previous day')}"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>${dk<k?`<button type="button" data-qd="1" aria-label="${T('اليوم اللي بعد','Next day')}"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`:''}</span>`)}
  <div class="kcard">${today.length?today.map(([id,x])=>`<button type="button" class="krow" data-qedit="${id}"><span class="kico n">${kic(kicOf(x.desc,x.cat))}</span><span class="ktx"><b>${esc(x.desc||catName(x.cat))}</b><small>${esc(catName(x.cat))}${x.acc?' · '+adot(x.acc)+esc(accName(x.acc)):''}</small></span>${kA(x.h)}</button>`).join(''):`<div class="krow"><span class="ktx"><small>${T('ما صرفت شي','Nothing spent')}</small></span></div>`}</div>
  ${kSt(T('كل اللي تملكه','Everything you own'))}
  <section class="kcard kassets"><div style="display:flex;align-items:baseline;justify-content:space-between"><span class="muted" style="font-size:13px">${T('بعد الديون','net of debts')}</span><span class="kamt"><span class="kn t">${MN(t.total+own)}</span><small>${T('ر.س','SAR')}</small></span></div>
@@ -1062,7 +1068,7 @@ function vTx(){const m=QF.m||ym();const q=qn(QF.q);
  const out=arr.filter(([,x])=>x.type==='out'&&isPaid(x)&&!x.debt).reduce((a,[,x])=>a+x.h,0),inc=arr.filter(([,x])=>x.type==='in'&&isPaid(x)&&!x.debt).reduce((a,[,x])=>a+x.h,0);
  const cats=Object.entries(L.cat).filter(([,c])=>!c.parent).map(([id,c])=>[id,c.icon+' '+catName(id)]);
  return `${askBox()}${W('🧾 '+T('الحركات','Activity'),`<div class="qfil"><input type="search" id="qsearch" placeholder="🔎 ${T('بحث','Search')}" value="${esc(QF.q)}">
-  <div class="qmonth"><button type="button" class="sbtn" data-qm="-1">›</button><b>${QF.m==='all'?T('كل الأوقات','All time'):ymName(m)}</b><button type="button" class="sbtn" data-qm="1">‹</button><button type="button" class="sbtn${QF.m==='all'?' ok':''}" data-qm="all">${T('الكل','All')}</button></div>
+  <div class="qmonth"><button type="button" class="sbtn" data-qm="-1" aria-label="${T('الشهر اللي قبل','Previous month')}"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${QF.m==='all'?T('كل الأوقات','All time'):ymName(m)}</b><button type="button" class="sbtn" data-qm="1" aria-label="${T('الشهر اللي بعد','Next month')}"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="sbtn${QF.m==='all'?' ok':''}" data-qm="all">${T('الكل','All')}</button></div>
   <div class="qsel"><select data-qf="type"><option value="">${T('كل الأنواع','All types')}</option>${[['out',T('مصروف','Expense')],['in',T('دخل','Income')],['tr',T('تحويل','Transfer')]].map(([v,l])=>`<option value="${v}" ${QF.type===v?'selected':''}>${l}</option>`).join('')}</select>
   <select data-qf="cat"><option value="">${T('كل التصنيفات','All categories')}</option>${cats.map(([v,l])=>`<option value="${v}" ${QF.cat===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
   <select data-qf="acc"><option value="">${T('كل الحسابات','All accounts')}</option><option value="-" ${QF.acc==='-'?'selected':''}>${T('بدون حساب','No account')}</option>${Object.keys(L.acc).map(id=>`<option value="${id}" ${QF.acc===id?'selected':''}>${esc(accName(id))}</option>`).join('')}</select></div></div>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208191640"><title>يَقَظة</title>
+<meta name="build" content="20261208233815"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -479,7 +479,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261208191640';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261208233815';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -809,7 +809,7 @@ function amtFind(t){const s=qn(t).replace(/(\d),(\d{3})/g,'$1$2');let m=s.match(
 function dateFind(t){const s=qn(t);const d=new Date();if(/قبل امس|قبل البارحه/.test(s))d.setDate(d.getDate()-2);else if(/امس|البارحه/.test(s))d.setDate(d.getDate()-1);
  const m=s.match(/(\d{1,2})\s*[\/\-]\s*(\d{1,2})(?:\s*[\/\-]\s*(\d{2,4}))?/);if(m){const y=m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):d.getFullYear();return dkey(new Date(y,+m[2]-1,+m[1]))}return dkey(d)}
 function finParse(text){const s=qn(text);if(!s)return null;
- const isQ=/[؟?]\s*$/.test(text.trim())||/^(كم|ما|وش|ايش|كيف|هل|وين|متى|how|what|which)\b/.test(s);
+ const nod=!/[0-9٠-٩]/.test(text),isQ=/[؟?]\s*$/.test(text.trim())||/^(كم|وش|ايش|كيف|هل|وين|متى|قديش|شكثر|how|what|which)(?=\s|$)/.test(s)||(nod&&(/^ما(?=\s)/.test(s)||/(^|\s)(كم|وش|ايش|قديش|شكثر|باقي|تبقى|يتبقى|اكثر|رصيد|قارن|مجموع|مصاريفي|دخلي)(?=\s|$)/.test(s)));
  if(isQ)return {q:finAnswer(text)};
  const h=amtFind(text);
  let type=/حولت|تحويل|حول |transfer/.test(s)?'tr':/استلمت|جاني|نزل|نزلي|وصلني|دخل |ربحت|استرجعت|استرداد|راتب|received|salary/.test(s)?'in':'out';

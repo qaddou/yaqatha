@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208191640"><title>مُفكّرة</title>
+<meta name="build" content="20261208233815"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -515,7 +515,7 @@ button.mbk{border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;w
 .hwk{display:flex;gap:2px;align-items:flex-end}
 .hwd{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:2px 1px;cursor:pointer;font:inherit;color:var(--muted);min-width:17px}
 span.hwd{cursor:default;opacity:.5}
-.hwd i{width:8px;height:18px;border-radius:3px;background:var(--line);display:block}.hwd.on i{background:#3F6B3A}.hwd.t i{outline:1.5px solid #D9A441;outline-offset:1px}.hwd.t.on i{background:#D9A441}
+.hwd i{width:8px;height:18px;border-radius:3px;background:var(--line);display:block}.hwd.on i{background:#3F6B3A}.hwd.hwt i{outline:1.5px solid #D9A441;outline-offset:1px}.hwd.hwt.on i{background:#D9A441}
 .hwd small{font-size:9.5px;line-height:1}
 .mpr.p3{background:#C98A1B;color:#fff}:root[data-mode="night"] .mpr.p3{background:#8A5E12;color:#FFF3D6}
 /* اليوم: الحين وبعدها */
@@ -682,7 +682,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261208191640';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261208233815';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات'],['proj',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19l4-1 9-9a3 3 0 0 0-4-4l-9 9zM14 6l4 4\"/></svg>",'المشاريع']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1176,7 +1176,7 @@ const hIcon=h=>h.kind==='sleep'?'moon':h.kind==='wake'?'sun':/سنان|فرش/.t
 // ---------- العادات بشكل جديد ----------
 function habTime(h,k){const v=h.log[k];if(v==null||v<2)return null;return v}
 function habCard(T,hs){if(!hs.length)return '<p class="empty">ما عندك عادات هذا اليوم.</p>';
- const wk=(h,id)=>[...Array(7)].map((_,i)=>{const k=addDays(T,i-6),on=habDone(h,k),fu=k>TODAY();return fu?`<span class="hwd"><i></i><small>${DLET[dow(k)].slice(0,2)}</small></span>`:`<button type="button" class="hwd${i===6?' t':''}${on?' on':''}" ${h.kind?`data-htd="${id}|${k}"`:`data-hab="${id}" data-hd="${k}"`} aria-label="${esc(h.name)} ${DAYS[dow(k)]}: ${on?'تم':'ما تم'}"><i></i><small>${DLET[dow(k)].slice(0,2)}</small></button>`}).join('');
+ const wk=(h,id)=>[...Array(7)].map((_,i)=>{const k=addDays(T,i-6),on=habDone(h,k),fu=k>TODAY();return fu?`<span class="hwd"><i></i><small>${DLET[dow(k)].slice(0,2)}</small></span>`:`<button type="button" class="hwd${i===6?' hwt':''}${on?' on':''}" ${h.kind?`data-htd="${id}|${k}"`:`data-hab="${id}" data-hd="${k}"`} aria-label="${esc(h.name)} ${DAYS[dow(k)]}: ${on?'تم':'ما تم'}"><i></i><small>${DLET[dow(k)].slice(0,2)}</small></button>`}).join('');
  return hs.map(([id,h])=>{const on=habDone(h,T),c=h.log[T]||0;let sub,act;
   if(h.kind){const v=habTime(h,T);sub=v==null?(h.kind==='sleep'?'الهدف قبل 12':'الهدف مع الفجر'):(fmt(v)+' · '+(on?(h.kind==='sleep'?'بدري':'بدري'):'متأخر'));act=`<button type="button" class="hact${v!=null?(on?' on':' late'):''}${window.__hpop===id+'|'+T?' pop':''}" ${T===TODAY()?`data-htime="${id}"`:`data-htd="${id}|${T}"`}>${v!=null?si('check',15)+' '+fmt(v):'الحين'}</button>`}
   else if(h.x>1){sub=c+' من '+h.x+(on&&c<h.x?' · الحد الأدنى تحقق':c>=h.x?' · كامل':'');act=`<button type="button" class="hact${c>=h.x?' on':''}${window.__hpop===id+'|'+T?' pop':''}" data-hab="${id}" data-hd="${T}">${c>=h.x?si('check',15)+' كامل':si('plus',15)+' مرة'}</button>`}

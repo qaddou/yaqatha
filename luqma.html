@@ -90,7 +90,7 @@ async function go(){if(!when()||localStorage.getItem('mc-day')===T||later()>=2||
  var lastW=0,lwk='';(a.rows||[]).forEach(function(r){if(/^d\d{4}-/.test(r.d)&&r.d<'d'+T&&r.d>lwk){try{var j=JSON.parse(r.j);if(j.weight){lastW=+j.weight;lwk=r.d}}catch(e){}}});
  var habs=[],pray=null,prayRow=null;(b.rows||[]).forEach(function(r){if(!r.j)return;var j;try{j=JSON.parse(r.j)}catch(e){return}
   if(r.d.indexOf('m:habits:')===0){if(j.paused||j.kind)return;var lg=j.log||{},due=function(k){return !(j.from&&k<j.from)&&(j.t||!j.days||!j.days.length||j.days.indexOf(dow(k))>=0)};
-   if(j.at==='morning'||j.at==='fajr'){if(due(T)&&lg[T]==null)habs.push({id:r.d,h:j,k:T,l:'اليوم'})}else if(due(Y)&&lg[Y]==null)habs.push({id:r.d,h:j,k:Y,l:'أمس'})}
+   if(due(Y)&&lg[Y]==null)habs.push({id:r.d,h:j,k:Y,l:'أمس'})}
   if(r.d==='m:pray:'+T){prayRow=j}});
  if(day.mc){localStorage.setItem('mc-day',T);return}
  var needS=!day.slp,needW=!day.weight,needF=!(prayRow&&prayRow.f);
@@ -112,9 +112,9 @@ function render(){var el=document.getElementById('mc');if(!el)return;var d=ST.w-
  h+='</div><div class="mcbd">';
  if(ST.needS)h+='<div class="mcs2"><div class="mcsh"><b>قيلولة؟</b></div><div class="mcch">'+[[0,'لا'],[30,'½ ساعة'],[60,'ساعة'],[90,'1½'],[120,'ساعتين']].map(function(x){return '<button type="button" data-nap="'+x[0]+'" class="'+(ST.nap===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div>';
  if(ST.needW)h+='<div class="mcs2"><div class="mcsh"><b>وزنك اليوم</b><small>'+(ST.lastW?'آخر مرة '+ST.lastW:'')+'</small></div><div class="mcw"><button type="button" data-wt="-0.1" aria-label="أقل">−</button><b>'+(ST.wt?ST.wt.toFixed(1):'—')+' <small>كجم</small></b><button type="button" data-wt="0.1" aria-label="أكثر">+</button></div></div>';
- if(ST.needF||ST.habs.length){h+='<div class="mcs2"><div class="mcsh"><b>عاداتك</b><small>اللي ما سجلته بس</small></div>';
+ if(ST.needF||ST.habs.length){h+='<div class="mcs2"><div class="mcsh"><b>عاداتك</b><small>أمس، اللي ما سجلته بس</small></div>';
   if(ST.needF)h+='<div class="mch2"><b>صلاة الفجر</b><div class="mcch">'+[[2,'مسجد'],[1,'بيت'],[3,'عمل']].map(function(x){return '<button type="button" data-fj="'+x[0]+'" class="'+(ST.f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div>';
-  ST.habs.forEach(function(x){var id=x.id+'|'+x.k,v=ST.hv[id];h+='<div class="mch2"><b>'+esc(x.h.name)+' <small style="color:#6B6478;font-weight:400">('+x.l+')</small></b><button type="button" class="hy'+(v===1?' on':'')+'" data-hb="'+esc(id)+'" data-v="1" aria-label="سويتها">✓</button><button type="button" class="hn'+(v===0?' on':'')+'" data-hb="'+esc(id)+'" data-v="0" aria-label="ما سويتها">✕</button></div>'});
+  ST.habs.forEach(function(x){var id=x.id+'|'+x.k,v=ST.hv[id];h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><button type="button" class="hy'+(v===1?' on':'')+'" data-hb="'+esc(id)+'" data-v="1" aria-label="سويتها">✓</button><button type="button" class="hn'+(v===0?' on':'')+'" data-hb="'+esc(id)+'" data-v="0" aria-label="ما سويتها">✕</button></div>'});
   h+='</div>'}
  h+='<button type="button" class="mcsave" data-mc="save">احفظ كله</button><div class="mcnote">اللي تخليه فاضي ما ينحفظ</div></div></div>';
  el.innerHTML=h;bindDrag()}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208153024"><title>قِرش</title>
+<meta name="build" content="20261208154438"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -575,7 +575,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261208153024';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261208154438';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -817,7 +817,7 @@ function holding(id,at){const h=L.inv[id];const ops=Object.entries(L.iop||{}).fi
   else if(o.type==='sell'){const q=Math.min(o.qty,qty);const avg=qty?cost/qty:0;const pr=Math.round(q*o.price*100)-(o.fee||0);real+=pr-avg*q;cost-=avg*q;qty-=q;fees+=o.fee||0;got+=pr}
   else if(o.type==='div')div+=o.h||0;
   else if(o.type==='fee'){cost+=o.fee||0;fees+=o.fee||0;put+=o.fee||0}
-  else if(o.type==='adj'){qty=o.qty}}
+  else if(o.type==='adj'){qty=o.qty;if(o.avg>0){const nc=o.avg*100*qty;put+=nc-cost;cost=nc}}}
  if(Math.abs(qty)<1e-9)qty=0;if(!qty)cost=0;
  const price=at?priceAt(id,at):h.price!=null&&h.price!==''?+h.price:null;const value=price!=null?Math.round(qty*price*100):Math.round(cost);
  const unreal=value-cost,total=unreal+real+div;
@@ -1158,14 +1158,14 @@ function invSheet(id){const v=L.inv[id],h=holding(id);MF={kind:'ix',id,pre:{}};
  const mv=!h.qty?'':`<div class="kisum">${iperChips(pk)}${r&&!r.miss?`${invChart(then,id)}<div class="kmove ${r.diff>=0?'up':'dn'} lt"><b class="kn">${sgn(r.diff)}</b><span class="kn">${pct(r.pct)}</span><small>${perName(pk)}</small></div>
   <div class="kcmp"><div><small>${T('السعر','Price')}</small><span><span class="kn">${(+r.p0).toFixed(2)}</span> ← <b class="kn">${(+r.p1).toFixed(2)}</b></span></div><div><small>${T('قيمة اللي معك','Your value')}</small><span><span class="kn">${MN(r.v0)}</span> ← <b class="kn">${MN(r.v1)}</b></span></div><div><small>${T('أثره على محفظتك','Effect on portfolio')}</small><span><b class="kn ${r.diff>=0?'g':'r'}">${sgn(r.diff)}</b> <small class="muted">${pv?pct(r.diff/(pv-r.diff)*100):''}</small></span></div></div>`:`<p class="note">${T('ما فيه سعر قديم لهالفترة','No older price for this period')}</p>`}</div>`;
  $('sbox').innerHTML=`<h3>${esc(invShort(v.name)||v.name)}</h3>${mv}
- <div class="kgrid" style="border:0;padding:0;margin-bottom:12px"><div><small>${T('القيمة','Value')}</small><span class="kn">${MN(h.value)}</span></div><div><small>${T('ربحك','P/L')}</small><span class="kn ${h.total>=0?'g':'r'}">${MN(h.total)}</span></div><div><small>${T('السعر الحين','Price')}</small><span class="kn">${h.price??'—'}</span></div><div><small>${T('متوسط شرائك','Avg cost')}</small><span class="kn">${h.avg.toFixed(2)}</span></div><div><small>${T('الكمية','Shares')}</small><span class="kn">${+h.qty.toFixed(4)}</span></div><div><small>${T('توزيعات','Dividends')}</small><span class="kn g">${MN(h.div)}</span></div></div>
+ <div class="kgrid" style="border:0;padding:0;margin-bottom:12px"><div><small>${T('القيمة','Value')}</small><span class="kn">${MN(h.value)}</span></div><div><small>${T('ربحك','P/L')}</small><span class="kn ${h.total>=0?'g':'r'}">${MN(h.total)}</span></div><div><small>${T('السعر الحين','Price')}</small><span class="kn">${h.price??'—'}</span></div><button type="button" data-qiop="${id}:adj" style="all:unset;cursor:pointer;display:block"><small>${T('متوسط شرائك','Avg cost')} ✏️</small><span class="kn">${h.avg.toFixed(2)}</span></button><div><small>${T('الكمية','Shares')}</small><span class="kn">${+h.qty.toFixed(4)}</span></div><div><small>${T('توزيعات','Dividends')}</small><span class="kn g">${MN(h.div)}</span></div></div>
  <div class="kgrid2" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
   <button type="button" class="kmet" data-qiop="${id}:buy" style="display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:700;color:var(--ko);min-height:80px;justify-content:center;cursor:pointer">${kic('plus',22)}${T('شراء','Buy')}</button>
   <button type="button" class="kmet" data-qiop="${id}:sell" style="display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:700;color:var(--kr);min-height:80px;justify-content:center;cursor:pointer">${kic('minus',22)}${T('بيع','Sell')}</button>
   <button type="button" class="kmet" data-qiop="${id}:div" style="display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:700;background:var(--kg);color:#1E1B2E;border-color:var(--kg);min-height:80px;justify-content:center;cursor:pointer">${kic('down',22)}${T('توزيعات','Dividend')}</button></div>
  <div class="qprice"><input id="qp-${id}" inputmode="decimal" placeholder="${T('السعر الجديد','New price')}"><button type="button" class="sbtn ok" data-qprice="${id}">${T('حدّث السعر','Update price')}</button></div>
- <details style="margin-top:10px"><summary>${T('العمليات','History')} (${h.ops.length})</summary>${h.ops.slice().reverse().map(([oid,o])=>`<button type="button" class="li qtx" data-qiopedit="${oid}"><div class="t"><b>${{buy:T('شراء','Buy'),sell:T('بيع','Sell'),div:T('توزيعات','Dividend'),fee:T('عمولة','Fee'),adj:T('تعديل عدد','Adjust')}[o.type]}${o.type==='buy'||o.type==='sell'?' '+o.qty+' × '+(+o.price).toFixed(2):o.type==='adj'?' → '+o.qty:''}</b><span>${dshort(o.date)}</span></div><span class="amt">${o.type==='adj'?'':M(Math.abs(iopCash(o)))}</span></button>`).join('')}</details>
- <div class="acts"><button type="button" class="sbtn" data-qiop="${id}:adj">${T('عدّل الكمية','Adjust shares')}</button><button type="button" class="sbtn" data-qinvedit="${id}">${T('تعديل','Edit')}</button><button class="sbtn" data-close type="button">${T('إغلاق','Close')}</button></div>`;
+ <details style="margin-top:10px"><summary>${T('العمليات','History')} (${h.ops.length})</summary>${h.ops.slice().reverse().map(([oid,o])=>`<button type="button" class="li qtx" data-qiopedit="${oid}"><div class="t"><b>${{buy:T('شراء','Buy'),sell:T('بيع','Sell'),div:T('توزيعات','Dividend'),fee:T('عمولة','Fee'),adj:T('تعديل عدد','Adjust')}[o.type]}${o.type==='buy'||o.type==='sell'?' '+o.qty+' × '+(+o.price).toFixed(2):o.type==='adj'?' → '+o.qty+(o.avg?' · '+T('متوسط','avg')+' '+(+o.avg).toFixed(2):''):''}</b><span>${dshort(o.date)}</span></div><span class="amt">${o.type==='adj'?'':M(Math.abs(iopCash(o)))}</span></button>`).join('')}</details>
+ <div class="acts"><button type="button" class="sbtn" data-qiop="${id}:adj">${T('عدّل الكمية أو المتوسط','Fix shares or avg')}</button><button type="button" class="sbtn" data-qinvedit="${id}">${T('تعديل','Edit')}</button><button class="sbtn" data-close type="button">${T('إغلاق','Close')}</button></div>`;
  $('sheet').classList.remove('hidden')}
 // ---------- حساباتي ----------
 function vAccounts(){const all=Object.entries(L.acc).filter(([,a])=>!a.arch).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0));const tops=all.filter(([,a])=>!a.parent||!L.acc[a.parent]);
@@ -1272,11 +1272,11 @@ function mopen(kind,id,pre){MF={kind,id,pre:pre||{}};const s=$('sbox');const tod
   ${id?`<div class="qdanger"><button type="button" class="sbtn" data-qarch="inv">${v.arch?T('↩︎ رجّعه','Unarchive'):T('🗄️ أرشف','Archive')}</button><button type="button" class="sbtn bad" data-qdel="inv">🗑️ ${T('حذف مع عملياته','Delete with history')}</button></div>`:`<p class="note">${T('بعد الحفظ أضف أول عملية شراء: عدد الأسهم وسعرها والعمولة.','After saving, add the first buy.')}</p>
   <div class="two"><div class="f"><label>${T('عدد الأسهم (اختياري)','Shares (optional)')}</label><input id="m-qty" inputmode="decimal"></div><div class="f"><label>${T('سعر الشراء','Buy price')}</label><input id="m-bp" inputmode="decimal"></div></div><div class="two"><div class="f"><label>${T('العمولة','Fee')}</label><input id="m-fee" inputmode="decimal"></div><div class="f"><label>${T('تاريخ الشراء','Date')}</label><input type="date" id="m-date" value="${today}"></div></div>${ias.length?`<div class="f">${chipRow('icash',[['1',T('اخصمها من النقدي','Take from cash')],['0',T('لا، شريتها من زمان','No, bought long ago')]],MF.ic)}</div>`:''}`}`}
  if(kind==='iop'){const o=id?L.iop[id]:Object.assign({inv:pre.inv,type:pre.type||'buy',qty:'',price:'',fee:0,h:0,date:today,acc:pre.type==='adj'?'':invAccOf(pre.inv)},{});MF.x=JSON.parse(JSON.stringify(o));const hd=holding(o.inv);
-  const tn={buy:T('شراء','Buy'),sell:T('بيع','Sell'),div:T('توزيعات أرباح','Dividend'),adj:T('تعديل عدد الأسهم','Adjust shares'),fee:T('عمولة','Fee')}[o.type];
+  const tn={buy:T('شراء','Buy'),sell:T('بيع','Sell'),div:T('توزيعات أرباح','Dividend'),adj:T('تصحيح الكمية والمتوسط','Fix shares and avg'),fee:T('عمولة','Fee')}[o.type];
   h=`<h3>${tn} · ${esc((L.inv[o.inv]||{}).name||'')}</h3>
   ${o.type==='buy'||o.type==='sell'?`<div class="two"><div class="f"><label>${T('عدد الأسهم','Shares')}${o.type==='sell'?' ('+T('عندك','you have')+' '+(+hd.qty.toFixed(4))+')':''}</label><input id="m-qty" inputmode="decimal" value="${o.qty}"></div><div class="f"><label>${T('السعر','Price')}</label><input id="m-bp" inputmode="decimal" value="${o.price}"></div></div><div class="f"><label>${T('العمولة (ر.س)','Fee (SAR)')}</label><input id="m-fee" inputmode="decimal" value="${o.fee?o.fee/100:''}"></div>`:''}
   ${o.type==='div'?`<div class="f"><label>${T('المبلغ المستلم (ر.س)','Amount received')}</label><input id="m-amt" inputmode="decimal" value="${o.h?o.h/100:''}"></div>`:''}
-  ${o.type==='adj'?`<div class="f"><label>${T('عدد الأسهم الصحيح الحين (مثلاً بعد منحة أو تجزئة)','Correct share count now')}</label><input id="m-qty" inputmode="decimal" value="${o.qty||+hd.qty.toFixed(4)}"></div>`:''}
+  ${o.type==='adj'?`<div class="f"><label>${T('عدد الأسهم الصحيح الحين (مثلاً بعد منحة أو تجزئة)','Correct share count now')}</label><input id="m-qty" inputmode="decimal" value="${o.qty||+hd.qty.toFixed(4)}"></div><div class="f"><label>${T('متوسط سعر الشراء (مثل اللي بالبنك)','Average buy price')}</label><input id="m-avg" inputmode="decimal" value="${o.avg||(hd.avg?+hd.avg.toFixed(2):'')}"></div>`:''}
   <div class="f"><label>${T('التاريخ','Date')}</label><input type="date" id="m-date" value="${o.date}"></div>
   ${Object.keys(L.acc).length&&o.type!=='adj'?`<div class="f"><label>${T('من/إلى حساب (اختياري، يأثر على رصيده)','Cash account (optional)')}</label>${accPick('acc',o.acc||'')}</div>`:''}
   ${id?`<div class="qdanger"><button type="button" class="sbtn bad" data-qdel="iop">🗑️ ${T('حذف العملية','Delete')}</button></div>`:''}`}
@@ -1327,7 +1327,7 @@ function msave(){const k=MF.kind,x=MF.x,msg=t=>{$('m-msg').textContent=t};let id
   if(x.type==='buy'||x.type==='sell'){x.qty=toNum(mval('m-qty'));x.price=toNum(mval('m-bp'));x.fee=mval('m-fee')?toH(mval('m-fee')):0;if(!(x.qty>0))return msg(T('اكتب عدد الأسهم','Enter shares'));if(!(x.price>0))return msg(T('اكتب السعر','Enter price'));
    if(x.type==='sell'){const have=hd.qty+(id&&L.iop[id].type==='sell'?L.iop[id].qty:0);if(x.qty>have+1e-9)return msg(T('عندك ','You have ')+(+have.toFixed(4))+T(' سهم بس',' shares only'))}}
   if(x.type==='div'){x.h=toH(mval('m-amt'));if(!(x.h>0))return msg(T('اكتب المبلغ','Enter amount'))}
-  if(x.type==='adj'){x.qty=toNum(mval('m-qty'));if(!(x.qty>=0))return msg(T('اكتب العدد','Enter count'))}
+  if(x.type==='adj'){x.qty=toNum(mval('m-qty'));if(!(x.qty>=0))return msg(T('اكتب العدد','Enter count'));const av=toNum(mval('m-avg'));if(av>0&&(x.avg||Math.abs(av-hd.avg)>0.004))x.avg=av;else delete x.avg}
   x.date=mval('m-date')||TODAY();if(!x.acc)delete x.acc;if(!id){id=uid();x.t=Date.now()}L.iop[id]=x;
   if(x.type==='buy'&&(L.inv[x.inv].price===''||L.inv[x.inv].price==null))L.inv[x.inv].price=x.price;toast(T('انحفظت العملية ✓','Saved ✓'))}
  if(k==='debt'){x.name=mval('m-name');x.h=toH(mval('m-amt'));x.date=mval('m-date')||TODAY();x.note=mval('m-note');if(!x.name)return msg(T('اكتب الاسم','Enter a name'));if(!(x.h>0))return msg(T('اكتب المبلغ','Enter amount'));

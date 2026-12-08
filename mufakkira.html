@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208234542"><title>مُفكّرة</title>
+<meta name="build" content="20261208235917"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -565,7 +565,32 @@ header #gear{width:40px;height:40px;min-width:40px;padding:0;margin-inline-start
  .hgr .hgn{grid-column:1/-1}
  .hgr{padding-top:8px;border-top:1px solid var(--line)}.hgr:first-of-type{border-top:0}
  .hgrid.pg .hgr{grid-template-columns:44px repeat(7,minmax(0,1fr));padding-top:0;border-top:0}.hgrid.pg .hgh{grid-template-columns:44px repeat(7,minmax(0,1fr))}.hgrid.pg .hgh>span:first-child{display:block}.hgrid.pg .hgr .hgn{grid-column:auto}
- .hrow{flex-wrap:wrap;row-gap:8px}.hrow .hwk{order:5;width:100%;justify-content:flex-start;gap:10px;padding-inline-start:48px}}:root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
+ .hrow{flex-wrap:wrap;row-gap:8px}.hrow .hwk{order:5;width:100%;justify-content:flex-start;gap:10px;padding-inline-start:48px}}
+/* عاداتي: سطر واسع + خيط السدو (آخر 7 أيام) + دائرة وحدة */
+:root{--hdn:#8E2A22;--hgold:#D9A441}:root[data-mode="night"]{--hdn:#D9776B}
+.hrow2{flex-wrap:nowrap!important;gap:13px;padding:14px 2px}
+.hrow2 .hic{width:44px;height:44px;border-radius:14px}
+.htx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.htx b{font-size:15.5px;line-height:1.35}.htx small{font-size:12px;color:var(--muted)}
+.hthr{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:200px;margin-top:6px}
+.hthr::before{content:'';position:absolute;inset-inline:8px;top:50%;height:0;border-top:1.5px dashed var(--line)}
+.hdm{position:relative;border:0;background:none;padding:5px 4px;margin:0;cursor:pointer;line-height:0;flex:none}
+.hdm i{display:block;width:11px;height:11px;transform:rotate(45deg);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:2px}
+.hdm.on i{background:var(--hdn);border-color:var(--hdn)}
+.hdm.pt i{background:linear-gradient(135deg,var(--hdn) 50%,var(--surface) 50%);border-color:var(--hdn)}
+.hdm.td i{width:13px;height:13px;box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--hgold)}
+.hdm.fu{opacity:.35;cursor:default}
+.hcirc{width:50px;height:50px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--muted) 35%,transparent);background:none;display:grid;place-items:center;flex:none;cursor:pointer;color:var(--muted);font:inherit;padding:0;position:relative;transition:transform .15s}
+.hcirc:active{transform:scale(.92)}
+.hcirc.on{background:var(--hdn);border-color:var(--hdn);color:#fff}
+.hcirc.late{border-color:var(--hgold);color:var(--warn)}
+.hcirc b{font-size:12.5px;font-weight:800;position:relative;z-index:1}
+.hcirc.ring{border:0;background:conic-gradient(var(--hdn) var(--p),color-mix(in srgb,var(--muted) 22%,transparent) 0)}
+.hcirc.ring::after{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.hcirc.ring b{color:var(--ink)}.hcirc.ring.on{background:var(--hdn)}.hcirc.ring.on::after{display:none}.hcirc.ring svg{position:relative;z-index:1}
+.hcirc.pop{animation:hpop .35s ease}@keyframes hpop{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.hcirc,.hcirc.pop{transition:none;animation:none}}
+:root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
 :root[data-mode="night"] body{--appt:#E8C27A}
@@ -682,7 +707,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261208234542';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261208235917';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1176,12 +1201,18 @@ const hIcon=h=>h.kind==='sleep'?'moon':h.kind==='wake'?'sun':/سنان|فرش/.t
 // ---------- العادات بشكل جديد ----------
 function habTime(h,k){const v=h.log[k];if(v==null||v<2)return null;return v}
 function habCard(T,hs){if(!hs.length)return '<p class="empty">ما عندك عادات هذا اليوم.</p>';
- const wk=(h,id)=>[...Array(7)].map((_,i)=>{const k=addDays(T,i-6),on=habDone(h,k),fu=k>TODAY();return fu?`<span class="hwd"><i></i><small>${DLET[dow(k)].slice(0,2)}</small></span>`:`<button type="button" class="hwd${i===6?' hwt':''}${on?' on':''}" ${h.kind?`data-htd="${id}|${k}"`:`data-hab="${id}" data-hd="${k}"`} aria-label="${esc(h.name)} ${DAYS[dow(k)]}: ${on?'تم':'ما تم'}"><i></i><small>${DLET[dow(k)].slice(0,2)}</small></button>`}).join('');
+ // خيط السدو: آخر 7 أيام معيّنات على خيط، المعبّى = سويتها، ونص معبّى = جزء منها، والمحدد بالذهبي = اليوم
+ const thr=(h,id)=>`<span class="hthr">`+[...Array(7)].map((_,i)=>{const k=addDays(T,i-6),fu=k>TODAY(),on=habDone(h,k),pt=!on&&!h.kind&&h.x>1&&(h.log[k]||0)>0,cls='hdm'+(on?' on':pt?' pt':'')+(i===6?' td':'');
+  return fu?`<span class="${cls} fu" aria-hidden="true"><i></i></span>`:`<button type="button" class="${cls}" ${h.kind?`data-htd="${id}|${k}"`:`data-hab="${id}" data-hd="${k}"`} aria-label="${esc(h.name)} ${DAYS[dow(k)]}: ${on?'تم':'ما تم'}"><i></i></button>`}).join('')+'</span>';
+ const pop=id=>window.__hpop===id+'|'+T?' pop':'';
  return hs.map(([id,h])=>{const on=habDone(h,T),c=h.log[T]||0;let sub,act;
-  if(h.kind){const v=habTime(h,T);sub=v==null?(h.kind==='sleep'?'الهدف قبل 12':'الهدف مع الفجر'):(fmt(v)+' · '+(on?(h.kind==='sleep'?'بدري':'بدري'):'متأخر'));act=`<button type="button" class="hact${v!=null?(on?' on':' late'):''}${window.__hpop===id+'|'+T?' pop':''}" ${T===TODAY()?`data-htime="${id}"`:`data-htd="${id}|${T}"`}>${v!=null?si('check',15)+' '+fmt(v):'الحين'}</button>`}
-  else if(h.x>1){sub=c+' من '+h.x+(on&&c<h.x?' · الحد الأدنى تحقق':c>=h.x?' · كامل':'');act=`<button type="button" class="hact${c>=h.x?' on':''}${window.__hpop===id+'|'+T?' pop':''}" data-hab="${id}" data-hd="${T}">${c>=h.x?si('check',15)+' كامل':si('plus',15)+' مرة'}</button>`}
-  else{const st=(()=>{let n=0,d=on?T:addDays(T,-1);while(habDone(h,d)&&n<400){n++;d=addDays(d,-1)}return n})();sub=st>1?'🔥 '+st+' أيام ورا بعض':on?'تم اليوم':'';act=`<button type="button" class="hact${on?' on':''}${window.__hpop===id+'|'+T?' pop':''}" data-hab="${id}" data-hd="${T}">${si('check',15)} ${on?'تم':'سويتها'}</button>`}
-  return `<div class="hrow"><span class="hic" style="color:${hcol(id)}">${si(hIcon(h),20)}</span><span class="tx"><b>${esc(h.name)}</b><small>${sub}</small></span><span class="hwk">${wk(h,id)}</span>${act}</div>`}).join('')}
+  if(h.kind){const v=habTime(h,T);sub=v==null?(h.kind==='sleep'?'الهدف قبل 12':'الهدف مع الفجر'):(fmt(v)+' · '+(on?'بدري':'متأخر'));
+   act=`<button type="button" class="hcirc${v!=null?(on?' on':' late'):''}${pop(id)}" ${T===TODAY()?`data-htime="${id}"`:`data-htd="${id}|${T}"`} aria-label="${esc(h.name)}${v!=null?': '+fmt(v):''}">${v!=null?`<b>${fmt(v).replace(/\s*[صم]$/,'')}</b>`:si(h.kind==='sleep'?'moon':'sun',19)}</button>`}
+  else if(h.x>1){sub=c>=h.x?'كامل':c+' من '+h.x+(on?' · الحد الأدنى تحقق':'');
+   act=`<button type="button" class="hcirc ring${c>=h.x?' on':''}${pop(id)}" style="--p:${Math.round(Math.min(c/h.x,1)*100)}%" data-hab="${id}" data-hd="${T}" aria-label="${esc(h.name)}: ${c} من ${h.x}">${c>=h.x?si('check',20):`<b>${c}/${h.x}</b>`}</button>`}
+  else{const st=(()=>{let n=0,d=on?T:addDays(T,-1);while(habDone(h,d)&&n<400){n++;d=addDays(d,-1)}return n})();sub=st>1?st+' أيام ورا بعض':on?'تم اليوم':'';
+   act=`<button type="button" class="hcirc${on?' on':''}${pop(id)}" data-hab="${id}" data-hd="${T}" aria-label="${esc(h.name)}: ${on?'تم':'ما تم'}">${on?si('check',20):''}</button>`}
+  return `<div class="hrow hrow2"><span class="hic" style="color:${hcol(id)}">${si(hIcon(h),21)}</span><span class="htx"><b>${esc(h.name)}</b>${sub?`<small>${sub}</small>`:''}${thr(h,id)}</span>${act}</div>`}).join('')}
 // عادات يومك المقترحة
 const HPRE=[['أفرش أسناني',{x:2,min:1,at:'evening'}],['شاور الصبح',{at:'morning'}],['أنام بدري (قبل 12)',{at:'evening',kind:'sleep',goal:1440}],['أصحى بدري (مع الفجر)',{at:'fajr',kind:'wake',goal:45}]];
 function habPreset(){const have=new Set(Object.values(L.habits).map(h=>h.name));const miss=HPRE.filter(([n])=>!have.has(n));if(!miss.length)return '';

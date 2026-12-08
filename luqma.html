@@ -1147,7 +1147,7 @@ function saveSET(){SET.u=Date.now();store('fit-set',SET);if(!PEND.includes('sett
 let SYNC=load('fit-sync',{url:'',pin:''});let whoPick='';
 const INGAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);const SITE=!INGAS&&typeof YQ_API==='string'&&!!YQ_API;const GAS=INGAS||SITE;
 const syncOn=()=>GAS?!!SYNC.pin:!!SYNC.url;
-function gas(fn,arg){if(INGAS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg));return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:[arg]})}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+function gas(fn,arg){if(INGAS)return new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](arg));const body=JSON.stringify({fn,args:[arg]});return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()})}
 let PEND=load('fit-pending',[]);
 let RECENT=load('fit-recent',[]);
 let cur=new Date();cur.setHours(0,0,0,0);let scur=new Date(cur);
@@ -1283,12 +1283,14 @@ async function pull(){if(!syncOn())return;syncUI('run');try{const j=GAS?await ga
   let ch=false;for(const row of j.rows||[]){const u=+row.u||0;
    if(KIDNS&&String(row.d)[0]!=='L'){if(String(row.d)[0]==='d')(j.__old=j.__old||[]).push(row);continue}
    if(row.d===RS){if(u>(SET.u||0)){SET=JSON.parse(row.j);if(!SET.cf)SET.cf={};mergeCF();store('fit-set',SET);ch=true}continue}
-   const k=String(row.d).slice(1),L0=LOG[k],pd=PEND.includes(k);if(L0&&(L0.u||0)>=u&&(!MERGE2||!pd||!L0.b||L0.b>=u))continue;const sv=JSON.parse(row.j);
+   const k=String(row.d).slice(1),L0=LOG[k],pd=PEND.includes(k);
+   if(L0&&!L0.slp&&String(row.j).indexOf('"slp"')>=0&&(L0.u||0)>=u){try{const s2=JSON.parse(row.j);if(s2.slp){L0.slp=s2.slp;if(s2.sleep!=null)L0.sleep=s2.sleep;if(!PEND.includes(k)){PEND.push(k);store('fit-pending',PEND)}ch=true}}catch(e){}}
+   if(L0&&(L0.u||0)>=u&&(!MERGE2||!pd||!L0.b||L0.b>=u))continue;const sv=JSON.parse(row.j);
    if(MERGE2&&pd&&L0&&L0.b&&L0.b<u){if(u>(L0.u||0)){LOG[k]=dayFill(sv,L0);LOG[k].u=Date.now()}else dayFill(L0,sv);LOG[k].b=u;ch=true;continue}
    if(pd&&L0&&(L0.u||0)>=u)continue;sv.b=u;LOG[k]=sv;ch=true}
   if(KIDNS&&j.__old){const o={};for(const r0 of j.__old){try{o[String(r0.d).slice(1)]=JSON.parse(r0.j)}catch(e){}}if(kidMigrate(o))ch=true}
   window.__pt=Date.now();if(ch){store('fit-log',LOG);route()}syncMsg('متزامن ✓ '+new Date().toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'}),true);syncUI('ok');push();flushOthers();slAfterPull()}
- catch(e){syncMsg('ما قدرت أتصل بـ Google Sheets. تأكد من النت ومن الرابط.',false);syncUI('wait');slAfterPull()}}
+ catch(e){syncMsg('ما قدرت أتصل بـ Google Sheets. تأكد من النت ومن الرابط.',false);syncUI('wait');window.__pfn=(window.__pfn||0)+1;if(window.__pfn>=3||!navigator.onLine)slAfterPull();else setTimeout(pull,8000)}}
 function slAfterPull(){const f=!window.__pulled;window.__pulled=1;try{if($('slpop')&&SLP&&!SLP.touched&&!SLP.done&&LOG[SLP.k]&&LOG[SLP.k].slp&&!SLP.had){slClose();return}if(f)setTimeout(slCheck,500)}catch(e){}}
 window.__fresh=true;setTimeout(()=>{window.__fresh=false},6000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){window.__fresh=true;setTimeout(()=>{window.__fresh=false},4000);pull();if(typeof checkBuild==='function')checkBuild()}else push()});
@@ -2680,7 +2682,7 @@ function slRender(){let el=$('slpop');if(!el){el=document.createElement('div');e
 function slClose(){const e=$('slpop');if(e)e.remove();SLP=null}
 function slSave(){const {k,yk}=SLP,d=slDur();const r=rec(k);r.slp={s:SLP.s,w:SLP.w,nap:SLP.nap?1:0,mood:SLP.mood||''};r.sleep=Math.round(d/60*4)/4;LOG[k]=r;touch(k);
  if(SLP.water){const y=rec(yk);if(!(y.wl||[]).length||y.wqa){y.wl=[SLW[SLP.water][0]];y.wqa=1}y.wq=SLP.water;LOG[yk]=y;touch(yk)}
- SLP.done=true;slRender();buzz(15);setTimeout(()=>{slClose();renderToday();setTimeout(nudgeCheck,600)},1300)}
+ SLP.done=true;clearTimeout(saveT);push();slRender();buzz(15);setTimeout(()=>{slClose();renderToday();setTimeout(nudgeCheck,600)},1300)}
 function slCheck(){try{if((navigator.webdriver&&!localStorage.getItem('sl-test'))||$('slpop')||$('nudge')||QL)return;if(syncOn()&&!window.__pulled)return;
  const t=new Date(),k=key(t);if((t.getHours()<4&&localStorage.getItem('sl-test')!=='any')||(LOG[k]&&LOG[k].slp)||sessionStorage.getItem('sl-later')===k)return;
  let sh={};try{sh=JSON.parse(localStorage.getItem('sl-shown')||'{}')}catch(e){}if(sh.k===k&&sh.n>=2)return;

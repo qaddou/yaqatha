@@ -1974,12 +1974,12 @@ function planTop(){const x=$('planx');if(!x)return;const ok=profOK(),W=weekPlan(
   <p class="ptx">${R.addMove?'لأنك خامل، لما تتمرن أو تلعب نزيد نص اللي حرقته.':'رياضتك محسوبة بنشاطك، فما نزيدها مرة ثانية.'} اشرب ${wt} لتر ماء.</p>${neNote(R).map(t=>`<p class="ptx nen">${t}</p>`).join('')}</div>`
   :`<div class="card"><h2>يومك</h2><div class="pt3"><div><b>${fmt(SET.tk)}</b><small>سعرة</small></div><div><b>${SET.tp}</b><small>جم بروتين</small></div><div><b>3</b><small>لتر ماء</small></div></div></div>`;
  const pill={train:'g',sport:'g',walk:'y',rest:'n'};const PRG=typeof trProgram==='function'?trProgram():null;
- const week=`<div class="card"><h2>أسبوعك</h2>${order.map(i=>`<button type="button" class="pwk${i===td?' td':''}" data-yqwk="${i}"><b>${DAYJS[i]}</b><i class="${pill[W[i]]}">${W[i]==='train'?(PRG&&PRG.days.indexOf(i)>=0?PRG.T[PRG.days.indexOf(i)].name:'تمرين'):ACTS[W[i]][0]}</i></button>`).join('')}</div>`;
+ const week=`<div class="card"><h2>أسبوعك</h2>${order.map(i=>`<button type="button" class="pwk${i===td?' td':''}" data-yqwk="${i}"><b>${DAYJS[i]}</b><i class="${pill[W[i]]}">${W[i]==='train'?(KIDNS?'رياضة ولعب':PRG&&PRG.days.indexOf(i)>=0?PRG.T[PRG.days.indexOf(i)].name:'تمرين'):ACTS[W[i]][0]}</i></button>`).join('')}</div>`;
  const pg=progName(),inj=(SET.prof&&SET.prof.inj)||[];
  const work=`<div class="card"><div class="ph"><h2>تمرينك</h2><button type="button" class="trln" data-trprof="1">عدّل</button></div>${PRG&&PRG.T.length?PRG.T.map((T,i)=>`<div class="trwd"><b>${DAYJS[PRG.days[i]]} · ${T.name}</b><span>${T.L.map(e=>XDB[e.id][0]).join('، ')}</span></div>`).join(''):'<p class="ptx">ما حددت تمرينك للحين.</p>'}</div>`;
  const fav=[0,1,2,3].map(sl=>{const c=optCount(sl);return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([j,n])=>D.O[sl][j]?`<div class="pfv"><span>${D.O[sl][j][0]}</span><small>${MN[sl]} · أكلتها ${n} ${n<=2?'مرة':'مرات'}</small></div>`:'').join('')}).join('');
  const swaps=`<div class="card"><h2>بدائلك (من أكلك أنت)</h2>${fav||'<p class="ksub">ما فيه للحين.</p>'}</div>`;
- x.innerHTML=goal+day+week+work+swaps}
+ x.innerHTML=goal+day+week+(KIDNS?'':work)+swaps}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-noopt]');if(!b)return;e.stopPropagation();const k=b.dataset.noopt,a=(SET.noOpt||[]).slice(),on=a.includes(k);const [s0,j0]=k.split(':').map(Number);if(!on&&D.O[s0].filter((o,j)=>!a.includes(s0+':'+j)).length<=2){toast('خلّ لك خيارين على الأقل بهالوجبة');return}SET.noOpt=on?a.filter(x=>x!==k):a.concat(k);saveSET();renderPlan();toast(on?'رجعت':'شلتها، ما راح تطلع لك');},true);
 function nextDow(i){const d=new Date();d.setDate(d.getDate()+((i-d.getDay()+7)%7));return d}
 function renderPlan(){planTop();const order=[6,0,1,2,3,4,5];
@@ -2852,7 +2852,8 @@ const TRT={fbA:['squat','hpush','hpull','hinge','delt','core','bi','tri'],fbB:['
 const TRN={fbA:'جسم كامل أ',fbB:'جسم كامل ب',fbC:'جسم كامل ج',up1:'علوي',up2:'علوي ٢',lo1:'سفلي',lo2:'سفلي ٢',push:'دفع',pull:'سحب',legs:'أرجل'};
 const TRCMP=['hpush','vpush','hpull','vpull','squat','hinge','lunge','glute'];
 const TRORD=[6,0,1,2,3,4,5];
-function trP(){const p=SET.prof;return p&&p.where!=null?p:null}
+// البطل ما عنده برنامج حديد: حركته رياضة ولعب ومشي
+function trP(){if(typeof KIDNS!=='undefined'&&KIDNS)return null;const p=SET.prof;return p&&p.where!=null?p:null}
 function trEq(p){const t=new Set(['w']);if(p.where===0||p.where===2)'gbndkrp'.split('').forEach(x=>t.add(x));else{const m={0:'d',1:'p',2:'r',3:'b',5:'n',6:'k'};(p.eq||[]).forEach(i=>{if(m[i])t.add(m[i])});if(t.has('b'))t.add('n')}return t}
 function trOk(id,p,eq){const x=XDB[id];if(!x)return false;const req=x[2];
  const have=req.split(' ').every(q=>q.split('|').some(z=>eq.has(z)));if(!have)return false;

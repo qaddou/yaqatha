@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261208235917"><title>قِرش</title>
+<meta name="build" content="20261209090142"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -74,7 +74,9 @@ if(document.readyState==='complete')go();else addEventListener('load',go);setTim
 <script>(function(){
 // فحص الصبح: النوم والقيلولة والوزن والعادات بشاشة وحدة. يطلع مرة باليوم الصبح بعد ما يجيب آخر بيانات من السيرفر
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
-var SY=Q('fit-sync')||{};if(!SY.pin||SY.who!=='main'||typeof YQ_API!=='string')return;
+var SY=Q('fit-sync')||{},KID=SY.who==='kid';if(!SY.pin||(SY.who!=='main'&&!KID)||typeof YQ_API!=='string')return;
+// البطل: نفس الشاشة ببياناته هو (صفوف L ومفاتيح kid:)، بدون العادات والفجر
+var P=KID?'L':'d',NS=KID?'kid:':'',LK=NS+'fit-log',RX=new RegExp('^'+P+'\\d{4}-');
 window.MC_ON=1;
 var pad=function(n){return (n<10?'0':'')+n},key=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},
  fromKey=function(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])},addDays=function(k,n){var d=fromKey(k);d.setDate(d.getDate()+n);return key(d)},
@@ -82,21 +84,21 @@ var pad=function(n){return (n<10?'0':'')+n},key=function(d){return d.getFullYear
 var T=key(new Date()),Y=addDays(T,-1);
 function api(fn){var a=[].slice.call(arguments,1);return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),keepalive:true}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
 function when(){var h=new Date().getHours(),t=localStorage.getItem('mc-test');if(navigator.webdriver&&!t)return false;if(t)return true;return h>=4&&h<14}
-function later(){var x=Q('mc-later')||{};return x.k===T?x.n:0}
+function later(){var x=Q(NS+'mc-later')||{};return x.k===T?x.n:0}
 function fmt(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60,ap=h<12?'ص':'م';h=h%12||12;return h+':'+pad(mi)+' '+ap}
 function durTxt(d){var h=Math.floor(d/60),m=d%60;return h+' س'+(m?' '+m+' د':'')}
 var ST=null;
-async function go(){if(!when()||localStorage.getItem('mc-day')===T||later()>=2||document.getElementById('mc'))return;
- var a,b;try{var r=await Promise.all([api('apiGet',SY.pin),api('apiLifeGet',SY.pin,'mufakkira')]);a=r[0];b=r[1]}catch(e){return}
+async function go(){if(!when()||localStorage.getItem(NS+'mc-day')===T||later()>=2||document.getElementById('mc'))return;
+ var a,b;try{var r=await Promise.all([api('apiGet',SY.pin),KID?Promise.resolve({ok:true,rows:[]}):api('apiLifeGet',SY.pin,'mufakkira')]);a=r[0];b=r[1]}catch(e){return}
  if(!a||!a.ok||!b||!b.ok)return;
- var day={},hist=[];(a.rows||[]).forEach(function(r){if(r.d==='d'+T){try{day=JSON.parse(r.j)}catch(e){}}else if(/^d\d{4}-/.test(r.d)&&r.d>'d'+addDays(T,-15)){try{var j=JSON.parse(r.j);if(j.slp)hist.push(j.slp)}catch(e){}}});
- var lastW=0,lwk='';(a.rows||[]).forEach(function(r){if(/^d\d{4}-/.test(r.d)&&r.d<'d'+T&&r.d>lwk){try{var j=JSON.parse(r.j);if(j.weight){lastW=+j.weight;lwk=r.d}}catch(e){}}});
+ var day={},hist=[];(a.rows||[]).forEach(function(r){if(r.d===P+T){try{day=JSON.parse(r.j)}catch(e){}}else if(RX.test(r.d)&&r.d>P+addDays(T,-15)){try{var j=JSON.parse(r.j);if(j.slp)hist.push(j.slp)}catch(e){}}});
+ var lastW=0,lwk='';(a.rows||[]).forEach(function(r){if(RX.test(r.d)&&r.d<P+T&&r.d>lwk){try{var j=JSON.parse(r.j);if(j.weight){lastW=+j.weight;lwk=r.d}}catch(e){}}});
  var habs=[],pray=null,prayRow=null;(b.rows||[]).forEach(function(r){if(!r.j)return;var j;try{j=JSON.parse(r.j)}catch(e){return}
   if(r.d.indexOf('m:habits:')===0){if(j.paused||j.kind)return;var lg=j.log||{},due=function(k){return !(j.from&&k<j.from)&&(j.t||!j.days||!j.days.length||j.days.indexOf(dow(k))>=0)};
    if(due(Y)&&lg[Y]==null)habs.push({id:r.d,h:j,k:Y,l:'أمس'})}
   if(r.d==='m:pray:'+T){prayRow=j}});
- if(day.mc){localStorage.setItem('mc-day',T);return}
- var needS=!day.slp,needW=!day.weight,needF=!(prayRow&&prayRow.f);
+ if(day.mc){localStorage.setItem(NS+'mc-day',T);return}
+ var needS=!day.slp,needW=!day.weight&&([6,2,4].indexOf(new Date().getDay())>=0||!!localStorage.getItem('mc-wd')),needF=!KID&&!(prayRow&&prayRow.f);
  if(!needS&&!needW&&!habs.length&&!needF)return;
  var av=function(arr){if(!arr.length)return null;var x=0,y=0;arr.forEach(function(v){x+=Math.cos(v/1440*2*Math.PI);y+=Math.sin(v/1440*2*Math.PI)});var t=Math.round(Math.atan2(y,x)/(2*Math.PI)*1440/15)*15;return ((t%1440)+1440)%1440};
  var s0=av(hist.map(function(x){return x.s}));if(s0==null)s0=1410;var w0=av(hist.map(function(x){return x.w}));if(w0==null)w0=390;
@@ -135,12 +137,12 @@ function bindDrag(){var tl=document.getElementById('mctl');if(!tl)return;
  tl.addEventListener('pointermove',function(e){if(drag)set(drag,at(e.clientX))});
  var up=function(){drag=null};tl.addEventListener('pointerup',up);tl.addEventListener('pointercancel',up);
  tl.querySelectorAll('.mck').forEach(function(kn){kn.addEventListener('keydown',function(e){var k=kn.dataset.k,v=ST[k];if(e.key==='ArrowLeft'||e.key==='ArrowUp')set(k,Math.min(2160,v+15));else if(e.key==='ArrowRight'||e.key==='ArrowDown')set(k,Math.max(1260,v-15));else return;e.preventDefault();var n=document.querySelector('#mc .mck.k'+k);if(n)n.focus()})})}
-async function save(){var now=Date.now(),loc=Q('fit-log')||{},lr=loc[T]||{};
+async function save(){var now=Date.now(),loc=Q(LK)||{},lr=loc[T]||{};
  var dayRows=[],lifeRows=[];
  {var j=Object.assign({},ST.day);if((lr.u||0)>(j.u||0))Object.keys(lr).forEach(function(f){if(j[f]==null)j[f]=lr[f]});
   if(ST.needS){var s=ST.s%1440,w=ST.w%1440;j.slp={s:s,w:w,nap:ST.nap,mood:''};j.sleep=Math.round((ST.w-ST.s+ST.nap)/60*4)/4}
   if(ST.needW&&ST.wt){j.weight=Math.round(ST.wt*10)/10;j.ts=Object.assign({},j.ts||{},{weight:now})}
-  j.mc=1;j.u=now;dayRows.push({d:'d'+T,u:now,j:JSON.stringify(j),w:j.weight||''});loc[T]=Object.assign({},lr,j)}
+  j.mc=1;j.u=now;dayRows.push({d:P+T,u:now,j:JSON.stringify(j),w:j.weight||''});loc[T]=Object.assign({},lr,j)}
  var LI=Q('mufakkira-items')||{};
  var HH={};ST.habs.forEach(function(x){var v=ST.hv[x.id+'|'+x.k];if(v==null)return;var hh=HH[x.id]||(HH[x.id]=JSON.parse(JSON.stringify(x.h)));hh.log=hh.log||{};hh.log[x.k]=v?(hh.min||hh.x||1):0});
  Object.keys(HH).forEach(function(id){lifeRows.push({d:id,u:now,j:JSON.stringify(HH[id]),t:'عادة',n:HH[id].name||''})});
@@ -148,12 +150,12 @@ async function save(){var now=Date.now(),loc=Q('fit-log')||{},lr=loc[T]||{};
  var el=document.getElementById('mc');if(el)el.querySelector('.mcb').innerHTML='<div class="mcok">انحفظ ✓ يومك سعيد</div>';
  try{var jobs=[];if(dayRows.length)jobs.push(api('apiPost',{key:SY.pin,rows:dayRows}));if(lifeRows.length)jobs.push(api('apiLifePost',{key:SY.pin,rows:lifeRows}));var rs=await Promise.all(jobs);
   if(rs.some(function(r){return !r||!r.ok}))throw new Error('x');
-  if(dayRows.length){localStorage.setItem('fit-log',JSON.stringify(loc))}
+  if(dayRows.length){localStorage.setItem(LK,JSON.stringify(loc))}
   lifeRows.forEach(function(r){LI[r.d]={u:r.u,j:r.j}});if(lifeRows.length)localStorage.setItem('mufakkira-items',JSON.stringify(LI));
-  localStorage.setItem('mc-day',T);try{dispatchEvent(new Event('mc-saved'))}catch(e){}setTimeout(close,1100)}
+  localStorage.setItem(NS+'mc-day',T);try{dispatchEvent(new Event('mc-saved'))}catch(e){}setTimeout(close,1100)}
  catch(e){if(el)el.querySelector('.mcb').innerHTML='<div class="mcok">ما قدرت أحفظ، تأكد من النت وجرب مرة ثانية<br><br><button type="button" class="mcsave" data-mc="retry">جرّب</button></div>'}}
 document.addEventListener('click',function(e){var b=e.target.closest('#mc button');if(!b)return;var d=b.dataset;
- if(d.mc==='later'){var x=Q('mc-later')||{};localStorage.setItem('mc-later',JSON.stringify({k:T,n:(x.k===T?x.n:0)+1}));close();return}
+ if(d.mc==='later'){var x=Q(NS+'mc-later')||{};localStorage.setItem(NS+'mc-later',JSON.stringify({k:T,n:(x.k===T?x.n:0)+1}));close();return}
  if(d.mc==='save'){save();return}
  if(d.mc==='retry'){render();return}
  if(d.nap!=null){ST.nap=+d.nap;b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});upd();return}
@@ -563,7 +565,7 @@ html[data-mode="night"] #lqhbars i,html[data-mode="night"] .hbar{background:#2A2
 html[data-mode="night"] #lqhbars i em,html[data-mode="night"] .hbar i{background:#E2B866!important}
 html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 </style></head><body class="a-qirsh">
-<header class="yh"><div class="yh-in"><div class="yh-row"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>قِرش</h1><span class="sub"></span><button class="yic" id="mode" type="button" aria-label="الوضع المسائي"></button></div><div class="yh-x" id="hx"></div>
+<header class="yh"><div class="yh-in"><div class="yh-row"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>قِرش</h1><span class="sub"></span><button class="yic" id="mode" type="button" aria-label="الوضع المسائي"></button><button class="yav" id="acct" type="button" aria-label="حسابك">ع</button></div><div class="yh-x" id="hx"></div>
 <nav class="ytabs" id="nav" aria-label="أقسام قِرش"></nav></div></header><svg class="ystrip" width="100%" height="8" aria-hidden="true"><defs><pattern id="ys" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L4 0 L8 8 Z" fill="#A8322D"/><path d="M8 8 L12 0 L16 8 Z" fill="#D9A441"/></pattern></defs><rect width="100%" height="8" fill="url(#ys)"/></svg>
 <div class="app">
 <span id="sync"></span>
@@ -575,7 +577,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261208235917';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261209090142';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1551,6 +1553,18 @@ function yqRecv(){const h=location.hash;if(!h.startsWith('#yq='))return;let v=''
 window.addEventListener('hashchange',yqRecv);setTimeout(yqRecv,200);
 
 if(APP_ID==='mufakkira')window.yqOpenTask=()=>openAdd($('fab')&&$('fab').dataset.qa||'');
+
+// حسابك («ع» بكل الصفحات)
+function acctSheet(){$('sbox').innerHTML=`<h3>حسابك</h3>
+ <div class="acts" style="flex-direction:column;align-items:stretch;gap:8px">
+ <button class="sbtn" type="button" id="mode2">${document.documentElement.dataset.mode==='night'?'الوضع الصباحي':'الوضع المسائي'}</button>
+ <button class="sbtn" type="button" id="refresh2">مزامنة الحين</button>
+ <button class="sbtn" type="button" id="logout">تبديل الحساب</button>
+ <button class="sbtn" type="button" data-close>إغلاق</button></div>`;$('sheet').classList.remove('hidden')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='acct'){acctSheet();return}
+ if(b.id==='mode2'){setMode(document.documentElement.dataset.mode==='night'?'day':'night');$('sheet').classList.add('hidden');return}
+ if(b.id==='refresh2'){$('sheet').classList.add('hidden');Promise.all([push(),pull()]).then(()=>{render();toast('تمت المزامنة')});return}},true);
 // ----- أيقونات يَقَظة: أي إيموجي يطلع بالصفحة يتبدّل بأيقونة خطية من نفس هوية التطبيق -----
 (function(){
 const P={

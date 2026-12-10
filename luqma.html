@@ -3615,7 +3615,7 @@ $('kid').addEventListener('click',e=>{const t=e.target.closest('[data-kfav],[dat
 // ----- اختيار المستخدم -----
 function pinOpen(){whoPick='';$('pin-in').value='';$('pin-msg').textContent='';document.querySelectorAll('#who button').forEach(b=>b.classList.remove('on'));$('pinbox').classList.remove('hidden');lkDraw();setTimeout(()=>{try{$('pin-in').focus()}catch(e){}},60)}
 // شاشة الرمز: مربعات تمشي مع الكتابة
-function lkDraw(){const i=document.getElementById('pin-in'),b=document.getElementById('lkb');if(!i||!b)return;const n=i.value.length,N=Math.max(4,n);b.innerHTML=Array.from({length:N},(_,k)=>`<span class="${k<n?'on':''}${k===Math.min(n,N-1)?' cur':''}">${k<n?'•':''}</span>`).join('')}
+function lkDraw(){const i=document.getElementById('pin-in'),b=document.getElementById('lkb');if(!i||!b)return;const n=i.value.length,N=Math.max(6,n);b.innerHTML=Array.from({length:N},(_,k)=>`<span class="${k<n?'on':''}${k===Math.min(n,N-1)?' cur':''}">${k<n?'•':''}</span>`).join('')}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pin-in'){lkDraw();const m=document.getElementById('pin-msg');if(m&&!m.querySelector('.yspin'))m.textContent=''}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='pin-in'&&e.key==='Enter'){e.preventDefault();const g=document.getElementById('pin-go');if(g)g.click()}});
 

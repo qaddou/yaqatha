@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261210062814"><title>قِرش</title>
+<meta name="build" content="20261210104221"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -195,7 +195,7 @@ html[data-mode="night"] #pf2{background:#141414;color:#EEE}
 #pf2 .pedt input{font:inherit;font-size:16px;flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(0,0,0,.12);background:#fff;color:#1E1B2E}
 #pf2 .pedt .ok{background:#D9A441;border-color:#D9A441;color:#1E1B2E;font-weight:800}
 #pf2 .pbtn{font:inherit;width:100%;padding:13px;border-radius:16px;border:1.5px solid rgba(0,0,0,.1);background:#fff;font-weight:700;font-size:14.5px;cursor:pointer;color:#1E1B2E}
-#pf2 .pbtn.out{color:#A8322D;border-color:#F1D5D2}#pf2 .pout{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #F1D5D2;background:none;color:#A8322D;cursor:pointer;flex:none}#pf2 .pdv .prow{border-bottom:1px solid rgba(0,0,0,.07)}
+#pf2 .pbtn.out{color:#A8322D;border-color:#F1D5D2}#pf2 .pout{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #F1D5D2;background:none;color:#A8322D;cursor:pointer;flex:none}#pf2 .pdv .prow{border-bottom:1px solid rgba(0,0,0,.07)}#pf2 .psw{flex:none!important;width:46px;height:28px;border-radius:999px;background:#DDD3C2;position:relative;transition:background .15s}#pf2 .psw::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .15s}#pf2 .psw.on{background:#3F7A2A}#pf2 .psw.on::after{right:21px}
 html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
 @media (prefers-reduced-motion:reduce){#pf2{animation:none}}</style>
 <script>(function(){
@@ -225,7 +225,7 @@ function sadu(c1,c2){var s='<svg class="pst" viewBox="0 0 400 8" preserveAspectR
 var OPEN=null,DEV=null,BIO=false,BIOC=false;
 function ago(t){if(!t)return '';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'أمس':'قبل '+d+' يوم'}
 function loadDev(){BIO=!!(window.yqBioOn&&yqBioOn());(window.yqBioCan?yqBioCan():Promise.resolve(false)).then(function(c){BIOC=!!c;render()});
- if(window.yqDevices)yqDevices().then(function(r){DEV=r&&r.ok?r.rows:[];render()}).catch(function(){DEV=[];render()})}
+ if(window.yqDevices)yqDevices().then(function(r){DEV=r&&r.ok?r.rows:(r&&r.error==='fn'?'old':[]);render()}).catch(function(){DEV='off';render()})}
 function save(S){S.u=Date.now();var ns=NS();localStorage.setItem(ns+'fit-set',JSON.stringify(S));
  var sy=SY(),row={d:KID()?'Lsettings':'settings',u:S.u,j:JSON.stringify(S)};
  var pend=function(){var P=Q(ns+'fit-pending')||[];if(P.indexOf('settings')<0){P.push('settings');localStorage.setItem(ns+'fit-pending',JSON.stringify(P))}};
@@ -249,8 +249,8 @@ function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg
  if(!k)h+='<div class="pls"><small>هدفك</small>'+row('goal','الهدف',p.goal!=null?GOALS[p.goal]:'—')+ed('goal',chips('goal',GOALS,p.goal==null?-1:p.goal))+'</div>';
  h+='<div class="pls"><small>التطبيق</small><div class="ppk"><span>نقشة بطاقتك</span><div>'+PATS.map(function(P,i){return '<button type="button" data-pv="pat|'+i+'" class="'+(pi===i?'on':'')+'" aria-label="'+P.n+'" style="background-color:'+c+';background-image:'+patBg(i)+'"></button>'}).join('')+'</div></div>'+row('mode','الوضع',night?'مسائي':'صباحي')+(k?'':row('city','مدينتك',(S.city||'الرياض')+' · لأوقات الصلاة')+ed('city',chips('city',CITY,CITY.indexOf(S.city||'الرياض'))))+'</div>';
  if(!k)h+='<button type="button" class="pbtn" data-pfa="sync">مزامنة الحين</button>';
- h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><em>'+(BIO?'شغّال':'مطفي')+'</em><span class="pch" style="flex:none">‹</span></button>':'')
-  +'<div class="pdv">'+(DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
+ h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><span class="psw'+(BIO?' on':'')+'" aria-hidden="true"></span></button>':'')
+  +'<div class="pdv">'+(DEV==='old'?'<div class="prow ro"><span>أجهزتك</span><em>تطلع بعد ما تنشر كود قوقل الجديد</em></div>':DEV==='off'?'<div class="prow ro"><span>أجهزتك</span><em>تحتاج نت</em></div>':DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
  h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
 window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
@@ -731,7 +731,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261210062814';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261210104221';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261210104221"><title>يَقَظة</title>
+<meta name="build" content="20261210105011"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -169,13 +169,14 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 html[data-mode="night"] #pf2{background:#141414;color:#EEE}
 @keyframes pf2in{from{opacity:0}to{opacity:1}}html.pf2open,html.pf2open body{overflow:hidden!important}
 #pf2 .pw{max-width:1180px;margin:0 auto;padding:14px 16px 40px;display:flex;flex-direction:column;gap:12px}
-@media (min-width:900px){#pf2 .pw{display:grid;grid-template-columns:minmax(320px,400px) 1fr;column-gap:20px;align-items:start}#pf2 .ptop{grid-column:1/-1}#pf2 .pcard{grid-row:2/span 6;position:sticky;top:14px}#pf2 .pw>*:not(.ptop):not(.pcard){grid-column:2}}
+#pf2 .pcols{display:flex;flex-direction:column;gap:12px}#pf2 .pcols>*{width:100%;box-sizing:border-box}
+
 #pf2 .ptop{display:flex;justify-content:space-between;align-items:center}#pf2 .ptop b{font-size:18px}
 #pf2 .px{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.06);font-size:20px}
 #pf2 .pcard{border-radius:24px;overflow:hidden;color:#fff;position:relative}#pf2 .ppat{position:absolute;inset:0;opacity:.14;background-size:auto;pointer-events:none}#pf2 .pin{position:relative}
 #pf2 .ppk{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid rgba(0,0,0,.07)}#pf2 .ppk span{flex:1;font-size:14.5px}#pf2 .ppk div{display:flex;gap:8px}
 #pf2 .ppk button{width:44px;height:44px;border-radius:12px;border:0;cursor:pointer;background-size:22px auto;box-shadow:inset 0 0 0 100px rgba(255,255,255,0)}#pf2 .ppk button.on{outline:3px solid #D9A441;outline-offset:2px}
-#pf2 .pin{padding:20px 18px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#pf2 .pin{padding:20px 18px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}#pf2 .pid{display:flex;flex-direction:column;align-items:center;gap:8px}
 #pf2 .pav{all:unset;cursor:pointer;width:96px;height:96px;display:grid;place-items:center;position:relative}
 #pf2 .pav::before{content:'';position:absolute;inset:7px;transform:rotate(45deg);border:2px solid #D9A441;border-radius:10px}
 #pf2 .pav span{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}
@@ -197,6 +198,8 @@ html[data-mode="night"] #pf2{background:#141414;color:#EEE}
 #pf2 .pbtn{font:inherit;width:100%;padding:13px;border-radius:16px;border:1.5px solid rgba(0,0,0,.1);background:#fff;font-weight:700;font-size:14.5px;cursor:pointer;color:#1E1B2E}
 #pf2 .pbtn.out{color:#A8322D;border-color:#F1D5D2}#pf2 .pout{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #F1D5D2;background:none;color:#A8322D;cursor:pointer;flex:none}#pf2 .pdv .prow{border-bottom:1px solid rgba(0,0,0,.07)}#pf2 .psw{flex:none!important;width:46px;height:28px;border-radius:999px;background:#DDD3C2;position:relative;transition:background .15s}#pf2 .psw::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .15s}#pf2 .psw.on{background:#3F7A2A}#pf2 .psw.on::after{right:21px}
 html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
+@media (min-width:900px){#pf2 .pin{flex-direction:row;justify-content:space-between;align-items:center;gap:24px;padding:22px 28px 18px}#pf2 .pid{display:flex;align-items:center;gap:16px}#pf2 .pid .pnm{font-size:24px}#pf2 .p3{width:auto;flex:0 1 420px;margin:0}
+#pf2 .pcols{display:block;column-count:2;column-gap:16px}#pf2 .pcols>*{break-inside:avoid;margin-bottom:12px;display:block}}
 @media (prefers-reduced-motion:reduce){#pf2{animation:none}}</style>
 <script>(function(){
 // ملفي: نفس الصفحة لك وللبطل (نفس الكائن، تختلف بعض الخانات). يقرا ويكتب fit-set للحساب الحالي
@@ -237,11 +240,11 @@ function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg
  chips=function(f,arr,cur){return arr.map(function(t,i){return '<button type="button" data-pv="'+f+'|'+i+'" class="'+(cur===i?'on':'')+'">'+esc(t)+'</button>'}).join('')},
  inp=function(f,v,ph,mode){return '<input id="pfi-'+f+'" value="'+esc(v==null?'':v)+'" placeholder="'+ph+'" inputmode="'+(mode||'text')+'" maxlength="'+(f==='av'?2:30)+'"><button type="button" class="ok" data-pok="'+f+'">تم</button>'};
  var h='<div class="pw"><div class="ptop"><b>ملفي</b><button type="button" class="px" data-pfx="1" aria-label="إغلاق">×</button></div>'
- +'<div class="pcard" style="background-color:'+c+'"><div class="ppat" style="background-image:'+patBg(pi)+'"></div><div class="pin"><button type="button" class="pav" data-pf="av" aria-label="غيّر حرفك"><span style="color:'+c+'">'+esc(ini(S))+'</span></button>'
- +'<div class="pnm">'+esc(p.nm||'اكتب اسمك تحت')+'</div>'
+ +'<div class="pcard" style="background-color:'+c+'"><div class="ppat" style="background-image:'+patBg(pi)+'"></div><div class="pin"><div class="pid"><button type="button" class="pav" data-pf="av" aria-label="غيّر حرفك"><span style="color:'+c+'">'+esc(ini(S))+'</span></button>'
+ +'<div class="pnm">'+esc(p.nm||'اكتب اسمك تحت')+'</div></div>'
  +'<div class="p3"><div><b>'+(p.age||'—')+'</b><small>العمر</small></div><div><b>'+(p.h||'—')+'</b><small>الطول</small></div><div><b>'+(w?(+w).toFixed(1).replace(/\.0$/,''):'—')+'</b><small>الوزن</small></div></div></div>'+PATS[pi].strip()+'</div>';
  
- h+='<div class="pls"><small>عنك</small>'+row('nm','الاسم',p.nm||'—')+ed('nm',inp('nm',p.nm,'اسمك'))+row('av','حرفك',ini(S)+(p.av?'':' · من اسمك'))+ed('av',inp('av',p.av||'','حرف أو حرفين')+(p.av?'<button type="button" data-pv="av|-1">من اسمي</button>':''))+row('sex','الجنس',p.sex==='f'?'أنثى':p.sex==='m'?'ذكر':'—')+ed('sex',chips('sex',['ذكر','أنثى'],p.sex==='m'?0:p.sex==='f'?1:-1))
+ h+='<div class="pcols">';h+='<div class="pls"><small>عنك</small>'+row('nm','الاسم',p.nm||'—')+ed('nm',inp('nm',p.nm,'اسمك'))+row('av','حرفك',ini(S)+(p.av?'':' · من اسمك'))+ed('av',inp('av',p.av||'','حرف أو حرفين')+(p.av?'<button type="button" data-pv="av|-1">من اسمي</button>':''))+row('sex','الجنس',p.sex==='f'?'أنثى':p.sex==='m'?'ذكر':'—')+ed('sex',chips('sex',['ذكر','أنثى'],p.sex==='m'?0:p.sex==='f'?1:-1))
   +row('age','العمر',p.age?p.age+' سنة':'—')+ed('age',inp('age',p.age,'كم عمرك؟','numeric'))
   +row('h','الطول',p.h?p.h+' سم':'—')+ed('h',inp('h',p.h,'بالسنتي','numeric'))
   +row('w','الوزن',w?(+w).toFixed(1).replace(/\.0$/,'')+' كجم':'سجّله من الصبح',1)
@@ -251,7 +254,7 @@ function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg
  if(!k)h+='<button type="button" class="pbtn" data-pfa="sync">مزامنة الحين</button>';
  h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><span class="psw'+(BIO?' on':'')+'" aria-hidden="true"></span></button>':'')
   +'<div class="pdv">'+(DEV==='old'?'<div class="prow ro"><span>أجهزتك</span><em>تطلع بعد ما تنشر كود قوقل الجديد</em></div>':DEV==='off'?'<div class="prow ro"><span>أجهزتك</span><em>تحتاج نت</em></div>':DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
- h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div>';
+ h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
 window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
 function close(){var el=document.getElementById('pf2');if(el)el.remove();document.documentElement.classList.remove('pf2open')}
@@ -633,7 +636,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261210104221';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261210105011';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

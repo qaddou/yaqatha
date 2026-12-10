@@ -192,7 +192,7 @@ html[data-mode="night"] #pf2{background:#141414;color:#EEE}
 #pf2 .pedt input{font:inherit;font-size:16px;flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(0,0,0,.12);background:#fff;color:#1E1B2E}
 #pf2 .pedt .ok{background:#D9A441;border-color:#D9A441;color:#1E1B2E;font-weight:800}
 #pf2 .pbtn{font:inherit;width:100%;padding:13px;border-radius:16px;border:1.5px solid rgba(0,0,0,.1);background:#fff;font-weight:700;font-size:14.5px;cursor:pointer;color:#1E1B2E}
-#pf2 .pbtn.out{color:#A8322D;border-color:#F1D5D2}
+#pf2 .pbtn.out{color:#A8322D;border-color:#F1D5D2}#pf2 .pout{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #F1D5D2;background:none;color:#A8322D;cursor:pointer;flex:none}#pf2 .pdv .prow{border-bottom:1px solid rgba(0,0,0,.07)}
 html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
 @media (prefers-reduced-motion:reduce){#pf2{animation:none}}</style>
 <script>(function(){
@@ -219,7 +219,10 @@ var PATS=[
   strip:function(){var s='<svg class="pst" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true">';for(var i=0;i<20;i++){var x=i*20;s+='<path d="M'+x+' 10 V6 H'+(x+5)+' L'+(x+10)+' 0 L'+(x+15)+' 6 H'+(x+20)+' V10 Z" fill="#C99A6B"/>'}return s+'</svg>'}}];
 function patBg(i){return "url('data:image/svg+xml,"+encodeURIComponent(PATS[i].tile)+"')"}
 function sadu(c1,c2){var s='<svg class="pst" viewBox="0 0 400 8" preserveAspectRatio="none" aria-hidden="true">';for(var i=0;i<40;i++)s+='<path d="M'+i*10+' 8 L'+(i*10+5)+' 0 L'+(i*10+10)+' 8 Z" fill="'+(i%2?c1:c2)+'"/>';return s+'</svg>'}
-var OPEN=null;
+var OPEN=null,DEV=null,BIO=false,BIOC=false;
+function ago(t){if(!t)return '';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'أمس':'قبل '+d+' يوم'}
+function loadDev(){BIO=!!(window.yqBioOn&&yqBioOn());(window.yqBioCan?yqBioCan():Promise.resolve(false)).then(function(c){BIOC=!!c;render()});
+ if(window.yqDevices)yqDevices().then(function(r){DEV=r&&r.ok?r.rows:[];render()}).catch(function(){DEV=[];render()})}
 function save(S){S.u=Date.now();var ns=NS();localStorage.setItem(ns+'fit-set',JSON.stringify(S));
  var sy=SY(),row={d:KID()?'Lsettings':'settings',u:S.u,j:JSON.stringify(S)};
  var pend=function(){var P=Q(ns+'fit-pending')||[];if(P.indexOf('settings')<0){P.push('settings');localStorage.setItem(ns+'fit-pending',JSON.stringify(P))}};
@@ -243,9 +246,11 @@ function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg
  if(!k)h+='<div class="pls"><small>هدفك</small>'+row('goal','الهدف',p.goal!=null?GOALS[p.goal]:'—')+ed('goal',chips('goal',GOALS,p.goal==null?-1:p.goal))+'</div>';
  h+='<div class="pls"><small>التطبيق</small><div class="ppk"><span>نقشة بطاقتك</span><div>'+PATS.map(function(P,i){return '<button type="button" data-pv="pat|'+i+'" class="'+(pi===i?'on':'')+'" aria-label="'+P.n+'" style="background-color:'+c+';background-image:'+patBg(i)+'"></button>'}).join('')+'</div></div>'+row('mode','الوضع',night?'مسائي':'صباحي')+(k?'':row('city','مدينتك',(S.city||'الرياض')+' · لأوقات الصلاة')+ed('city',chips('city',CITY,CITY.indexOf(S.city||'الرياض'))))+'</div>';
  if(!k)h+='<button type="button" class="pbtn" data-pfa="sync">مزامنة الحين</button>';
+ h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><em>'+(BIO?'شغّال':'مطفي')+'</em><span class="pch" style="flex:none">‹</span></button>':'')
+  +'<div class="pdv">'+(DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
  h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
-window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');render();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
+window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
 function close(){var el=document.getElementById('pf2');if(el)el.remove();document.documentElement.classList.remove('pf2open')}
 document.addEventListener('click',function(e){var b=e.target.closest('#pf2 button');if(!b)return;var d=b.dataset;e.stopPropagation();
  if(d.pfx){close();return}
@@ -257,11 +262,55 @@ document.addEventListener('click',function(e){var b=e.target.closest('#pf2 butto
   if(f2==='nm'){if(!v)return;S2.prof.nm=v;delete S2.prof.av}else if(f2==='av'){if(v)S2.prof.av=v.slice(0,2);else delete S2.prof.av}
   else{var n=+v.replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)});if(f2==='age'&&!(n>=1&&n<=110))return;if(f2==='h'&&!(n>=60&&n<=230))return;S2.prof[f2]=n}
   OPEN=null;save(S2);render();return}
+ if(d.pfa==='bio'){var want=!BIO;yqBioSet(want).then(function(){BIO=want;render()}).catch(function(){alert('ما قدرت أشغّل البصمة. تأكد إن جوالك فيه بصمة أو قفل شاشة.')});return}
+ if(d.pfr){if(!confirm(d.pfr==='others'?'تطلّع كل الأجهزة الثانية؟ بيحتاجون الرمز عشان يدخلون.':'تطلّع هالجهاز؟ بيحتاج الرمز عشان يدخل.'))return;yqRevoke(d.pfr).then(function(){loadDev()});return}
  if(d.pfa==='sync'){close();try{Promise.all([typeof push==='function'?push():0,typeof pull==='function'?pull():0])}catch(x){}return}
  if(d.pfa==='out'){close();if(typeof logout==='function'){logout();return}if(typeof kacctOpen==='function'){kacctOpen();var o=document.querySelector('#kacct [data-ka="out"]');if(o)o.click()}return}},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('pf2'))close()});
 var go=function(){paint();setTimeout(paint,800)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 addEventListener('storage',function(e){if(e.key&&e.key.indexOf('fit-set')>=0)paint()});
+})();</script>
+<style id="yqas">#bio{position:fixed;inset:0;z-index:2147483000;background:#1E1B2E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;padding:24px;text-align:center}
+#bio .bl{width:72px;height:72px}#bio b{font-size:20px}#bio p{margin:0;color:#CFC6DC;font-size:14px}
+#bio button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:14px 24px;min-width:220px;cursor:pointer;background:#D9A441;color:#1E1B2E}
+#bio .alt{background:none;color:#CFC6DC;font-weight:600;font-size:14px;padding:8px;min-width:0;text-decoration:underline}
+#bio .bpin{display:flex;gap:8px;width:min(320px,100%)}#bio .bpin input{flex:1;min-width:0;font:inherit;font-size:20px;text-align:center;letter-spacing:4px;padding:12px;border-radius:14px;border:0}
+#bio .bpin button{min-width:0;padding:12px 16px}#bio .bm{min-height:20px;color:#F2B8B0;font-size:13.5px}</style>
+<script>(function(){
+// الدخول الأقوى: الرمز يتبدل بمفتاح جلسة، والبصمة تقفل التطبيق على الجهاز
+var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
+function api(fn,args){return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()})}
+function dev(){var u=navigator.userAgent,os=/Android/.test(u)?'أندرويد':/iPhone|iPad/.test(u)?'آيفون':/Mac/.test(u)?'ماك':/Windows/.test(u)?'ويندوز':'جهاز',t=/Tablet|iPad|SM-X|SM-T/.test(u)?' (تابلت)':'';return os+t}
+var busy=false;
+window.yqTok=function(){var s=Q('fit-sync')||{};if(busy||!s.pin||String(s.pin).length>=40||typeof YQ_API!=='string')return Promise.resolve();busy=true;
+ return api('apiLogin',[s.pin,dev()]).then(function(r){if(r&&r.ok&&r.tok){var c=Q('fit-sync')||{};if(c.pin!==s.pin)return;c.pin=r.tok;c.who=r.who||c.who;localStorage.setItem('fit-sync',JSON.stringify(c));try{if(typeof SYNC!=='undefined'&&SYNC&&SYNC.pin===s.pin)SYNC.pin=r.tok}catch(e){}}}).catch(function(){}).then(function(){busy=false})};
+window.yqDevices=function(){var s=Q('fit-sync')||{};return api('apiDevices',[s.pin])};
+window.yqRevoke=function(id){var s=Q('fit-sync')||{};return api('apiRevoke',[s.pin,id])};
+// البصمة: مفتاح بالجهاز (WebAuthn) يقفل التطبيق. ما يتأكد منها السيرفر، فهي قفل للجهاز فوق مفتاح الجلسة
+var who=function(){return (Q('fit-sync')||{}).who||'main'},BK=function(){return 'bio-'+who()};
+function b64(a){var s='';new Uint8Array(a).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)}
+function unb64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+window.yqBioOn=function(){return !!localStorage.getItem(BK())};
+window.yqBioCan=function(){try{return window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable():Promise.resolve(false)}catch(e){return Promise.resolve(false)}};
+window.yqBioSet=function(on){if(!on){localStorage.removeItem(BK());return Promise.resolve(true)}
+ return navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'يَقَظة'},user:{id:rnd(16),name:'yaqatha-'+who(),displayName:'يَقَظة'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}})
+  .then(function(c){localStorage.setItem(BK(),b64(c.rawId));sessionStorage.setItem('bio-ok','1');return true})};
+function check(){var id=localStorage.getItem(BK());if(!id)return Promise.resolve(true);
+ return navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(id)}],userVerification:'required',timeout:60000}}).then(function(){return true})}
+function unlock(){sessionStorage.setItem('bio-ok','1');var el=document.getElementById('bio');if(el)el.remove()}
+function gate(){var s=Q('fit-sync')||{};if(!s.pin||!localStorage.getItem(BK())||sessionStorage.getItem('bio-ok')||document.getElementById('bio'))return;
+ var el=document.createElement('div');el.id='bio';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','افتح يقظة');
+ el.innerHTML='<svg class="bl" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="none" stroke="#D9A441" stroke-width="5"/><path d="M32 20 L44 32 L32 44 L20 32 Z" fill="#A8322D"/></svg><b>يَقَظة مقفول</b><p>افتحه ببصمتك</p><button type="button" data-bio="go">افتح بالبصمة</button><button type="button" class="alt" data-bio="pin">ادخل بالرمز بدالها</button><div class="bm" role="status"></div>';
+ document.body.appendChild(el);setTimeout(function(){var b=el.querySelector('[data-bio="go"]');if(b)b.focus()},50)}
+document.addEventListener('click',function(e){var b=e.target.closest('#bio button');if(!b)return;var el=document.getElementById('bio'),m=el.querySelector('.bm');
+ if(b.dataset.bio==='go'){check().then(unlock).catch(function(){m.textContent='ما انفتح. جرّب مرة ثانية أو ادخل بالرمز.'});return}
+ if(b.dataset.bio==='pin'){b.outerHTML='<div class="bpin"><input id="bio-pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="رمزك"><button type="button" data-bio="chk">ادخل</button></div>';setTimeout(function(){var i=document.getElementById('bio-pin');if(i)i.focus()},30);return}
+ if(b.dataset.bio==='chk'){var v=(document.getElementById('bio-pin')||{}).value||'';if(!v)return;m.textContent='لحظة…';
+  api('apiLogin',[v,dev()]).then(function(r){if(r&&r.ok&&r.who===who()){var c=Q('fit-sync')||{};c.pin=r.tok;localStorage.setItem('fit-sync',JSON.stringify(c));try{if(typeof SYNC!=='undefined'&&SYNC)SYNC.pin=r.tok}catch(x){}unlock()}else m.textContent=r&&r.error==='locked'?'مقفول 15 دقيقة بسبب محاولات غلط.':'الرمز غلط.'}).catch(function(){m.textContent='ما فيه اتصال.'});return}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='bio-pin'){var b=document.querySelector('#bio [data-bio="chk"]');if(b)b.click()}});
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hid=Date.now()}else{if(hid&&Date.now()-hid>3*60*1000){sessionStorage.removeItem('bio-ok')}gate()}});
+var go=function(){gate();setTimeout(function(){window.yqTok()},1200)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
 <meta name="build" content="20261203200329"><title>لُقمة</title>
@@ -1893,9 +1942,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.bank!==undefined){bankTab=+ds.bank;renderPlan();return}
  if(ds.fg!==undefined){fGroup=ds.fg;renderPlan();return}
  if(t.id==='pin-go'&&GAS){const pin=$('pin-in').value.trim();if(!pin)return;$('pin-msg').style.color='';$('pin-msg').innerHTML='<i class="yspin" role="status" aria-label="لحظة"></i>';
-  gas('apiGet',pin).then(j=>{if(!j||j.error){$('pin-msg').style.color='#c0392b';$('pin-msg').textContent='الرمز غلط، جرّب مرة ثانية';$('pin-in').value='';lkDraw();return}
+  gas('apiGet',pin).then(j=>{if(!j||j.error){$('pin-msg').style.color='#c0392b';$('pin-msg').textContent=j&&j.error==='locked'?'الدخول مقفول 15 دقيقة بسبب محاولات غلط.':j&&j.error==='setup'?'الرمز ما انحط للحين: حطه بخصائص السكربت (PIN).':'الرمز غلط، جرّب مرة ثانية';$('pin-in').value='';lkDraw();return}
    $('pinbox').classList.add('hidden');
-   const nw=j.who==='kid'?'kid':'main';SYNC={url:'',pin,who:nw};store('fit-sync',SYNC);if((nw==='kid')!==KIDNS){location.reload();return}
+   const nw=j.who==='kid'?'kid':'main';SYNC={url:'',pin,who:nw};store('fit-sync',SYNC);try{if(window.yqTok)yqTok()}catch(e){}if((nw==='kid')!==KIDNS){location.reload();return}
    PEND=Array.from(new Set(PEND.concat(Object.keys(LOG),['settings'])));store('fit-pending',PEND);pull()}).catch(()=>{$('pin-msg').style.color='#c0392b';$('pin-msg').textContent='ما فيه اتصال. تأكد من النت.'});return}
  if(t.id==='swuser'){push();SYNC={url:'',pin:''};store('fit-sync',SYNC);pinOpen();return}
  if(t.id==='s-save'||t.id==='pin-go'){const pin=(t.id==='pin-go'?$('pin-in'):$('s-pin')).value.trim();SYNC={url:GAS?'':$('s-url').value.trim(),pin};store('fit-sync',SYNC);$('pinbox').classList.add('hidden');if(!syncOn()){$('s-msg').textContent='تم فصل المزامنة.';return}

@@ -271,7 +271,7 @@ var WDN=['الأحد','الاثنين','الثلاثاء','الأربعاء','ا
 function wdTxt(a){a=a&&a.length?a:[5];return a.length===7?'كل يوم':a.slice().sort(function(x,y){return ((x+1)%7)-((y+1)%7)}).map(function(i){return WDN[i]}).join('، ')}
 
 // ===== الحسابات (للمشرف بس): كل الحسابات، دعوة برابط، الصلاحيات، والتوقيف والحذف =====
-var ACC=null,TY={admin:'المشرف',adult:'كبير',kid:'طفل'},AP={luqma:'لُقمة',qirsh:'قِرش',mufakkira:'مُفكّرة'},AST={pending:'تنتظر التسجيل',off:'موقوف مؤقتًا',gone:'محذوف'};
+var ACC=null,TY={admin:'المالك',adult:'كبير',kid:'طفل'},AP={luqma:'لُقمة',qirsh:'قِرش',mufakkira:'مُفكّرة'},AST={pending:'تنتظر التسجيل',off:'موقوف مؤقتًا',gone:'محذوف'};
 function isAdmin(){var s=SY();return !!s.pin&&(s.admin||(s.who==='main'&&!s.acct))}
 function api2(fn,args){var s=SY();return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:[s.pin].concat(args||[])})}).then(function(r){return r.json()})}
 function jlink(c){return location.origin+location.pathname.replace(/[^\/]*$/,'')+'#join='+c}

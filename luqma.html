@@ -217,6 +217,10 @@ html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
 @media (min-width:900px){#pf2 .pa .pin2{padding:20px 28px;gap:20px}#pf2 .pa .pnm{font-size:30px}#pf2 .pa .pmeta{font-size:15px}}
 #pf2 .pdays{display:flex;flex-wrap:wrap;gap:6px}#pf2 .pdays button{font:inherit;font-size:13.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#E5DCCB);background:var(--surface,#fff);color:inherit;cursor:pointer}#pf2 .pdays button.on{background:#1E1B2E;color:#fff;border-color:#1E1B2E}#pf2 .phint{display:block;color:#6B6478;font-size:12px;margin-top:6px}
 #pf2 .pvf input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line,#E5DCCB);border-radius:10px;padding:7px 10px;background:var(--soft,#F8F3EA);color:inherit;text-align:center}
+#pf2 .pin3{display:flex;flex-direction:column;gap:12px}#pf2 .arow b{font-size:15px}#pf2 .arow small{color:#6B6478;font-size:12.5px}#pf2 .atag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#F3ECE0;color:#6B6478}
+#pf2 .aav{flex:0 0 44px!important;max-width:44px;width:44px;height:44px;border-radius:50%;background:#1E1B2E;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}#pf2 .ast{font-style:normal;font-size:12px;color:#A8322D}
+#pf2 .pbtn.gold{background:#D9A441;border-color:#D9A441;color:#1E1B2E}#pf2 .acard{background:#1E1B2E;color:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}#pf2 .alnk{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;font-size:12.5px;word-break:break-all;text-align:left}
+#pf2 .acp,#pf2 .awa{flex:1;text-align:center;padding:10px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}#pf2 .acp{background:#D9A441;color:#1E1B2E;border:0}#pf2 .awa{border:1px solid rgba(255,255,255,.3);color:#fff}#pf2 .acard small{opacity:.75}
 </style>
 <script>(function(){
 // ملفي: نفس الصفحة لك وللبطل (نفس الكائن، تختلف بعض الخانات). يقرا ويكتب fit-set للحساب الحالي
@@ -265,7 +269,46 @@ function save(S){S.u=Date.now();S=yqStamp(S,SETg());var ns=NS();localStorage.set
  paint();try{dispatchEvent(new Event('prof-saved'))}catch(e){}}
 var WDN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function wdTxt(a){a=a&&a.length?a:[5];return a.length===7?'كل يوم':a.slice().sort(function(x,y){return ((x+1)%7)-((y+1)%7)}).map(function(i){return WDN[i]}).join('، ')}
-function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg(),p=S.prof||{},pi=(p.pat>=0&&p.pat<3)?p.pat:0,k=KID(),c=idColor(),w=lastW()||p.w||0,night=document.documentElement.dataset.mode==='night';
+
+// ===== الحسابات (للمشرف بس): كل الحسابات، دعوة برابط، الصلاحيات، والتوقيف والحذف =====
+var ACC=null,TY={admin:'المشرف',adult:'كبير',kid:'طفل'},AP={luqma:'لُقمة',qirsh:'قِرش',mufakkira:'مُفكّرة'},AST={pending:'تنتظر التسجيل',off:'موقوف مؤقتًا',gone:'محذوف'};
+function isAdmin(){var s=SY();return !!s.pin&&(s.admin||(s.who==='main'&&!s.acct))}
+function api2(fn,args){var s=SY();return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:[s.pin].concat(args||[])})}).then(function(r){return r.json()})}
+function jlink(c){return location.origin+location.pathname.replace(/[^\/]*$/,'')+'#join='+c}
+function accLoad(){ACC={v:'list',rows:null};accR();api2('apiAccts').then(function(r){if(r&&r.ok)r.rows.forEach(function(x){if(x.id==='main'){var n=((SETg().prof||{}).nm||'').trim();if(n&&!KID())x.name=n}});ACC.rows=r&&r.ok?r.rows:(r&&r.error==='fn'?'old':'err');accR()}).catch(function(){ACC.rows='off';accR()})}
+function aav(n){return '<span class="aav">'+esc((String(n||'؟').replace(/^ال/,'').trim()[0])||'؟')+'</span>'}
+function arow(a){var st=a.status!=='active'?'<em class="ast">'+AST[a.status]+'</em>':'<span style="color:#6B6478">‹</span>';
+ return '<button type="button" class="prow arow" data-aco="'+esc(a.id)+'">'+aav(a.name)+'<span style="flex:1;min-width:0"><b>'+esc(a.name||'')+'</b> <small class="atag">'+TY[a.type]+'</small><br><small>'+(a.apps||[]).map(function(x){return AP[x]}).join(' · ')+(a.last?' · آخر دخول '+ago(a.last):a.status==='pending'?'':' · ما دخل للحين')+'</small></span>'+st+'</button>'}
+function accR(){var el=document.getElementById('pf2');if(!el||!ACC)return;var h='<div class="pin3">',A=ACC,top=function(t){return '<div class="ptop"><b>'+esc(t)+'</b><button type="button" class="px" data-acb="1" aria-label="رجوع">‹</button></div>'};
+ if(A.v==='list'){h+=top('الحسابات');if(A.rows==null)h+='<p class="phint">لحظة…</p>';else if(typeof A.rows==='string')h+='<p class="phint">'+(A.rows==='old'?'الحسابات تشتغل بعد ما تنشر كود قوقل الجديد':A.rows==='off'?'تحتاج نت':'ما قدرت أجيب الحسابات')+'</p>';
+  else{var live=A.rows.filter(function(a){return a.status!=='gone'}),gone=A.rows.filter(function(a){return a.status==='gone'});h+='<div class="pls"><small>كل الحسابات</small>'+live.map(arow).join('')+'</div><button type="button" class="pbtn gold" data-acn="1">+ حساب جديد</button>';if(gone.length)h+='<div class="pls"><small>المحذوفة (بياناتها محفوظة)</small>'+gone.map(arow).join('')+'</div>'}}
+ if(A.v==='new'){var f=A.f;h+=top('حساب جديد')+'<div class="pls"><small>مين؟</small><div class="prow ro"><span>الاسم</span><input id="acnm" value="'+esc(f.name)+'" placeholder="مثلاً: محمد" style="flex:1;min-width:0;font:inherit;border:0;background:none;text-align:left;color:inherit"></div></div>'
+  +'<div class="pls" style="padding-bottom:12px"><small>نوع الحساب</small><div class="pdays">'+['adult','kid'].map(function(t){return '<button type="button" data-acty="'+t+'" class="'+(f.type===t?'on':'')+'">'+TY[t]+'</button>'}).join('')+'</div>'+(f.type==='kid'?'<small class="phint">الطفل له لُقمة بس، بدون عجز سعرات ولا برنامج حديد</small>':'<small>يقدر يفتح</small><div class="pdays">'+['luqma','qirsh','mufakkira'].map(function(t){return '<button type="button" data-acap="'+t+'" class="'+(f.apps.indexOf(t)>=0?'on':'')+'">'+AP[t]+(f.apps.indexOf(t)>=0?' ✓':'')+'</button>'}).join('')+'</div>')+'</div>'
+  +(A.msg?'<p class="phint" style="color:#A8322D">'+esc(A.msg)+'</p>':'')+'<button type="button" class="pbtn gold" data-acmk="1">اصنع رابط الدعوة</button>'}
+ if(A.v==='link'){var L=jlink(A.code);h+=top(A.title||'الرابط')+'<div class="acard"><b>'+esc(A.lead)+'</b><div class="alnk" dir="ltr">'+esc(L)+'</div><div style="display:flex;gap:8px"><button type="button" class="acp" data-accp="1">انسخ</button><a class="awa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('سجّل حسابك بيَقَظة من هالرابط: '+L)+'">أرسل بالواتساب</a></div><small>ينفع مرة وحدة، وينتهي بعد 3 أيام</small></div><button type="button" class="pbtn" data-acb="1">رجوع للحسابات</button>'}
+ if(A.v==='one'){var a=(A.rows||[]).filter(function(x){return x.id===A.id})[0];if(!a){ACC.v='list';return accR()}var u=/^u_/.test(a.id);
+  h+=top(a.name)+'<div class="pls" style="padding:12px 16px;display:flex;align-items:center;gap:12px">'+aav(a.name)+'<span><b>'+esc(a.name)+'</b><br><small>'+TY[a.type]+(a.user?' · '+esc(a.user):'')+(a.status!=='active'?' · '+AST[a.status]:'')+(a.last?' · آخر دخول '+ago(a.last):'')+'</small></span></div>'
+  +(u&&a.type!=='kid'?'<div class="pls" style="padding-bottom:12px"><small>يقدر يفتح</small><div class="pdays">'+['luqma','qirsh','mufakkira'].map(function(t){var on=a.apps.indexOf(t)>=0;return '<button type="button" data-acsa="'+t+'" class="'+(on?'on':'')+'">'+AP[t]+(on?' ✓':'')+'</button>'}).join('')+'</div></div>':'')
+  +'<div class="pls"><small>التحكم</small><button type="button" class="prow" data-acinv="1"><span style="flex:1">'+(a.user?'رابط جديد (لو نسي كلمة المرور)':'رابط التسجيل')+'</span><span>‹</span></button>'+(a.dev?'<div class="prow ro"><span>أجهزته</span><em>'+a.dev+'</em></div>':'')
+  +(u?(a.status==='active'||a.status==='pending'?'<button type="button" class="prow" data-acst="off"><span style="color:#A8322D">وقّف الحساب مؤقتًا</span></button>':'')+(a.status!=='active'&&a.status!=='pending'?'<button type="button" class="prow" data-acst="active"><span style="color:#3F7A2A">رجّع الحساب</span></button>':'')+(a.status!=='gone'?'<button type="button" class="prow" data-acst="gone"><span style="color:#A8322D">احذف الحساب (البيانات تظل محفوظة)</span></button>':''):'')+'</div>'
+  +(u?'<p class="phint">الموقوف والمحذوف يطلع من كل أجهزته. بياناته تظل بالشيت، وتقدر ترجّعه متى ما بغيت.</p>':'')}
+ el.innerHTML=h+'</div>';var i=el.querySelector('#acnm');if(i&&!A.f.name)i.focus()}
+function accClick(d){var A=ACC;if(!A)return false;
+ if(d.acb){if(A.v==='list'){ACC=null;render();return true}A.v='list';A.msg='';if(A.dirty){A.dirty=false;accLoad();return true}accR();return true}
+ if(d.aco){A.v='one';A.id=d.aco;accR();return true}
+ if(d.acn){A.v='new';A.f={name:'',type:'adult',apps:['luqma']};A.msg='';accR();return true}
+ if(d.acty){A.f.name=(document.getElementById('acnm')||{}).value||A.f.name;A.f.type=d.acty;accR();return true}
+ if(d.acap){A.f.name=(document.getElementById('acnm')||{}).value||A.f.name;var ix=A.f.apps.indexOf(d.acap);if(ix>=0){if(A.f.apps.length>1)A.f.apps.splice(ix,1)}else A.f.apps.push(d.acap);accR();return true}
+ if(d.acmk){var nm=((document.getElementById('acnm')||{}).value||'').trim();if(!nm){A.msg='اكتب اسمه';accR();return true}A.f.name=nm;A.msg='لحظة…';accR();
+  api2('apiAcctNew',[{name:nm,type:A.f.type,apps:A.f.apps}]).then(function(r){if(r&&r.ok){A.v='link';A.code=r.code;A.title='حساب جديد';A.lead='رابط '+nm+' جاهز';A.dirty=true}else A.msg=r&&r.error==='fn'?'تشتغل بعد ما تنشر كود قوقل الجديد':'ما قدرت أسويه، جرّب مرة ثانية';accR()}).catch(function(){A.msg='تحتاج نت';accR()});return true}
+ if(d.accp){var t=jlink(A.code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){var b=document.querySelector('#pf2 [data-accp]');if(b)b.textContent='انتسخ ✓'}).catch(function(){prompt('انسخ الرابط:',t)});return true}
+ var a=(A.rows&&A.rows.filter?A.rows.filter(function(x){return x.id===A.id})[0]:null);
+ if(d.acinv&&a){api2('apiAcctInvite',[a.id]).then(function(r){if(r&&r.ok){A.v='link';A.code=r.code;A.title=a.name;A.lead=a.user?'رابط جديد لـ'+a.name+': يختار فيه كلمة مرور جديدة':'رابط تسجيل '+a.name;accR()}}).catch(function(){});return true}
+ if(d.acsa&&a){var ap=a.apps.slice(),k=ap.indexOf(d.acsa);if(k>=0){if(ap.length<2)return true;ap.splice(k,1)}else ap.push(d.acsa);a.apps=ap;accR();api2('apiAcctSet',[a.id,{apps:ap}]).catch(function(){});return true}
+ if(d.acst&&a){var q={off:'توقف حساب '+a.name+' مؤقتًا؟ بيطلع من كل أجهزته.',gone:'تحذف حساب '+a.name+'؟ بياناته تظل محفوظة وتقدر ترجّعه بعدين.',active:'ترجّع حساب '+a.name+'؟'}[d.acst];if(!confirm(q))return true;
+  api2('apiAcctSet',[a.id,{status:d.acst}]).then(function(){a.status=d.acst==='active'&&!a.user?'pending':d.acst;if(d.acst!=='active')a.dev=0;accR()}).catch(function(){});return true}
+ return false}
+function render(){if(ACC)return accR();var el=document.getElementById('pf2');if(!el)return;var S=SETg(),p=S.prof||{},pi=(p.pat>=0&&p.pat<3)?p.pat:0,k=KID(),c=idColor(),w=lastW()||p.w||0,night=document.documentElement.dataset.mode==='night';
  var acts=k?ACTK:ACT,ed=function(f,inner){return OPEN===f?'<div class="pedt">'+inner+'</div>':''},
  row=function(f,l,v,ro){return '<button type="button" class="prow'+(ro?' ro':'')+'" '+(ro?'':'data-pf="'+f+'"')+'><span>'+l+'</span><em>'+esc(v)+'</em>'+(ro?'':'<span class="pch" aria-hidden="true" style="flex:none">'+(OPEN===f?'⌄':'‹')+'</span>')+'</button>'},
  chips=function(f,arr,cur){return arr.map(function(t,i){return '<button type="button" data-pv="'+f+'|'+i+'" class="'+(cur===i?'on':'')+'">'+esc(t)+'</button>'}).join('')},
@@ -285,11 +328,13 @@ function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg
  if(!k)h+='<button type="button" class="pbtn" data-pfa="sync">مزامنة الحين</button>';
  h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><span class="psw'+(BIO?' on':'')+'" aria-hidden="true"></span></button>':'')
   +'<div class="pdv">'+(DEV==='ask'?'<div class="prow ro pvf"><span>أجهزتك</span><input id="pfvp" type="password" inputmode="numeric" autocomplete="off" placeholder="اكتب رمزك عشان تشوفها" aria-label="رمزك"><button type="button" class="pout" data-pfa="vp">عرض</button></div>'+(VMSG?'<p class="phint" style="color:#A8322D;padding:0 14px">'+esc(VMSG)+'</p>':''):DEV==='old'?'<div class="prow ro"><span>أجهزتك</span><em>تطلع بعد ما تنشر كود قوقل الجديد</em></div>':DEV==='off'?'<div class="prow ro"><span>أجهزتك</span><em>تحتاج نت</em></div>':DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
+ if(isAdmin())h+='<div class="pls"><small>الحسابات</small><button type="button" class="prow" data-pfa="accts"><span style="flex:1">الحسابات</span><em>تضيف ناس وتحدد صلاحياتهم</em><span>‹</span></button></div>';
  h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
-window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;VP=null;VMSG='';render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
+window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;VP=null;VMSG='';ACC=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
 function close(){var el=document.getElementById('pf2');if(el)el.remove();document.documentElement.classList.remove('pf2open')}
-document.addEventListener('click',function(e){var b=e.target.closest('#pf2 button');if(!b)return;var d=b.dataset;e.stopPropagation();
+document.addEventListener('click',function(e){var b=e.target.closest('#pf2 button');if(!b)return;var d=b.dataset;if(ACC&&accClick(d))return;
+ if(d.pfa==='accts'){accLoad();return}e.stopPropagation();
  if(d.pfx){close();return}
  if(d.pf){if(d.pf==='mode'){var m=document.documentElement.dataset.mode==='night'?'day':'night';if(typeof setMode==='function')setMode(m);else{document.documentElement.dataset.mode=m;localStorage.setItem('fit-mode',JSON.stringify(m))}render();return}OPEN=OPEN===d.pf?null:d.pf;render();return}
  if(d.pv){var a=d.pv.split('|'),f=a[0],i=+a[1],S=SETg();S.prof=S.prof||{};
@@ -322,7 +367,7 @@ function api(fn,args){return fetch(YQ_API,{method:'POST',headers:{'Content-Type'
 function dev(){var u=navigator.userAgent,os=/Android/.test(u)?'أندرويد':/iPhone|iPad/.test(u)?'آيفون':/Mac/.test(u)?'ماك':/Windows/.test(u)?'ويندوز':'جهاز',t=/Tablet|iPad|SM-X|SM-T/.test(u)?' (تابلت)':'';return os+t}
 var busy=false;
 window.yqTok=function(){var s=Q('fit-sync')||{};if(busy||!s.pin||String(s.pin).length>=40||typeof YQ_API!=='string')return Promise.resolve();busy=true;
- return api('apiLogin',[s.pin,dev()]).then(function(r){if(r&&r.ok&&r.tok){var c=Q('fit-sync')||{};if(c.pin!==s.pin)return;c.pin=r.tok;c.who=r.who||c.who;localStorage.setItem('fit-sync',JSON.stringify(c));try{if(typeof SYNC!=='undefined'&&SYNC&&SYNC.pin===s.pin)SYNC.pin=r.tok}catch(e){}}}).catch(function(){}).then(function(){busy=false})};
+ return api('apiLogin',[s.pin,dev()]).then(function(r){if(r&&r.ok&&r.tok){var c=Q('fit-sync')||{};if(c.pin!==s.pin)return;c.pin=r.tok;c.who=r.who||c.who;if(r.acct){c.acct=r.acct;c.admin=!!r.admin;c.apps=r.apps||[];c.name=r.name||''}var pa=localStorage.getItem('yq-acct');localStorage.setItem('fit-sync',JSON.stringify(c));if(r.acct)localStorage.setItem('yq-acct',r.acct);if(pa&&r.acct&&pa!==r.acct&&window.yqWipe){yqWipe();location.reload();return}try{if(typeof SYNC!=='undefined'&&SYNC&&SYNC.pin===s.pin)SYNC.pin=r.tok}catch(e){}}}).catch(function(){}).then(function(){busy=false})};
 window.yqDevices=function(pin){var s=Q('fit-sync')||{};return api('apiDevices',[s.pin,pin])};
 window.yqRevoke=function(id,pin){var s=Q('fit-sync')||{};return api('apiRevoke',[s.pin,id,pin])};
 // البصمة: مفتاح بالجهاز (WebAuthn) يقفل التطبيق. ما يتأكد منها السيرفر، فهي قفل للجهاز فوق مفتاح الجلسة
@@ -351,7 +396,49 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hid=Date.now()}else{if(hid&&Date.now()-hid>3*60*1000){sessionStorage.removeItem('bio-ok')}gate()}});
 var go=function(){gate();setTimeout(function(){window.yqTok()},1200)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
+
+<style id="yqus">#yqup{position:fixed;inset:0;z-index:2147482998;background:#1E1B2E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;padding:24px;text-align:center;overflow:auto}
+#yqup h2{margin:0;font-size:26px;font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif}#yqup p{margin:0;color:#CFC6DC;font-size:14px;line-height:1.7}
+#yqup form{display:flex;flex-direction:column;gap:10px;width:min(340px,100%)}#yqup label{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:13px;color:#CFC6DC}
+#yqup input{font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:0;background:#fff;color:#1E1B2E;direction:ltr;text-align:left}
+#yqup button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:14px 24px;cursor:pointer;background:#D9A441;color:#1E1B2E}
+#yqup .alt{background:none;color:#CFC6DC;font-weight:600;font-size:14px;padding:8px;text-decoration:underline}#yqup .um{min-height:20px;color:#F2B8B0;font-size:13.5px}
+.yqupl{display:block;margin:14px auto 0;font:inherit;font-size:14px;background:none;border:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}</style>
 <script>(function(){
+// الحسابات: دخول باسم مستخدم، والتسجيل من رابط الدعوة، وكل حساب يشوف تطبيقاته بس
+var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
+function api(fn,args){return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()})}
+function dev(){var u=navigator.userAgent,os=/Android/.test(u)?'أندرويد':/iPhone|iPad/.test(u)?'آيفون':/Mac/.test(u)?'ماك':/Windows/.test(u)?'ويندوز':'جهاز',t=/Tablet|iPad|SM-X|SM-T/.test(u)?' (تابلت)':'';return os+t}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+// جهاز ينتقل لحساب ثاني: نمسح بيانات الحساب القديم من الجهاز (محفوظة بالشيت)
+window.yqWipe=function(){Object.keys(localStorage).forEach(function(k){if(k==='fit-sync'||k==='yq-acct'||k==='yq-mode')return;if(/^(fit-|kid:|nafas-|qirsh-|mufakkira-|mc-|push-sync|bio-)/.test(k))localStorage.removeItem(k)})};
+function save(r){var prev=localStorage.getItem('yq-acct');if(prev&&prev!==r.acct)yqWipe();localStorage.setItem('yq-acct',r.acct);localStorage.setItem('fit-sync',JSON.stringify({url:'',pin:r.tok,who:r.who,acct:r.acct,admin:!!r.admin,apps:r.apps||[],name:r.name||''}))}
+function home(r){return r.who==='kid'||!(r.admin||(r.apps||[]).some(function(a){return a!=='luqma'}))?'luqma.html':'./'}
+var ERR={pin:'اسم المستخدم أو كلمة المرور غلط',locked:'الدخول مقفول ربع ساعة من كثر المحاولات',off:'حسابك موقوف. كلّم صاحب التطبيق',inv:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد',user:'اسم المستخدم: حروف إنجليزي صغيرة أو أرقام، من 3 لـ 20',pass:'كلمة المرور 8 حروف أو أرقام على الأقل',taken:'اسم المستخدم مأخوذ، اختر غيره',same:'كلمتين المرور مو نفس الشي',net:'ما فيه اتصال، تأكد من النت',fn:'الحسابات تشتغل بعد ما يُنشر كود قوقل الجديد'};
+function err(r){return ERR[(r&&r.error)||'pin']||ERR.pin}
+function box(h){var o=document.getElementById('yqup');if(!o){o=document.createElement('div');o.id='yqup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.innerHTML=h;var i=o.querySelector('input');if(i)setTimeout(function(){i.focus()},50);return o}
+function closeBox(){var o=document.getElementById('yqup');if(o)o.remove()}
+window.yqUserLogin=function(){var o=box('<h2>ادخل</h2><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="current-password"></label><div class="um" role="alert"></div><button type="submit">دخول</button></form><button type="button" class="alt" data-yqx="1">رجوع</button>');
+ o.querySelector('[data-yqx]').onclick=closeBox;
+ o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim(),p=o.querySelector('#yqp').value;if(!u||!p)return;m.textContent='لحظة…';
+  api('apiLoginUser',[u,p,dev()]).then(function(r){if(r&&r.ok){save(r);location.replace(home(r))}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}};
+function join(code){var o=box('<p>لحظة…</p>');api('apiJoinInfo',[code]).then(function(r){if(!r||!r.ok){box('<h2>الرابط ما يشتغل</h2><p>'+esc(err(r))+'</p><button type="button" data-yqx="1">تمام</button>').querySelector('[data-yqx]').onclick=function(){history.replaceState(null,'',location.pathname);closeBox()};return}
+  o=box('<h2>أهلًا '+esc(r.name)+'</h2><p>'+(r.user?'اختر كلمة مرور جديدة لحسابك':'سوّ حسابك، وبعدها تدخل فيه من أي جهاز')+'</p><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(r.user||'')+'" placeholder="مثلاً: ahmed"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="new-password"></label><label>أعدها<input id="yqp2" type="password" autocomplete="new-password"></label><div class="um" role="alert"></div><button type="submit">سجّل وادخل</button></form><p style="font-size:12.5px">8 حروف أو أرقام على الأقل. ما أحد يقدر يشوف كلمة مرورك.</p>');
+  o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim().toLowerCase(),p=o.querySelector('#yqp').value,p2=o.querySelector('#yqp2').value;
+   if(p!==p2){m.textContent=ERR.same;return}m.textContent='لحظة…';
+   api('apiJoin',[code,u,p,dev()]).then(function(r){if(r&&r.ok){save(r);location.replace(home(r))}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}}).catch(function(){box('<p>'+ERR.net+'</p>')})}
+// زر «ادخل باسم المستخدم» تحت شاشة الرمز
+function link(){var g=document.getElementById('pin-go');if(!g||document.getElementById('yqupl'))return;var b=document.createElement('button');b.type='button';b.id='yqupl';b.className='yqupl';b.textContent='عندك اسم مستخدم؟ ادخل فيه';b.onclick=function(){yqUserLogin()};var box2=g.closest('.box')||g.parentNode;box2.appendChild(b)}
+// التطبيقات المسموحة
+function gate(){var S=Q('fit-sync')||{};if(!S.pin||!S.apps||S.admin)return;var ok=function(a){return S.apps.indexOf(a)>=0};var css='';['qirsh','mufakkira','luqma'].forEach(function(a){if(!ok(a))css+='[data-go="'+a+'"]{display:none!important}'});
+ var hasHome=S.who!=='kid'&&(ok('qirsh')||ok('mufakkira'));if(!hasHome)css+='nav.gnav [data-go=""]{display:none!important}';
+ if(css){var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
+ var pg=(location.pathname.split('/').pop()||'').replace('.html','');var cur=pg==='luqma'||pg==='qirsh'||pg==='mufakkira'?pg:'home';
+ if(cur==='home'?!hasHome:!ok(cur))location.replace(ok('luqma')?'luqma.html':ok('qirsh')?'qirsh.html':'mufakkira.html')}
+gate();
+function boot(){var m=/[#&]join=([A-Za-z0-9]{16})/.exec(location.hash||'');if(m)join(m[1].toUpperCase());link();setInterval(link,1500)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();</script><script>(function(){
 // تذكير الوجبات: إشعار حقيقي يوصل حتى لو التطبيق مقفول. ببلاش، بدون أي خدمة مدفوعة
 // الجهاز يصنع مفتاح خاص فيه (ما يطلع منه)، ويوقّع إذن لكل يوم 21 يوم قدّام، والسيرفر بس يرسل نبهة فاضية وقت الوجبة
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};

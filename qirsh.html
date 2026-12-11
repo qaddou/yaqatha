@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261211202328"><title>قِرش</title>
+<meta name="build" content="20261211203348"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -98,7 +98,7 @@ async function go(){if(!when()||localStorage.getItem(NS+'mc-day')===T||later()>=
  var zAgo=lzk?Math.round((fromKey(T)-fromKey(lzk.slice(1)))/864e5):999;
  var habs=[],pray=null,prayRow=null;(b.rows||[]).forEach(function(r){if(!r.j)return;var j;try{j=JSON.parse(r.j)}catch(e){return}
   if(r.d.indexOf('m:habits:')===0){if(j.paused||j.kind)return;var lg=j.log||{},due=function(k){return !(j.from&&k<j.from)&&(j.t||!j.days||!j.days.length||j.days.indexOf(dow(k))>=0)};
-   if(due(Y)&&lg[Y]==null)habs.push({id:r.d,h:j,k:Y,l:'أمس'})}
+   if(due(Y)&&(lg[Y]==null||(j.x>1&&lg[Y]<j.x)))habs.push({id:r.d,h:j,k:Y,l:'أمس',was:lg[Y]})}
   if(r.d==='m:pray:'+T){prayRow=j}});
  if(day.mc){localStorage.setItem(NS+'mc-day',T);return}
  var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=!KID&&!(prayRow&&prayRow.f);
@@ -125,7 +125,7 @@ function render(){var el=document.getElementById('mc');if(!el)return;var d=ST.w-
  if(ST.needH)h+='<div class="mcs2"><div class="mcsh"><b>كم شربت مويه أمس؟</b><small>باللتر</small></div><div class="mcch">'+[1,1.5,2,2.5,3].map(function(v){return '<button type="button" data-h2o="'+v+'" class="'+(ST.h2o===v?'on':'')+'">'+v+'</button>'}).join('')+'</div>'+num('h2o',ST.h2o,2,'لتر','المويه باللتر')+'</div>';
  if(ST.needF||ST.habs.length){h+='<div class="mcs2"><div class="mcsh"><b>عاداتك</b><small>أمس، اللي ما سجلته بس</small></div>';
   if(ST.needF)h+='<div class="mch2"><b>صلاة الفجر</b><div class="mcch">'+[[2,'مسجد'],[1,'بيت'],[3,'عمل']].map(function(x){return '<button type="button" data-fj="'+x[0]+'" class="'+(ST.f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div>';
-  ST.habs.forEach(function(x){var id=x.id+'|'+x.k,v=ST.hv[id];h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><button type="button" class="hy'+(v===1?' on':'')+'" data-hb="'+esc(id)+'" data-v="1" aria-label="سويتها">✓</button><button type="button" class="hn'+(v===0?' on':'')+'" data-hb="'+esc(id)+'" data-v="0" aria-label="ما سويتها">✕</button></div>'});
+  ST.habs.forEach(function(x){var id=x.id+'|'+x.k,v=ST.hv[id];if(x.h.x>1){var cur=v!=null?v:(x.was||0);h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><div class="mcch">'+Array.apply(null,Array(x.h.x+1)).map(function(_,n){return '<button type="button" class="'+(v!=null&&v===n?'on':'')+'" data-hb="'+esc(id)+'" data-v="'+n+'" aria-label="'+n+' من '+x.h.x+'">'+n+'</button>'}).join('')+'</div></div>';return}h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><button type="button" class="hy'+(v===1?' on':'')+'" data-hb="'+esc(id)+'" data-v="1" aria-label="سويتها">✓</button><button type="button" class="hn'+(v===0?' on':'')+'" data-hb="'+esc(id)+'" data-v="0" aria-label="ما سويتها">✕</button></div>'});
   h+='</div>'}
  h+='<button type="button" class="mcsave" data-mc="save">احفظ كله</button><div class="mcnote">اللي تخليه فاضي ما ينحفظ</div></div></div>';
  el.innerHTML=h;bindDrag()}
@@ -152,7 +152,7 @@ async function save(){var now=Date.now(),loc=Q(LK)||{},lr=loc[T]||{};
   j.mc=1;j.u=now;dayRows.push({d:P+T,u:now,j:JSON.stringify(j),w:j.weight||''});loc[T]=Object.assign({},lr,j)}
  if(ST.needH&&ST.h2o>0&&ST.h2o<=10){var ly=loc[Y]||{},jy=Object.assign({},ST.yday);if((ly.u||0)>(jy.u||0))Object.keys(ly).forEach(function(f){if(jy[f]==null)jy[f]=ly[f]});if(!(jy.wl&&jy.wl.length)){jy.wl=[Math.round(ST.h2o*1000)];jy.u=now;dayRows.push({d:P+Y,u:now,j:JSON.stringify(jy),w:jy.weight||''});loc[Y]=Object.assign({},ly,jy)}}
  var LI=Q('mufakkira-items')||{};
- var HH={};ST.habs.forEach(function(x){var v=ST.hv[x.id+'|'+x.k];if(v==null)return;var hh=HH[x.id]||(HH[x.id]=JSON.parse(JSON.stringify(x.h)));hh.log=hh.log||{};hh.log[x.k]=v?(hh.min||hh.x||1):0});
+ var HH={};ST.habs.forEach(function(x){var v=ST.hv[x.id+'|'+x.k];if(v==null)return;var hh=HH[x.id]||(HH[x.id]=JSON.parse(JSON.stringify(x.h)));hh.log=hh.log||{};hh.log[x.k]=hh.x>1?v:(v?(hh.min||hh.x||1):0)});
  Object.keys(HH).forEach(function(id){lifeRows.push({d:id,u:now,j:JSON.stringify(HH[id]),t:'عادة',n:HH[id].name||''})});
  if(ST.needF&&ST.f){var p=Object.assign({},ST.prayRow,{f:ST.f});lifeRows.push({d:'m:pray:'+T,u:now,j:JSON.stringify(p),t:'pray'})}
  var el=document.getElementById('mc');if(el)el.querySelector('.mcb').innerHTML='<div class="mcok">انحفظ ✓ يومك سعيد</div>';
@@ -666,7 +666,7 @@ nav.ytabs button i{display:none}
 nav.ytabs button.on{color:#FFFFFF;font-weight:700;box-shadow:inset 0 -3px 0 var(--gold)}
 #sync{margin:6px 0 0}
 .app{padding-top:10px}
-nav.gnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav.gnav{font-size:15px;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
 nav.gnav a,nav.gnav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font:inherit;font-size:12px;text-decoration:none;min-height:48px;justify-content:center;border:0;background:none;cursor:pointer;padding:0}
 nav.gnav .on{color:var(--app);font-weight:700}
 :root[data-mode="night"] nav.gnav .on{color:var(--gold)}
@@ -765,7 +765,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261211202328';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261211203348';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

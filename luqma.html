@@ -95,7 +95,7 @@ async function go(){if(!when()||localStorage.getItem(NS+'mc-day')===T||later()>=
  var zAgo=lzk?Math.round((fromKey(T)-fromKey(lzk.slice(1)))/864e5):999;
  var habs=[],pray=null,prayRow=null;(b.rows||[]).forEach(function(r){if(!r.j)return;var j;try{j=JSON.parse(r.j)}catch(e){return}
   if(r.d.indexOf('m:habits:')===0){if(j.paused||j.kind)return;var lg=j.log||{},due=function(k){return !(j.from&&k<j.from)&&(j.t||!j.days||!j.days.length||j.days.indexOf(dow(k))>=0)};
-   if(due(Y)&&lg[Y]==null)habs.push({id:r.d,h:j,k:Y,l:'أمس'})}
+   if(due(Y)&&(lg[Y]==null||(j.x>1&&lg[Y]<j.x)))habs.push({id:r.d,h:j,k:Y,l:'أمس',was:lg[Y]})}
   if(r.d==='m:pray:'+T){prayRow=j}});
  if(day.mc){localStorage.setItem(NS+'mc-day',T);return}
  var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=!KID&&!(prayRow&&prayRow.f);
@@ -122,7 +122,7 @@ function render(){var el=document.getElementById('mc');if(!el)return;var d=ST.w-
  if(ST.needH)h+='<div class="mcs2"><div class="mcsh"><b>كم شربت مويه أمس؟</b><small>باللتر</small></div><div class="mcch">'+[1,1.5,2,2.5,3].map(function(v){return '<button type="button" data-h2o="'+v+'" class="'+(ST.h2o===v?'on':'')+'">'+v+'</button>'}).join('')+'</div>'+num('h2o',ST.h2o,2,'لتر','المويه باللتر')+'</div>';
  if(ST.needF||ST.habs.length){h+='<div class="mcs2"><div class="mcsh"><b>عاداتك</b><small>أمس، اللي ما سجلته بس</small></div>';
   if(ST.needF)h+='<div class="mch2"><b>صلاة الفجر</b><div class="mcch">'+[[2,'مسجد'],[1,'بيت'],[3,'عمل']].map(function(x){return '<button type="button" data-fj="'+x[0]+'" class="'+(ST.f===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div>';
-  ST.habs.forEach(function(x){var id=x.id+'|'+x.k,v=ST.hv[id];h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><button type="button" class="hy'+(v===1?' on':'')+'" data-hb="'+esc(id)+'" data-v="1" aria-label="سويتها">✓</button><button type="button" class="hn'+(v===0?' on':'')+'" data-hb="'+esc(id)+'" data-v="0" aria-label="ما سويتها">✕</button></div>'});
+  ST.habs.forEach(function(x){var id=x.id+'|'+x.k,v=ST.hv[id];if(x.h.x>1){var cur=v!=null?v:(x.was||0);h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><div class="mcch">'+Array.apply(null,Array(x.h.x+1)).map(function(_,n){return '<button type="button" class="'+(v!=null&&v===n?'on':'')+'" data-hb="'+esc(id)+'" data-v="'+n+'" aria-label="'+n+' من '+x.h.x+'">'+n+'</button>'}).join('')+'</div></div>';return}h+='<div class="mch2"><b>'+esc(x.h.name)+'</b><button type="button" class="hy'+(v===1?' on':'')+'" data-hb="'+esc(id)+'" data-v="1" aria-label="سويتها">✓</button><button type="button" class="hn'+(v===0?' on':'')+'" data-hb="'+esc(id)+'" data-v="0" aria-label="ما سويتها">✕</button></div>'});
   h+='</div>'}
  h+='<button type="button" class="mcsave" data-mc="save">احفظ كله</button><div class="mcnote">اللي تخليه فاضي ما ينحفظ</div></div></div>';
  el.innerHTML=h;bindDrag()}
@@ -149,7 +149,7 @@ async function save(){var now=Date.now(),loc=Q(LK)||{},lr=loc[T]||{};
   j.mc=1;j.u=now;dayRows.push({d:P+T,u:now,j:JSON.stringify(j),w:j.weight||''});loc[T]=Object.assign({},lr,j)}
  if(ST.needH&&ST.h2o>0&&ST.h2o<=10){var ly=loc[Y]||{},jy=Object.assign({},ST.yday);if((ly.u||0)>(jy.u||0))Object.keys(ly).forEach(function(f){if(jy[f]==null)jy[f]=ly[f]});if(!(jy.wl&&jy.wl.length)){jy.wl=[Math.round(ST.h2o*1000)];jy.u=now;dayRows.push({d:P+Y,u:now,j:JSON.stringify(jy),w:jy.weight||''});loc[Y]=Object.assign({},ly,jy)}}
  var LI=Q('mufakkira-items')||{};
- var HH={};ST.habs.forEach(function(x){var v=ST.hv[x.id+'|'+x.k];if(v==null)return;var hh=HH[x.id]||(HH[x.id]=JSON.parse(JSON.stringify(x.h)));hh.log=hh.log||{};hh.log[x.k]=v?(hh.min||hh.x||1):0});
+ var HH={};ST.habs.forEach(function(x){var v=ST.hv[x.id+'|'+x.k];if(v==null)return;var hh=HH[x.id]||(HH[x.id]=JSON.parse(JSON.stringify(x.h)));hh.log=hh.log||{};hh.log[x.k]=hh.x>1?v:(v?(hh.min||hh.x||1):0)});
  Object.keys(HH).forEach(function(id){lifeRows.push({d:id,u:now,j:JSON.stringify(HH[id]),t:'عادة',n:HH[id].name||''})});
  if(ST.needF&&ST.f){var p=Object.assign({},ST.prayRow,{f:ST.f});lifeRows.push({d:'m:pray:'+T,u:now,j:JSON.stringify(p),t:'pray'})}
  var el=document.getElementById('mc');if(el)el.querySelector('.mcb').innerHTML='<div class="mcok">انحفظ ✓ يومك سعيد</div>';
@@ -1293,6 +1293,10 @@ button.lqr{cursor:pointer;min-height:52px}
 .ckf{display:block;font-size:12.5px;color:var(--muted)}
 
 .ckv{border:0!important}.wtq input[type=number]{-moz-appearance:textfield;appearance:textfield}.wtq input::-webkit-outer-spin-button,.wtq input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* الشريط السفلي نفس مقاسه بكل التطبيقات */
+nav.gnav{font-size:15px!important;line-height:normal!important}
+nav.gnav a,nav.gnav button{font-size:12px!important;min-height:48px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;line-height:normal!important;font-family:inherit!important;height:auto!important;width:auto!important;border-radius:0!important}
+@media (min-width:1000px){nav.gnav{border-radius:18px 18px 0 0!important;border:1px solid var(--line)!important;border-bottom:0!important}}
 </style></head><body>
 <div class="wrap">
 <header><div class="top"><div style="display:flex;gap:6px;align-items:center"><a id="gohome" href="./" hidden></a><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>لُقمة</h1></div><div style="display:flex;gap:6px"><a class="mode yqi" href="#shop" aria-label="المقاضي" style="text-decoration:none;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7M9 19a1 1 0 1 0 0 .1M17 19a1 1 0 1 0 0 .1"/></svg><span id="cartn" class="yqb" hidden></span></a><a class="mode" href="#plan" aria-label="خطتي" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM6 6h12v15H6zM9 11h6M9 15h4"/></svg></a><button class="mode" id="refresh" type="button" aria-label="تحديث" title="تحديث" style="padding:6px 10px"><svg class="ic" viewBox="0 0 24 24" style="width:17px;height:17px;vertical-align:-3px"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button class="mode" id="mode" type="button">مسائي</button></div></div>

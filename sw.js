@@ -1,10 +1,10 @@
 // يحفظ صفحات يَقَظة على الجوال عشان تفتح بسرعة وبدون نت. بياناتك نفسها في الشيت، ونسخة منها في الجهاز
 // الصفحة تفتح من المحفوظ فورًا، وتتحدث من النت بالخلفية (والصفحة نفسها تكتشف النسخة الجديدة وتحدّث)
-const CACHE = 'yaqatha-v6', FONTS = 'yaqatha-fonts-v1';
+const CACHE = 'yaqatha-v7', FONTS = 'yaqatha-fonts-v1';
 const FILES = ['./', 'index.html', 'luqma.html', 'qirsh.html', 'mufakkira.html', 'manifest.json', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable.png?v=2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FONTS).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FONTS && k !== 'yq-rem').map(k => caches.delete(k)))));
   self.clients.claim();
 });
 self.addEventListener('fetch', e => {
@@ -27,4 +27,26 @@ self.addEventListener('fetch', e => {
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
     return net.catch(() => c.match('index.html'));
   })));
+});
+
+// تذكير الوجبات: النبهة توصل فاضية، والإشعار يكتب اسم الوجبة الأقرب لوقتها
+self.addEventListener('push', e => {
+  e.waitUntil((async () => {
+    let t = 'يَقَظة', b = 'وقت تسجّل أكلك', kid = false;
+    try {
+      const c = await caches.open('yq-rem'), r = await c.match('/__rem');
+      if (r) { const j = await r.json(); kid = !!j.kid; const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+        const x = (j.rem || []).slice().sort((a, b2) => Math.abs(a.hm - m) - Math.abs(b2.hm - m))[0];
+        if (x && Math.abs(x.hm - m) <= 30) { t = 'وقت ' + x.n; b = kid ? 'سجّل أكلك بالبطل' : 'سجّل أكلك بلُقمة'; } }
+    } catch (x) {}
+    await self.registration.showNotification(t, { body: b, icon: 'icon-192.png?v=2', badge: 'icon-192.png?v=2', tag: 'yq-meal', renotify: true, data: { url: 'luqma.html' }, dir: 'rtl', lang: 'ar' });
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    const c = cs.find(x => /luqma\.html/.test(x.url)) || cs[0];
+    if (c) { c.focus(); return c.navigate ? c.navigate('luqma.html').catch(() => {}) : null; }
+    return self.clients.openWindow('luqma.html');
+  }));
 });

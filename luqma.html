@@ -216,6 +216,7 @@ html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
 #pf2 .pa .pav span{color:#1E1B2E}
 @media (min-width:900px){#pf2 .pa .pin2{padding:20px 28px;gap:20px}#pf2 .pa .pnm{font-size:30px}#pf2 .pa .pmeta{font-size:15px}}
 #pf2 .pdays{display:flex;flex-wrap:wrap;gap:6px}#pf2 .pdays button{font:inherit;font-size:13.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#E5DCCB);background:var(--surface,#fff);color:inherit;cursor:pointer}#pf2 .pdays button.on{background:#1E1B2E;color:#fff;border-color:#1E1B2E}#pf2 .phint{display:block;color:#6B6478;font-size:12px;margin-top:6px}
+#pf2 .pvf input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line,#E5DCCB);border-radius:10px;padding:7px 10px;background:var(--soft,#F8F3EA);color:inherit;text-align:center}
 </style>
 <script>(function(){
 // ملفي: نفس الصفحة لك وللبطل (نفس الكائن، تختلف بعض الخانات). يقرا ويكتب fit-set للحساب الحالي
@@ -252,8 +253,11 @@ var PATS=[
 function sadu(c1,c2){var s='<svg class="pst" viewBox="0 0 400 8" preserveAspectRatio="none" aria-hidden="true">';for(var i=0;i<40;i++)s+='<path d="M'+i*10+' 8 L'+(i*10+5)+' 0 L'+(i*10+10)+' 8 Z" fill="'+(i%2?c1:c2)+'"/>';return s+'</svg>'}
 var OPEN=null,DEV=null,BIO=false,BIOC=false;
 function ago(t){if(!t)return '';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'أمس':'قبل '+d+' يوم'}
+// الأجهزة تحتاج رمزك: يبقى بالذاكرة بس وانت فاتح ملفي، وما ينحفظ
+var VP=null,VMSG='';
 function loadDev(){BIO=!!(window.yqBioOn&&yqBioOn());(window.yqBioCan?yqBioCan():Promise.resolve(false)).then(function(c){BIOC=!!c;render()});
- if(window.yqDevices)yqDevices().then(function(r){DEV=r&&r.ok?r.rows:(r&&r.error==='fn'?'old':[]);render()}).catch(function(){DEV='off';render()})}
+ if(!VP||!window.yqDevices){DEV='ask';render();return}
+ DEV=null;render();yqDevices(VP).then(function(r){if(r&&r.ok){DEV=r.rows;VMSG=''}else if(r&&r.error==='fn'){DEV='old'}else{VP=null;DEV='ask';VMSG=r&&r.error==='locked'?'انقفل الدخول ربع ساعة من كثر المحاولات':'الرمز غلط'}render()}).catch(function(){DEV='off';render()})}
 function save(S){S.u=Date.now();S=yqStamp(S,SETg());var ns=NS();localStorage.setItem(ns+'fit-set',JSON.stringify(S));
  var sy=SY(),row={d:KID()?'Lsettings':'settings',u:S.u,j:JSON.stringify(S)};
  var pend=function(){var P=Q(ns+'fit-pending')||[];if(P.indexOf('settings')<0){P.push('settings');localStorage.setItem(ns+'fit-pending',JSON.stringify(P))}};
@@ -280,10 +284,10 @@ function render(){var el=document.getElementById('pf2');if(!el)return;var S=SETg
  h+='<div class="pls"><small>التطبيق</small><div class="ppk"><span>نقشة بطاقتك</span><div>'+PATS.map(function(P,i){return '<button type="button" data-pv="pat|'+i+'" class="'+(pi===i?'on':'')+'" aria-label="'+P.n+'">'+P.mark+'</button>'}).join('')+'</div></div>'+row('mode','الوضع',night?'مسائي':'صباحي')+(k?'':row('city','مدينتك',(S.city||'الرياض')+' · لأوقات الصلاة')+ed('city',chips('city',CITY,CITY.indexOf(S.city||'الرياض'))))+'</div>';
  if(!k)h+='<button type="button" class="pbtn" data-pfa="sync">مزامنة الحين</button>';
  h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><span class="psw'+(BIO?' on':'')+'" aria-hidden="true"></span></button>':'')
-  +'<div class="pdv">'+(DEV==='old'?'<div class="prow ro"><span>أجهزتك</span><em>تطلع بعد ما تنشر كود قوقل الجديد</em></div>':DEV==='off'?'<div class="prow ro"><span>أجهزتك</span><em>تحتاج نت</em></div>':DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
+  +'<div class="pdv">'+(DEV==='ask'?'<div class="prow ro pvf"><span>أجهزتك</span><input id="pfvp" type="password" inputmode="numeric" autocomplete="off" placeholder="اكتب رمزك عشان تشوفها" aria-label="رمزك"><button type="button" class="pout" data-pfa="vp">عرض</button></div>'+(VMSG?'<p class="phint" style="color:#A8322D;padding:0 14px">'+esc(VMSG)+'</p>':''):DEV==='old'?'<div class="prow ro"><span>أجهزتك</span><em>تطلع بعد ما تنشر كود قوقل الجديد</em></div>':DEV==='off'?'<div class="prow ro"><span>أجهزتك</span><em>تحتاج نت</em></div>':DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
  h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
-window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
+window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;VP=null;VMSG='';render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
 function close(){var el=document.getElementById('pf2');if(el)el.remove();document.documentElement.classList.remove('pf2open')}
 document.addEventListener('click',function(e){var b=e.target.closest('#pf2 button');if(!b)return;var d=b.dataset;e.stopPropagation();
  if(d.pfx){close();return}
@@ -297,7 +301,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('#pf2 butto
   else{var n=+v.replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)});if(f2==='age'&&!(n>=1&&n<=110))return;if(f2==='h'&&!(n>=60&&n<=230))return;S2.prof[f2]=n}
   OPEN=null;save(S2);render();return}
  if(d.pfa==='bio'){var want=!BIO;yqBioSet(want).then(function(){BIO=want;render()}).catch(function(){alert('ما قدرت أشغّل البصمة. تأكد إن جوالك فيه بصمة أو قفل شاشة.')});return}
- if(d.pfr){if(!confirm(d.pfr==='others'?'تطلّع كل الأجهزة الثانية؟ بيحتاجون الرمز عشان يدخلون.':'تطلّع هالجهاز؟ بيحتاج الرمز عشان يدخل.'))return;yqRevoke(d.pfr).then(function(){loadDev()});return}
+ if(d.pfr){if(!confirm(d.pfr==='others'?'تطلّع كل الأجهزة الثانية؟ بيحتاجون الرمز عشان يدخلون.':'تطلّع هالجهاز؟ بيحتاج الرمز عشان يدخل.'))return;yqRevoke(d.pfr,VP).then(function(r){if(r&&r.error){VP=null;VMSG='تأكد من رمزك مرة ثانية'}loadDev()});return}
+ if(d.pfa==='vp'){var iv=document.getElementById('pfvp');VP=(iv&&iv.value||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).trim();if(!VP){VP=null;return}loadDev();return}
  if(d.pfa==='sync'){close();try{Promise.all([typeof push==='function'?push():0,typeof pull==='function'?pull():0])}catch(x){}return}
  if(d.pfa==='out'){close();if(typeof logout==='function'){logout();return}if(typeof kacctOpen==='function'){kacctOpen();var o=document.querySelector('#kacct [data-ka="out"]');if(o)o.click()}return}},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('pf2'))close()});
@@ -318,8 +323,8 @@ function dev(){var u=navigator.userAgent,os=/Android/.test(u)?'أندرويد':/
 var busy=false;
 window.yqTok=function(){var s=Q('fit-sync')||{};if(busy||!s.pin||String(s.pin).length>=40||typeof YQ_API!=='string')return Promise.resolve();busy=true;
  return api('apiLogin',[s.pin,dev()]).then(function(r){if(r&&r.ok&&r.tok){var c=Q('fit-sync')||{};if(c.pin!==s.pin)return;c.pin=r.tok;c.who=r.who||c.who;localStorage.setItem('fit-sync',JSON.stringify(c));try{if(typeof SYNC!=='undefined'&&SYNC&&SYNC.pin===s.pin)SYNC.pin=r.tok}catch(e){}}}).catch(function(){}).then(function(){busy=false})};
-window.yqDevices=function(){var s=Q('fit-sync')||{};return api('apiDevices',[s.pin])};
-window.yqRevoke=function(id){var s=Q('fit-sync')||{};return api('apiRevoke',[s.pin,id])};
+window.yqDevices=function(pin){var s=Q('fit-sync')||{};return api('apiDevices',[s.pin,pin])};
+window.yqRevoke=function(id,pin){var s=Q('fit-sync')||{};return api('apiRevoke',[s.pin,id,pin])};
 // البصمة: مفتاح بالجهاز (WebAuthn) يقفل التطبيق. ما يتأكد منها السيرفر، فهي قفل للجهاز فوق مفتاح الجلسة
 var who=function(){return (Q('fit-sync')||{}).who||'main'},BK=function(){return 'bio-'+who()};
 function b64(a){var s='';new Uint8Array(a).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)}
@@ -345,6 +350,39 @@ document.addEventListener('click',function(e){var b=e.target.closest('#bio butto
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='bio-pin'){var b=document.querySelector('#bio [data-bio="chk"]');if(b)b.click()}});
 var hid=0;document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hid=Date.now()}else{if(hid&&Date.now()-hid>3*60*1000){sessionStorage.removeItem('bio-ok')}gate()}});
 var go=function(){gate();setTimeout(function(){window.yqTok()},1200)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();</script>
+<script>(function(){
+// تذكير الوجبات: إشعار حقيقي يوصل حتى لو التطبيق مقفول. ببلاش، بدون أي خدمة مدفوعة
+// الجهاز يصنع مفتاح خاص فيه (ما يطلع منه)، ويوقّع إذن لكل يوم 21 يوم قدّام، والسيرفر بس يرسل نبهة فاضية وقت الوجبة
+var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
+function b64u(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function u8(str){return new TextEncoder().encode(str)}
+function idb(){return new Promise(function(ok,no){var q=indexedDB.open('yq-push',1);q.onupgradeneeded=function(){q.result.createObjectStore('k')};q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})}
+function kget(){return idb().then(function(db){return new Promise(function(ok){var r=db.transaction('k').objectStore('k').get('v');r.onsuccess=function(){ok(r.result||null)};r.onerror=function(){ok(null)}})})}
+function kput(v){return idb().then(function(db){return new Promise(function(ok){var t=db.transaction('k','readwrite');t.objectStore('k').put(v,'v');t.oncomplete=function(){ok(v)};t.onerror=function(){ok(v)}})})}
+function keys(){return kget().then(function(v){if(v&&v.priv&&v.pub)return v;return crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign']).then(function(k){return crypto.subtle.exportKey('raw',k.publicKey).then(function(raw){return kput({priv:k.privateKey,pub:new Uint8Array(raw)})})})})}
+function sign(priv,aud,exp){var h=b64u(u8(JSON.stringify({typ:'JWT',alg:'ES256'}))),p=b64u(u8(JSON.stringify({aud:aud,exp:exp,sub:'https://qaddou.github.io/yaqatha/'})));
+ return crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},priv,u8(h+'.'+p)).then(function(sg){return h+'.'+p+'.'+b64u(sg)})}
+function api(fn,args){return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json()})}
+function same(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
+window.yqPushCan=function(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!(window.crypto&&crypto.subtle)};
+window.yqPushState=function(){return !window.yqPushCan()?'no':Notification.permission};
+// rem: [{n:'الغداء', hm:780}]. يرجع 'ok' أو 'denied' أو 'no' أو 'err'
+window.yqPushSync=function(rem,ask){if(!window.yqPushCan())return Promise.resolve('no');var sy=Q('fit-sync')||{};if(!sy.pin||typeof YQ_API!=='string')return Promise.resolve('err');
+ var perm=Notification.permission==='granted'?Promise.resolve('granted'):(ask?Notification.requestPermission():Promise.resolve(Notification.permission));
+ return perm.then(function(p){if(p!=='granted')return 'denied';
+  return Promise.all([keys(),navigator.serviceWorker.ready]).then(function(r){var K=r[0],reg=r[1];
+   return reg.pushManager.getSubscription().then(function(sub){
+    if(sub&&sub.options&&sub.options.applicationServerKey&&!same(new Uint8Array(sub.options.applicationServerKey),K.pub))return sub.unsubscribe().then(function(){return null});return sub}).then(function(sub){
+    return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:K.pub})}).then(function(sub){
+    var aud=new URL(sub.endpoint).origin,jobs=[],d0=new Date();d0.setHours(0,0,0,0);
+    for(var i=0;i<21;i++){var e=new Date(d0);e.setDate(e.getDate()+i+1);jobs.push((function(exp){return sign(K.priv,aud,exp).then(function(j){return {e:exp,j:j}})})(Math.floor(e.getTime()/1000)-60))}
+    return Promise.all(jobs).then(function(jw){
+     try{caches.open('yq-rem').then(function(c){c.put('/__rem',new Response(JSON.stringify({rem:rem,kid:sy.who==='kid'}),{headers:{'Content-Type':'application/json'}}))})}catch(x){}
+     return api('apiPushSave',[sy.pin,{ep:sub.endpoint,k:b64u(K.pub),jw:jw,rem:rem}]).then(function(res){
+      if(res&&res.ok){localStorage.setItem('push-sync',JSON.stringify({t:Date.now(),tick:!!res.tick,n:rem.length}));return res.tick?'ok':'tick'}
+      return res&&res.error==='fn'?'old':'err'})})})})}).catch(function(){return 'err'})};
+window.yqPushOff=function(){if(!window.yqPushCan())return Promise.resolve();var sy=Q('fit-sync')||{};return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){if(!sub)return;var ep=sub.endpoint;return sub.unsubscribe().then(function(){if(sy.pin)return api('apiPushOff',[sy.pin,ep])})}).catch(function(){})};
 })();</script>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
 <meta name="build" content="20261203200329"><title>لُقمة</title>
@@ -1297,6 +1335,13 @@ button.lqr{cursor:pointer;min-height:52px}
 nav.gnav{font-size:15px!important;line-height:normal!important}
 nav.gnav a,nav.gnav button{font-size:12px!important;min-height:48px!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;line-height:normal!important;font-family:inherit!important;height:auto!important;width:auto!important;border-radius:0!important}
 @media (min-width:1000px){nav.gnav{border-radius:18px 18px 0 0!important;border:1px solid var(--line)!important;border-bottom:0!important}}
+.lqh .lqbell{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;min-height:32px}
+.lqh .lqbell.on{color:var(--ink);border-color:#D9A441;background:#FFF6E0}
+:root[data-mode="night"] .lqh .lqbell.on{background:#3A3020;color:#E9C98F}
+.rempan{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.rempan .remrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rempan input[type=time]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--soft);color:var(--ink)}
+.rempan .remmsg{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
 </style></head><body>
 <div class="wrap">
 <header><div class="top"><div style="display:flex;gap:6px;align-items:center"><a id="gohome" href="./" hidden></a><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>لُقمة</h1></div><div style="display:flex;gap:6px"><a class="mode yqi" href="#shop" aria-label="المقاضي" style="text-decoration:none;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7M9 19a1 1 0 1 0 0 .1M17 19a1 1 0 1 0 0 .1"/></svg><span id="cartn" class="yqb" hidden></span></a><a class="mode" href="#plan" aria-label="خطتي" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM6 6h12v15H6zM9 11h6M9 15h4"/></svg></a><button class="mode" id="refresh" type="button" aria-label="تحديث" title="تحديث" style="padding:6px 10px"><svg class="ic" viewBox="0 0 24 24" style="width:17px;height:17px;vertical-align:-3px"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button class="mode" id="mode" type="button">مسائي</button></div></div>
@@ -1477,6 +1522,13 @@ function gas(fn,arg){if(INGAS)return new Promise((ok,no)=>google.script.run.with
 let PEND=load('fit-pending',[]);
 let RECENT=load('fit-recent',[]);
 let cur=new Date();cur.setHours(0,0,0,0);let scur=new Date(cur);
+// تذكير الوجبة: إشعار على الجوال أو الكمبيوتر بنفس وقتها
+let REMO=-1,REMON=null;
+function remPanel(s,n,h){const RM=(SET.rem||{})[s]||{},on=REMON!=null?REMON:!!RM.on,m=RM.hm!=null?RM.hm:Math.round(h*60),v=String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ const st=typeof yqPushState==='function'?yqPushState():'no';
+ return `<div class="rempan"><div class="remrow"><b>ذكّرني بـ${n}</b><button type="button" class="tg" data-remtg="1" aria-pressed="${on}" aria-label="ذكّرني"></button></div><div class="remrow"><span>الوقت</span><input type="time" id="remt" value="${v}" aria-label="وقت ${n}"></div>${st==='no'?'<p class="remmsg">على الآيفون: نزّل التطبيق على الشاشة الرئيسية أول، وبعدها شغّل التذكير منه.</p>':st==='denied'?'<p class="remmsg">الإشعارات مقفلة لهالموقع. افتحها من إعدادات المتصفح، وارجع هنا.</p>':''}<div class="acts"><button type="button" class="sbtn ok" data-remsave="${s}">حفظ</button><button type="button" class="sbtn" data-remx="1">إلغاء</button></div></div>`}
+function remList(){const R0=SET.rem||{},sl=slots(new Date(),rec(key(new Date())));return Object.keys(R0).filter(k=>R0[k]&&R0[k].on).map(k=>{const x=sl.find(z=>z.s===+k);return {n:x?x.n:MN[+k],hm:R0[k].hm}})}
+function remSync(ask){if(typeof yqPushSync!=='function')return Promise.resolve('no');return yqPushSync(remList(),ask)}
 let mtext=null,openMeal=null,curG=(()=>{try{const g=localStorage.getItem('lq-g');return ['food','gym','track'].includes(g)?g:'food'}catch(e){return 'food'}})(),snooze={},newF=false,openRec=-1,openSwap=-1,openBuild=-1,build=[],pick=null,pickIdx=-1,SUG=new Set(),psearch='',openExtra=false;
 
 // ---------- records ----------
@@ -1799,13 +1851,13 @@ function renderToday(){
  $('fastbtn').textContent=fast?'✓ صايم اليوم':'صايم اليوم؟';$('fastbtn').className='sbtn'+(fast?' ok':'');
  $('fastnote').innerHTML=fast?'<b>يوم صيام:</b> ابدأ الفطور بـ 3 تمرات وماء وكوب شوربة عدس، وبعد الصلاة كُل وجبة الفطور. واشرب 3 لتر بين المغرب والسحور. لا تتمرن ولا تلعب قبل المغرب.':'';
  let suhRow='';{const tm=tomorrowFast();if(isToday&&tm&&new Date().getHours()>=19){const tr=rec(key(tm)),i=slotInfo(tm,tr,0);suhRow=`<div class="meal" style="border-top:1px dashed var(--line)"><div class="tm">سحور بكرة<br><small style="color:var(--muted);font-weight:400">قبل النوم</small></div><div class="tx">${i.text}<br><span class="kc">${fmt(i.k)} سعرة · ينحسب على يوم ${DAYJS[tm.getDay()]}</span><div class="acts"><button type="button" class="sbtn ${i.eaten?'ok':''}" data-nowdo="suhoor">${i.eaten?'✓ تسحرت':'تسحرت'}</button><button type="button" class="sbtn" id="gotomorrow">تعديل أو تبديل</button></div></div></div>`}}
- $('tmeals').innerHTML=SL.map(({s,n:x,t:tt,h})=>{{const u=usual('m'+s,fast);if(u)tt='عادةً '+hm(u.m)}const i=slotInfo(cur,r,s);let extra='';
+ $('tmeals').innerHTML=SL.map(({s,n:x,t:tt,h})=>{{const u=usual('m'+s,fast);if(u)tt='عادةً '+hm(u.m)}const RM=(SET.rem||{})[s];if(RM&&RM.on)tt=hm(RM.hm);const bell=`<button type="button" class="lqbell${RM&&RM.on?' on':''}" data-rem="${s}" aria-label="تذكير ${x}">${RM&&RM.on?'🔔':'🔕'} <span>${tt}</span></button>`;const i=slotInfo(cur,r,s);let extra='';const rp=REMO===s?remPanel(s,x,h):'';
   if(openSwap===s){const want=remainingFor(cur,r,s);const hid=SET.hidden||[];const oc=optCount(s);const opts=D.O[s].map((o,j)=>({o,j,x:noOpt(s,j),h:o[1].some(it=>hid.includes(it[0]))||optMissing(s,j).length>0,ms:optMissing(s,j),diff:Math.abs(o[2]-want),c:(oc[j]||0)>=2?oc[j]:0})).filter(z=>!z.x).sort((a,b)=>(a.h-b.h)||(b.c-a.c)||(a.diff-b.diff));
    extra=`<div class="alts"><small class="note">مرتبة حسب الأنسب لسعراتك الباقية (حوالي ${fmt(Math.max(0,want))} لهذي الوجبة)</small>${i.kind!=='plan'?`<button type="button" data-pick="${s}:-1">↩︎ رجّع وجبة الخطة</button>`:''}${opts.map(({o,j,h,c,ms},n)=>`<button type="button" data-pick="${s}:${j}" class="${n<3&&!h?'fit':''}">${o[0]}<small>${fmt(o[2])} سعرة · ${o[3]} جم بروتين${ms.length?' · ناقصك: '+ms.map(shName).join('، '):c?' · ⭐ تختارها كثير':n<3&&!h?' · يناسبك':''}</small></button>`).join('')}</div>`}
   if(openBuild===s)extra=builderHtml('m'+s);
   const tg=i.kind==='alt'?'<span class="tagalt">بديل</span>':i.kind==='custom'?'<span class="tagalt">معدّلة</span>':'';const rw=(i.items||[]).map(it=>lqRow(it)).join('');
-  if(openBuild===s)return `<div class="lqm${s===nx?' next':''} bopen"><div class="lqh"><b>${x}</b>${tg}<small>${tt}</small></div>${extra}</div>`;
-  return `<div class="lqm${s===nx?' next':''}${i.eaten?' done':''}"><div class="lqh"><b>${x}</b>${tg}<small>${tt}</small></div>${!i.eaten&&i.kind==='plan'&&!SUG.has(key(cur)+':'+s)?'<div class="lqt lqempty">ما سجلت شي</div>':`<div class="lqk">${i.eaten?'':'<em>المقترح</em>'}<span>${fmt(i.k)} سعرة</span><span>${Math.round(i.p)} جم بروتين</span></div>${rw?`<div class="lqrows">${rw}</div>`:`<div class="lqt">${i.text}</div>`}`}
+  if(openBuild===s)return `<div class="lqm${s===nx?' next':''} bopen"><div class="lqh"><b>${x}</b>${tg}${bell}</div>${rp}${extra}</div>`;
+  return `<div class="lqm${s===nx?' next':''}${i.eaten?' done':''}"><div class="lqh"><b>${x}</b>${tg}${bell}</div>${rp}${!i.eaten&&i.kind==='plan'&&!SUG.has(key(cur)+':'+s)?'<div class="lqt lqempty">ما سجلت شي</div>':`<div class="lqk">${i.eaten?'':'<em>المقترح</em>'}<span>${fmt(i.k)} سعرة</span><span>${Math.round(i.p)} جم بروتين</span></div>${rw?`<div class="lqrows">${rw}</div>`:`<div class="lqt">${i.text}</div>`}`}
   <div class="lqb">${i.eaten?`<button type="button" class="lqdone ${popSlot===s?'pop':''}" data-eat="${s}" aria-label="تم تناولها، اضغط للتراجع">✓ تم تناولها</button><button type="button" data-cust="${s}">${openBuild===s?'إغلاق':'عدّل'}</button>`:i.kind==='plan'&&!SUG.has(key(cur)+':'+s)?`<button type="button" class="lqpri" data-cust="${s}">${openBuild===s?'إغلاق':'+ أضف أكل'}</button><button type="button" data-sug="${s}">اقترح لي</button>`:`<button type="button" class="lqpri" data-eat="${s}">تناولتها</button><button type="button" data-sw="${s}">${openSwap===s?'إغلاق':'استبدال'}</button><button type="button" data-cust="${s}">${openBuild===s?'إغلاق':'وجبة أخرى'}</button><button type="button" class="lqx" data-unsug="${s}" aria-label="شيل الاقتراح">شيل الاقتراح</button>`}</div>${extra}</div>`}).join('')+suhRow;popSlot=-1;
  const ex=r.extras||[];const [ek]=itemsTot(ex);
  $('extras').innerHTML=(ex.length?`<div class="ilist">${ex.map(it=>lqRow(it,'data-qledit="x"')).join('')}</div>`:'')+(openExtra?builderHtml('x'):'')+(openExtra?'':'<button type="button" class="sbtn" id="xopen2">+ ابحث عن أكلة</button>')+'<button type="button" id="xopen" hidden>+</button>'
@@ -1919,6 +1971,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.pick!==undefined){const [s,j]=ds.pick.split(':').map(Number);openSwap=-1;setMeal(s,{opt:j<0?null:j,custom:null,eaten:true});return}
   if(ds.qledit!==undefined){qlEditOpen(ds.qledit);return}
  if(ds.cust!==undefined){KP=false;const s=+ds.cust;const open=openBuild!==s;openBuild=open?s:-1;openSwap=-1;openExtra=false;pick=null;pickIdx=-1;psearch='';menuSel=null;mtext=null;const si=slotInfo(cur,rec(key(cur)),s);build=open&&(si.eaten||si.kind!=='plan'||SUG.has(key(cur)+':'+s))?(si.items||[]).map(it=>norm(it).slice()):[];renderToday();return}
+ if(ds.rem!==undefined){const s=+ds.rem;REMO=REMO===s?-1:s;REMON=null;renderToday();return}
+ if(ds.remtg!==undefined){const on=t.getAttribute('aria-pressed')==='true';REMON=!on;t.setAttribute('aria-pressed',String(!on));return}
+ if(ds.remx!==undefined){REMO=-1;REMON=null;renderToday();return}
+ if(ds.remsave!==undefined){const s=+ds.remsave,v=($('remt')||{}).value||'',p=v.split(':');const RM=(SET.rem||{})[s]||{};const on=REMON!=null?REMON:!!RM.on;const hm0=p.length===2?(+p[0])*60+(+p[1]):RM.hm;
+  SET.rem=Object.assign({},SET.rem||{},{[s]:{on,hm:hm0}});saveSET();REMO=-1;REMON=null;renderToday();
+  remSync(on).then(r=>{if(!on){toast('وقّفت التذكير');return}toast(r==='ok'?'بيجيك تذكير الساعة '+hm(hm0):r==='tick'?'انحفظ. باقي خطوة وحدة بكود قوقل (setupPush)':r==='old'?'انحفظ. يشتغل بعد ما تنشر كود قوقل الجديد':r==='denied'?'الإشعارات مقفلة بالمتصفح، افتحها من الإعدادات':r==='no'?'جهازك ما يدعم الإشعارات من المتصفح. على الآيفون نزّل التطبيق على الشاشة الرئيسية':'ما قدرت أشغّل التذكير، جرّب مرة ثانية')});return}
  if(ds.unsug!==undefined){const s=+ds.unsug;SUG.delete(key(cur)+':'+s);openSwap=-1;openBuild=-1;const m=rec(key(cur)).meals[s]||{};if(m.opt!=null||m.custom)setMeal(s,{opt:null,custom:null,eaten:false});else renderToday();return}
  if(ds.sug!==undefined){const kk=key(cur)+':'+ds.sug;SUG.has(kk)?SUG.delete(kk):SUG.add(kk);openBuild=-1;openSwap=-1;renderToday();return}
  if(t.id==='xopen'){qlOpen('x');return}
@@ -3242,6 +3300,7 @@ if(KIDNS)kidSkin();
 window.__tk=key(new Date());document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const n=key(new Date());if(n!==window.__tk){const was=key(cur)===window.__tk;window.__tk=n;if(was){cur=new Date();try{route()}catch(e){}}}});
 if(!KIDNS){try{const md=$('mode');if(md&&!$('kacctb')){const b=document.createElement('button');b.type='button';b.id='kacctb';b.className='kacb';b.setAttribute('aria-label','حسابك');b.textContent=kidInit();md.insertAdjacentElement('afterend',b)}}catch(e){}}
 function kidInit(){if(typeof pfInitials==='function')return pfInitials(SET);const p=SET.prof||{};if(p.av)return String(p.av).slice(0,2);const n=String(p.nm||'').trim().replace(/^(ال)/,'');return n?n[0]:'؟'}
+setTimeout(()=>{try{const ps=JSON.parse(localStorage.getItem('push-sync')||'null');if(remList().length&&typeof yqPushState==='function'&&yqPushState()==='granted'&&(!ps||Date.now()-ps.t>6*864e5))remSync(false)}catch(e){}},4000);
 addEventListener('prof-saved',()=>{try{SET=load('fit-set',SET);const b=$('kacctb');if(b)b.textContent=kidInit();route()}catch(e){}});
 function kacctOpen(){kacctClose();const n=document.documentElement.dataset.mode==='night';const w=document.createElement('div');w.id='kacct';w.className='kacct';w.setAttribute('role','dialog');w.setAttribute('aria-label','حسابك');
  w.innerHTML=`<div class="kab"><h3>حسابك</h3><button type="button" data-ka="mode">${n?'الوضع الصباحي':'الوضع المسائي'}</button><button type="button" data-ka="sync">مزامنة الحين</button><button type="button" data-ka="prof">ملفي</button><button type="button" data-ka="out">تبديل الحساب</button><button type="button" data-ka="close" class="ghost">إغلاق</button></div>`;document.body.appendChild(w)}

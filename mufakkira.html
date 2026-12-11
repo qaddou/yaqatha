@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261212000223"><title>مُفكّرة</title>
+<meta name="build" content="20261212002318"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -70,7 +70,15 @@ if(document.readyState==='complete')go();else addEventListener('load',go);setTim
 #mc .mcsave{font:inherit;width:100%;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:16px;background:#D9A441;color:#1E1B2E;cursor:pointer}
 #mc .mcnote{text-align:center;font-size:12px;color:#6B6478;margin-top:-8px}
 #mc .mcok{padding:40px 20px;text-align:center;font-size:18px;font-weight:700}
-@media (prefers-reduced-motion:reduce){#mc{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){#mc{animation:none}}[data-mode="night"] #mc .mcb{background:#16151C;color:#EDE8F5}
+[data-mode="night"] #mc .mcb b,[data-mode="night"] #mc .mcb h3,[data-mode="night"] #mc .mcb h4,[data-mode="night"] #mc .mcb label,[data-mode="night"] #mc .mcb p{color:#EDE8F5}
+[data-mode="night"] #mc .mcw,[data-mode="night"] #mc .mch2{background:#23212C}
+[data-mode="night"] #mc .mcw button{background:#2E2B3A;color:#EDE8F5}
+[data-mode="night"] #mc .mcin{color:#EDE8F5;border-bottom-color:#3A3648}
+[data-mode="night"] #mc .mcch button,[data-mode="night"] #mc .mch2 button{background:#23212C;color:#EDE8F5;border-color:#3A3648}
+[data-mode="night"] #mc .mcch button.on{background:#D9A441;color:#1E1B2E;border-color:#D9A441}
+[data-mode="night"] #mc .mcsh small,[data-mode="night"] #mc small{color:#A9A2BA}
+</style>
 <script>(function(){
 // فحص الصبح: النوم والقيلولة والوزن والعادات بشاشة وحدة. يطلع مرة باليوم الصبح بعد ما يجيب آخر بيانات من السيرفر
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
@@ -224,6 +232,10 @@ html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
 #pf2 .aav{flex:0 0 44px!important;max-width:44px;width:44px;height:44px;border-radius:50%;background:#1E1B2E;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}#pf2 .ast{font-style:normal;font-size:12px;color:#A8322D}
 #pf2 .pbtn.gold{background:#D9A441;border-color:#D9A441;color:#1E1B2E}#pf2 .acard{background:#1E1B2E;color:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}#pf2 .alnk{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;font-size:12.5px;word-break:break-all;text-align:left}
 #pf2 .acp,#pf2 .awa{flex:1;text-align:center;padding:10px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}#pf2 .acp{background:#D9A441;color:#1E1B2E;border:0}#pf2 .awa{border:1px solid rgba(255,255,255,.3);color:#fff}#pf2 .acard small{opacity:.75}
+#pf2 .ast2{font-size:12.5px}#pf2 .apv{width:100%;height:420px;border:0;border-radius:16px;background:#F3ECE0}
+#pf2 .psw2{all:unset;cursor:pointer;flex:none;width:46px;height:28px;border-radius:999px;background:#D8CFC0;position:relative;margin-inline-start:8px}#pf2 .psw2 i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .15s}#pf2 .psw2.on{background:#3F7A2A}#pf2 .psw2.on i{right:21px}
+#pf2 .apvb{color:#1E1B2E;border-color:#E5DCCB}[data-mode="night"] #pf2 .apvb{color:#EDE8F5;border-color:#3A3648}[data-mode="night"] #pf2 .aav{background:#3A3550}[data-mode="night"] #pf2 .atag{background:#2E2B3A;color:#CFC6DC}[data-mode="night"] #pf2 .psw2{background:#3A3648}
+[data-mode="night"] #pf2 .pbtn.gold{background:#D9A441!important;color:#1E1B2E!important;border-color:#D9A441!important}
 </style>
 <script>(function(){
 // ملفي: نفس الصفحة لك وللبطل (نفس الكائن، تختلف بعض الخانات). يقرا ويكتب fit-set للحساب الحالي
@@ -278,19 +290,23 @@ var ACC=null,TY={admin:'المالك',adult:'كبير',kid:'طفل'},AP={luqma:'
 function isAdmin(){var s=SY();return !!s.pin&&(s.admin||(s.who==='main'&&!s.acct))}
 function api2(fn,args){var s=SY();return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:[s.pin].concat(args||[])})}).then(function(r){return r.json()})}
 function jlink(c){return location.origin+location.pathname.replace(/[^\/]*$/,'')+'#join='+c}
-function accLoad(){ACC={v:'list',rows:null};accR();api2('apiAccts').then(function(r){if(r&&r.ok)r.rows.forEach(function(x){if(x.id==='main'){var n=((SETg().prof||{}).nm||'').trim();if(n&&!KID())x.name=n}});ACC.rows=r&&r.ok?r.rows:(r&&r.error==='fn'?'old':'err');accR()}).catch(function(){ACC.rows='off';accR()})}
+function accLoad(){ACC={v:'list',rows:null};accR();api2('apiAccts').then(function(r){if(r&&r.ok)ACC.mail=r.mail||{};if(r&&r.ok)r.rows.forEach(function(x){if(x.id==='main'){var n=((SETg().prof||{}).nm||'').trim();if(n&&!KID())x.name=n}});ACC.rows=r&&r.ok?r.rows:(r&&r.error==='fn'?'old':'err');accR()}).catch(function(){ACC.rows='off';accR()})}
 function aav(n){return '<span class="aav">'+esc((String(n||'؟').replace(/^ال/,'').trim()[0])||'؟')+'</span>'}
 function arow(a){var st=a.status!=='active'?'<em class="ast">'+AST[a.status]+'</em>':'<span style="color:#6B6478">‹</span>';
- return '<button type="button" class="prow arow" data-aco="'+esc(a.id)+'">'+aav(a.name)+'<span style="flex:1;min-width:0"><b>'+esc(a.name||'')+'</b> <small class="atag">'+TY[a.type]+'</small><br><small>'+(a.apps||[]).map(function(x){return AP[x]}).join(' · ')+(a.last?' · آخر دخول '+ago(a.last):a.status==='pending'?'':' · ما دخل للحين')+'</small></span>'+st+'</button>'}
+ return '<button type="button" class="prow arow" data-aco="'+esc(a.id)+'">'+aav(a.name)+'<span style="flex:1;min-width:0"><b>'+esc(a.name||'')+'</b> <small class="atag">'+TY[a.type]+'</small><br><small>'+(a.apps||[]).map(function(x){return AP[x]}).join(' · ')+(a.last?' · آخر دخول '+ago(a.last):a.status==='pending'?'':' · ما دخل للحين')+'</small>'+(a.st&&a.id!=='main'?'<br><small class="ast2">'+stTxt(a.st)+'</small>':'')+'</span>'+st+'</button>'}
+function stTxt(t){var x=[];x.push(t.today?'سجّل اليوم ✓':'<b style="color:#A8322D">ما سجّل اليوم</b>');if(t.trainDay)x.push(t.trained?'تمرّن ✓':'<b style="color:#A8322D">ما تمرّن</b>');if(t.w0&&t.w){var d=Math.round((t.w-t.w0)*10)/10;x.push(d<0?'نزل '+(-d)+' كجم':d>0?'زاد '+d+' كجم':'وزنه ثابت')}return x.join(' · ')}
 function accR(){var el=document.getElementById('pf2');if(!el||!ACC)return;var h='<div class="pin3">',A=ACC,top=function(t){return '<div class="ptop"><b>'+esc(t)+'</b><button type="button" class="px" data-acb="1" aria-label="رجوع">‹</button></div>'};
  if(A.v==='list'){h+=top('الحسابات');if(A.rows==null)h+='<p class="phint">لحظة…</p>';else if(typeof A.rows==='string')h+='<p class="phint">'+(A.rows==='old'?'الحسابات تشتغل بعد ما تنشر كود قوقل الجديد':A.rows==='off'?'تحتاج نت':'ما قدرت أجيب الحسابات')+'</p>';
-  else{var live=A.rows.filter(function(a){return a.status!=='gone'}),gone=A.rows.filter(function(a){return a.status==='gone'});h+='<div class="pls"><small>كل الحسابات</small>'+live.map(arow).join('')+'</div><button type="button" class="pbtn gold" data-acn="1">+ حساب جديد</button>';if(gone.length)h+='<div class="pls"><small>المحذوفة (بياناتها محفوظة)</small>'+gone.map(arow).join('')+'</div>'}}
+  else{var live=A.rows.filter(function(a){return a.status!=='gone'}),gone=A.rows.filter(function(a){return a.status==='gone'});var M=A.mail||{};h+='<div class="pls"><small>كل الحسابات</small>'+live.map(arow).join('')+'</div><button type="button" class="pbtn gold" data-acn="1">+ حساب جديد</button>'
+   +'<div class="pls"><small>يجيك بالإيميل</small>'+[['daily','تنبيه نهاية اليوم','10:30 الليل، بس لو أحد ما سجّل أو ما تمرّن'],['weekly','مراجعة الأسبوع','كل جمعة 8 الليل']].map(function(m){return '<div class="prow ro"><span style="flex:1">'+m[1]+'<br><small style="color:#6B6478">'+m[2]+'</small></span><button type="button" class="pout apvb" data-acpv="'+m[0]+'">شوف شكله</button><button type="button" class="psw2'+(M[m[0]]?' on':'')+'" data-acml="'+m[0]+'" role="switch" aria-checked="'+!!M[m[0]]+'" aria-label="'+m[1]+'"><i></i></button></div>'}).join('')+'</div>';if(gone.length)h+='<div class="pls"><small>المحذوفة (بياناتها محفوظة)</small>'+gone.map(arow).join('')+'</div>'}}
  if(A.v==='new'){var f=A.f;h+=top('حساب جديد')+'<div class="pls"><small>مين؟</small><div class="prow ro"><span>الاسم</span><input id="acnm" value="'+esc(f.name)+'" placeholder="مثلاً: محمد" style="flex:1;min-width:0;font:inherit;border:0;background:none;text-align:left;color:inherit"></div></div>'
   +'<div class="pls" style="padding-bottom:12px"><small>نوع الحساب</small><div class="pdays">'+['adult','kid'].map(function(t){return '<button type="button" data-acty="'+t+'" class="'+(f.type===t?'on':'')+'">'+TY[t]+'</button>'}).join('')+'</div>'+(f.type==='kid'?'<small class="phint">الطفل له لُقمة بس، بدون عجز سعرات ولا برنامج حديد</small>':'<small>يقدر يفتح</small><div class="pdays">'+['luqma','qirsh','mufakkira'].map(function(t){return '<button type="button" data-acap="'+t+'" class="'+(f.apps.indexOf(t)>=0?'on':'')+'">'+AP[t]+(f.apps.indexOf(t)>=0?' ✓':'')+'</button>'}).join('')+'</div>')+'</div>'
   +(A.msg?'<p class="phint" style="color:#A8322D">'+esc(A.msg)+'</p>':'')+'<button type="button" class="pbtn gold" data-acmk="1">اصنع رابط الدعوة</button>'}
+ if(A.v==='pv'){h+=top(A.title)+(A.html==null?'<p class="phint">لحظة…</p>':'<iframe class="apv" sandbox="" title="'+esc(A.title)+'" srcdoc="'+esc(A.html)+'"></iframe>')+'<p class="phint">هذا شكله بأرقام اليوم. ما ينرسل إلا لو شغّلته، ويروح لإيميلك أنت بس.</p>'}
  if(A.v==='link'){var L=jlink(A.code);h+=top(A.title||'الرابط')+'<div class="acard"><b>'+esc(A.lead)+'</b><div class="alnk" dir="ltr">'+esc(L)+'</div><div style="display:flex;gap:8px"><button type="button" class="acp" data-accp="1">انسخ</button><a class="awa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('سجّل حسابك بيَقَظة من هالرابط: '+L)+'">أرسل بالواتساب</a></div><small>ينفع مرة وحدة، وينتهي بعد 3 أيام</small></div><button type="button" class="pbtn" data-acb="1">رجوع للحسابات</button>'}
  if(A.v==='one'){var a=(A.rows||[]).filter(function(x){return x.id===A.id})[0];if(!a){ACC.v='list';return accR()}var u=/^u_/.test(a.id);
   h+=top(a.name)+'<div class="pls" style="padding:12px 16px;display:flex;align-items:center;gap:12px">'+aav(a.name)+'<span><b>'+esc(a.name)+'</b><br><small>'+TY[a.type]+(a.user?' · '+esc(a.user):'')+(a.status!=='active'?' · '+AST[a.status]:'')+(a.last?' · آخر دخول '+ago(a.last):'')+'</small></span></div>'
+  +(a.st&&a.id!=='main'?'<div class="pls" style="padding:10px 16px"><small>اليوم</small><div style="padding:6px 0;font-size:14px">'+stTxt(a.st)+(a.st.w?'<br><small style="color:#6B6478">وزنه الحين '+a.st.w+' كجم، وبدأ بـ '+a.st.w0+'</small>':'')+'</div></div>':'')
   +(u&&a.type!=='kid'?'<div class="pls" style="padding-bottom:12px"><small>يقدر يفتح</small><div class="pdays">'+['luqma','qirsh','mufakkira'].map(function(t){var on=a.apps.indexOf(t)>=0;return '<button type="button" data-acsa="'+t+'" class="'+(on?'on':'')+'">'+AP[t]+(on?' ✓':'')+'</button>'}).join('')+'</div></div>':'')
   +'<div class="pls"><small>التحكم</small><button type="button" class="prow" data-acinv="1"><span style="flex:1">'+(a.user?'رابط جديد (لو نسي كلمة المرور)':'رابط التسجيل')+'</span><span>‹</span></button>'+(a.dev?'<div class="prow ro"><span>أجهزته</span><em>'+a.dev+'</em></div>':'')
   +(u?(a.status==='active'||a.status==='pending'?'<button type="button" class="prow" data-acst="off"><span style="color:#A8322D">وقّف الحساب مؤقتًا</span></button>':'')+(a.status!=='active'&&a.status!=='pending'?'<button type="button" class="prow" data-acst="active"><span style="color:#3F7A2A">رجّع الحساب</span></button>':'')+(a.status!=='gone'?'<button type="button" class="prow" data-acst="gone"><span style="color:#A8322D">احذف الحساب (البيانات تظل محفوظة)</span></button>':''):'')+'</div>'
@@ -298,6 +314,8 @@ function accR(){var el=document.getElementById('pf2');if(!el||!ACC)return;var h=
  el.innerHTML=h+'</div>';var i=el.querySelector('#acnm');if(i&&!A.f.name)i.focus()}
 function accClick(d){var A=ACC;if(!A)return false;
  if(d.acb){if(A.v==='list'){ACC=null;render();return true}A.v='list';A.msg='';if(A.dirty){A.dirty=false;accLoad();return true}accR();return true}
+ if(d.acml){var M=A.mail=A.mail||{},k2=d.acml,on=!M[k2];M[k2]=on;accR();var o2={};o2[k2]=on;api2('apiMailSet',[o2]).then(function(r){if(!r||!r.ok){M[k2]=!on;accR()}}).catch(function(){M[k2]=!on;accR()});return true}
+ if(d.acpv){A.v='pv';A.title=d.acpv==='weekly'?'مراجعة الأسبوع':'تنبيه نهاية اليوم';A.html=null;accR();api2('apiMailPreview',[d.acpv]).then(function(r){A.html=r&&r.ok?r.html:'<p dir=rtl>'+(r&&r.error==='fn'?'يشتغل بعد ما تنشر كود قوقل الجديد':'ما قدرت أجيبه')+'</p>';accR()}).catch(function(){A.html='<p dir=rtl>تحتاج نت</p>';accR()});return true}
  if(d.aco){A.v='one';A.id=d.aco;accR();return true}
  if(d.acn){A.v='new';A.f={name:'',type:'adult',apps:['luqma']};A.msg='';accR();return true}
  if(d.acty){A.f.name=(document.getElementById('acnm')||{}).value||A.f.name;A.f.type=d.acty;accR();return true}
@@ -473,6 +491,26 @@ window.yqPushSync=function(rem,ask){if(!window.yqPushCan())return Promise.resolv
       if(res&&res.ok){localStorage.setItem('push-sync',JSON.stringify({t:Date.now(),tick:!!res.tick,n:rem.length}));return res.tick?'ok':'tick'}
       return res&&res.error==='fn'?'old':'err'})})})})}).catch(function(){return 'err'})};
 window.yqPushOff=function(){if(!window.yqPushCan())return Promise.resolve();var sy=Q('fit-sync')||{};return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){if(!sub)return;var ep=sub.endpoint;return sub.unsubscribe().then(function(){if(sy.pin)return api('apiPushOff',[sy.pin,ep])})}).catch(function(){})};
+})();</script>
+<style id="yqfx">.yqfx{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2147483600}
+.yqfx i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;transform:rotate(45deg) scale(.2);border-radius:2px;opacity:0;animation:yqb .7s cubic-bezier(.2,.7,.3,1) forwards}
+.yqfx b{position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:#3F7A2A;color:#fff;display:grid;place-items:center;font-size:17px;font-family:system-ui,sans-serif;transform:scale(.3);opacity:0;animation:yqk .7s ease-out forwards}
+@keyframes yqb{15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(45deg) scale(1)}}
+@keyframes yqk{25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.yqfx{display:none}}</style>
+<script>(function(){
+// حركة الإنجاز: نقشة سدو صغيرة تنفجر من مكان الضغطة لما تخلص وجبة أو تمرين أو عادة أو مهمة
+var C=['#D9A441','#A8322D','#3F7A2A','#D9A441','#1E1B2E'];
+window.yqCelebrate=function(x,y){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+ var w=document.createElement('div');w.className='yqfx';w.style.left=x+'px';w.style.top=y+'px';var h='<b>✓</b>';
+ for(var i=0;i<10;i++){var a=i/10*6.283+Math.random()*.4,r=38+Math.random()*26;h+='<i style="background:'+C[i%C.length]+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px;animation-delay:'+(Math.random()*60|0)+'ms"></i>'}
+ w.innerHTML=h;document.body.appendChild(w);setTimeout(function(){w.remove()},900)};
+var SEL='[data-eat],[data-same],[data-hab],[data-done],#f-workout';
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(SEL);if(!b)return;
+ if(b.id==='f-workout'&&b.getAttribute('aria-pressed')==='true')return;
+ if(b.hasAttribute('data-hab')&&(/: تم$/.test(b.getAttribute('aria-label')||'')||b.classList.contains('on')||b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-checked')==='true'))return;
+ var x=e.clientX,y=e.clientY;if(!x&&!y){var r=b.getBoundingClientRect();x=r.left+r.width/2;y=r.top+r.height/2}
+ setTimeout(function(){yqCelebrate(x,y)},30)},true);
 })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=&quot;all&quot;">
 <style>
@@ -1020,7 +1058,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261212000223';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261212002318';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

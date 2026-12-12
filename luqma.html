@@ -1666,7 +1666,10 @@ function migAll(){let ch=false;for(const k in LOG)if(migDay(k,LOG[k]))ch=true;if
 migAll();
 let SET=load('fit-set',{u:0,tk:D.TK,tp:D.TP});if(!SET.hidden)SET.hidden=['lamb','tamees','kunafa','foul'];if(!SET.cf)SET.cf={};
 const BASEV={};for(const [id,x] of Object.entries(D.F))BASEV[id]=x[2].map(v=>v.slice());
-function mergeCF(){for(const [id,x] of Object.entries(SET.cf||{}))D.F[id]=x;for(const [id,vs] of Object.entries(BASEV))if(D.F[id])D.F[id][2]=vs.map(v=>v.slice());for(const [id,ov] of Object.entries(SET.ov||{})){const x=D.F[id];if(!x)continue;for(const [v,vals] of Object.entries(ov)){if(x[2][+v])x[2][+v]=[x[2][+v][0]].concat(vals)}}}mergeCF();
+// قيم الأكل: المالك بس يعدل قيم أصناف القاعدة. باقي المستخدمين يعدلون بس الأصناف اللي هم أضافوها
+function isOwner(){try{const s=JSON.parse(localStorage.getItem('fit-sync')||'{}');return !KIDNS&&(s.admin===true||!s.acct)}catch(e){return false}}
+function canEditF(f){return isOwner()||!!(SET.cf&&SET.cf[f])}
+function mergeCF(){for(const [id,x] of Object.entries(SET.cf||{}))D.F[id]=x;for(const [id,vs] of Object.entries(BASEV))if(D.F[id])D.F[id][2]=vs.map(v=>v.slice());for(const [id,ov] of Object.entries(SET.ov||{})){const x=D.F[id];if(!x||!canEditF(id))continue;for(const [v,vals] of Object.entries(ov)){if(x[2][+v])x[2][+v]=[x[2][+v][0]].concat(vals)}}}mergeCF();
 function saveSET(){SET.u=Date.now();store('fit-set',SET);if(!PEND.includes('settings'))PEND.push('settings');store('fit-pending',PEND);push()}
 let SYNC=load('fit-sync',{url:'',pin:''});let whoPick='';
 const INGAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);const SITE=!INGAS&&typeof YQ_API==='string'&&!!YQ_API;const GAS=INGAS||SITE;
@@ -1888,8 +1891,8 @@ function pickHtml(){const [f,v,sz,q,o]=pick,x=D.F[f];const n=itN(pick);const met
  ${isGU(x[3][sz][0])?`<div class="qrow" style="justify-content:center"><input id="pgram" type="number" inputmode="numeric" value="${Math.round(q)}" style="width:100px;text-align:center" aria-label="الكمية"><small>${x[3][sz][0]==='مل'?'مل':'جم'}</small></div>`:''}
  ${nutGrid(n,unk)}
  <small class="note">المصدر: ${SRC[meta.s]||'أنت أضفتها'}${meta.s==='e'||meta.s==='m'?' · تقريبية وتختلف حسب الوصفة والمطعم':''}${SET.ov&&SET.ov[f]&&SET.ov[f][v]?' · عدّلتها أنت ✏️':''}</small>
- ${pedit?editHtml():''}
- <div class="acts"><button type="button" class="sbtn ok" data-padd="1">${pickIdx>=0?'حفظ التعديل':'إضافة'}</button><button type="button" class="sbtn" data-pedit="1">✏️ عدّل القيم</button><button type="button" class="sbtn" data-pcancel="1">رجوع</button></div></div>`}
+ ${pedit&&canEditF(pick[0])?editHtml():''}
+ <div class="acts"><button type="button" class="sbtn ok" data-padd="1">${pickIdx>=0?'حفظ التعديل':'إضافة'}</button>${canEditF(pick[0])?'<button type="button" class="sbtn" data-pedit="1">✏️ عدّل القيم</button>':''}<button type="button" class="sbtn" data-pcancel="1">رجوع</button></div></div>`}
 // ===== منيو المطاعم: تبحث عن المطعم، يطلع لك منيوه، تختار اللي أكلته وكمّيته =====
 // صف = [مفتاح, رقم الأكلة, النوع, الحجم, الاسم]
 const MENUS={
@@ -2163,9 +2166,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.pq!==undefined){const x=D.F[pick[0]];pick[3]=isGU(x[3][pick[2]][0])?qStep(x,pick[2],pick[3],+ds.pq):Math.max(0.5,pick[3]+0.5*+ds.pq);renderToday();return}
  if(ds.po!==undefined){const [gi,j]=ds.po.split(':').map(Number);const g=D.F[pick[0]][5][gi];if(g[1][0]==='c'){const a=pick[4][gi];pick[4][gi]=a.includes(j)?a.filter(x=>x!==j):a.concat(j)}else pick[4][gi]=j;renderToday();return}
  if(ds.pfav!==undefined){const F2=SET.fav||[];SET.fav=F2.includes(pick[0])?F2.filter(x=>x!==pick[0]):[pick[0]].concat(F2).slice(0,30);saveSET();renderToday();return}
- if(ds.pedit!==undefined){pedit=!pedit;renderToday();return}
+ if(ds.pedit!==undefined){if(!canEditF(pick&&pick[0]))return;pedit=!pedit;renderToday();return}
  if(ds.evno!==undefined){pedit=false;renderToday();return}
- if(ds.evsave!==undefined||ds.evreset!==undefined){const [f,v,sz]=pick,x=D.F[f],mm=isGU(x[3][sz][0])?x[3][sz][1]*100:x[3][sz][1];SET.ov=Object.assign({},SET.ov||{});const o=Object.assign({},SET.ov[f]||{});
+ if(ds.evsave!==undefined||ds.evreset!==undefined){if(!canEditF(pick&&pick[0]))return;const [f,v,sz]=pick,x=D.F[f],mm=isGU(x[3][sz][0])?x[3][sz][1]*100:x[3][sz][1];SET.ov=Object.assign({},SET.ov||{});const o=Object.assign({},SET.ov[f]||{});
   if(ds.evreset!==undefined)delete o[v];else o[v]=NK.map((_,i)=>{const t=$('ev'+i).value;return t===''?null:Math.round(+t/mm*1000)/1000});
   if(Object.keys(o).length)SET.ov[f]=o;else delete SET.ov[f];mergeCF();saveSET();pedit=false;toast(ds.evreset!==undefined?'رجعت القيم الأصلية':'انحفظت القيم ✏️');renderToday();return}
  if(ds.pcat!==undefined){pcat=pcat===ds.pcat?'':ds.pcat;$('plist').innerHTML=plistHtml();return}

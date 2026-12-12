@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261212193409"><title>قِرش</title>
+<meta name="build" content="20261213012605"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -804,6 +804,7 @@ a.tileapp{text-decoration:none;color:inherit}
 .qbanks{margin-top:2px}
 
 .ktog{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:10px;border:0;border-radius:12px;background:var(--soft,#F7F1E6);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.yqsum .qsal{border:0;border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;font-weight:700;background:#FFE3A5;color:#5a3d00;cursor:pointer}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -910,6 +911,20 @@ html[data-mode="night"] #lqhbars i em,html[data-mode="night"] .hbar i{background
 html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 
 .yav{width:40px;height:40px;border-radius:999px;border:0;background:var(--gold,#D9A441);color:var(--goldink,#1E1B2E);font:inherit;font-weight:800;font-size:17px;cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+
+
+.ydays{min-height:40px;margin:0 0 10px}
+.ydays button:disabled{opacity:.3;cursor:default}
+.yqsum{display:flex;gap:14px;height:62px;margin:2px 0 10px;align-items:stretch;overflow:hidden}
+.yqsum>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#FFFFFF}
+.yqsum>div>span{opacity:.8;white-space:nowrap}
+.yqsum b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
+.yqsum b small{font-size:12.5px;font-weight:600;opacity:.85}
+.yqsum i{height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;display:block;flex:none}
+.yqsum em{display:block;height:100%;border-radius:8px;background:#D9A441}
+.yqsum>div+span+div em{background:#FFFFFF}
+.yqsum>div>small{font-size:12px;opacity:.9;line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.yqsum .lqsep{flex:none;width:1px;background:rgba(255,255,255,.18)}
 </style></head><body class="a-qirsh">
 <header class="yh"><div class="yh-in"><div class="yh-row"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>قِرش</h1><span class="sub"></span><button class="yic" id="mode" type="button" aria-label="الوضع المسائي"></button><button class="yav" id="acct" type="button" aria-label="حسابك"></button></div><div class="yh-x" id="hx"></div>
 <nav class="ytabs" id="nav" aria-label="أقسام قِرش"></nav></div></header><svg class="ystrip" width="100%" height="8" aria-hidden="true"><defs><pattern id="ys" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L4 0 L8 8 Z" fill="#A8322D"/><path d="M8 8 L12 0 L16 8 Z" fill="#D9A441"/></pattern></defs><rect width="100%" height="8" fill="url(#ys)"/></svg>
@@ -923,7 +938,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261212193409';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261213012605';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -960,6 +975,10 @@ function streak(h){const ok=k=>(h.log[k]||0)>=(h.x||1);if(h.t){let n=0,ws=addDay
  let n=0,k=TODAY();if(!ok(k))k=addDays(k,-1);for(let i=0;i<400;i++){if(k<(h.from||''))break;if(habitDue(h,k)||h.paused){if(ok(k))n++;else if(!h.paused)break}k=addDays(k,-1)}return n}
 const hm=m=>m>=60?Math.floor(m/60)+' س'+(m%60?' '+m%60+' د':''):m+' د';
 const dshort=k=>{const d=new Date(k+'T12:00');return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]};
+function dayName(k){const t=TODAY();if(k===t)return 'اليوم';if(k===addDays(t,-1))return 'أمس';if(k===addDays(t,1))return 'بكرة';const d=new Date(k+'T12:00');return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]}
+function dayBar(k,a){return `<div class="ydays"><button type="button" data-${a}="-1" aria-label="اليوم اللي قبل"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${dayName(k)}</b><button type="button" data-${a}="1" aria-label="اليوم اللي بعد"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`}
+function monthBar(p,a){const d=new Date(p+'-15T12:00'),now=new Date(),cur=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();return `<div class="ydays"><button type="button" data-${a}="-1" aria-label="الشهر اللي قبل"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${cur?'هالشهر':MONTHS[d.getMonth()]+' '+d.getFullYear()}</b><button type="button" data-${a}="1" aria-label="الشهر اللي بعد"${cur?' disabled':''}><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`}
+function yqSum(cols){return `<div class="yqsum">${cols.map(x=>`<div><span>${x.l}</span><b>${x.v}${x.u?`<small> ${x.u}</small>`:''}</b><i><em style="width:${Math.max(0,Math.min(100,(x.p||0)*100))}%${x.c?';background:'+x.c:''}"></em></i>${x.k&&x.s?`<small>${x.s}</small>`:''}</div>`).join('<span class="lqsep"></span>')}</div>`}
 window.__gen=(window.__gen||0)+1;const GEN=window.__gen;window.__iv=window.__iv||[];window.__iv.forEach(clearInterval);window.__iv=[];
 const INGAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);
 const SITE=!INGAS&&typeof YQ_API==='string'&&!!YQ_API;
@@ -1267,12 +1286,13 @@ const salDue=()=>{const pd=L.set.payday||27,t=new Date(TODAY()+'T12:00'),last=ne
 function salRecord(){if(!(L.set.salary>0))return;L.tx[uid()]={type:'in',h:L.set.salary,cat:L.cat.c_salary?'c_salary':undefined,acc:L.set.defAcc&&L.acc[L.set.defAcc]?L.set.defAcc:undefined,date:TODAY(),desc:T('الراتب','Salary'),t:Date.now()};save();render();toast(T('سجّلت الراتب ✓','Salary added ✓'))}
 function salState(p){const b=budget(p),sal=b.base,ext=L.set.extra||0,used=b.total;
  return {b,sal,ext,used,inc:b.inc>(L.set.salary||0),lvl:!sal?'':used<=sal?'ok':used<=sal+ext?'warn':'bad',left:sal-used,over:used-sal-ext}}
-function qHeader(){const x=$('hx');if(!x)return;const st=salState(),b=st.b;
- const cap=Math.max(st.sal+st.ext,st.used,1),w1=Math.min(st.used,st.sal)/cap*100,w2=Math.max(0,Math.min(st.used,st.sal+st.ext)-st.sal)/cap*100,w3=Math.max(0,st.used-st.sal-st.ext)/cap*100,mk=st.sal/cap*100;
- const msg=!st.sal?T('حط راتبك من المزيد','Set your salary in More'):st.lvl==='ok'?T('يبقى لك','Left')+' '+MN(st.left)+' '+T('ر.س','SAR'):st.lvl==='warn'?T('فوق دخلك','Over income')+' '+MN(st.used-st.sal)+' '+T('من حدك','of your limit')+' '+MN(st.ext):T('فوق دخلك','Over income')+' '+MN(st.used-st.sal)+(st.ext?' · '+T('حدك','limit')+' '+MN(st.ext):'');
- x.innerHTML=`<div class="qhd2 ${st.lvl}"><div><small>${T('صرفت وحجزت هالشهر','Spent & set aside')}</small><b><span class="kn">${MN(st.used)}</span> <small>${st.sal?(st.inc?T('من دخلك','of income'):T('من راتبك','of salary'))+' '+MN(st.sal):''}</small></b>
-  ${st.sal?`<i class="qhb" aria-hidden="true"><em style="width:${w1}%"></em><em class="cw" style="width:${w2}%"></em><em class="cx" style="width:${w3}%"></em><s style="inset-inline-start:${mk}%"></s></i>`:''}<span class="qhm">${msg}</span></div>
-  <div class="r">${!(L.set.salary>0)?'':salTx()?`<small class="qsok">${T('✓ نزل الراتب','✓ Salary in')}</small>`:salDue()?`<button type="button" class="qsal" data-qsal="1">${T('نزل الراتب؟ سجّله','Salary in? Add it')}</button>`:`<small>${payInfo()===T('بكرة','tomorrow')?T('الراتب ينزل بكرة','Payday tomorrow'):T('الراتب بعد','Payday in')+' '+payInfo()}</small>`}</div></div>`}
+let QM=0;
+function qHeader(){const x=$('hx');if(!x)return;const p=ym(QM),st=salState(p),cur=!QM;
+ const sal=L.set.salary>0,salLine=!cur||!sal?'':salTx()?T('✓ نزل الراتب','✓ Salary in'):salDue()?`<button type="button" class="qsal" data-qsal="1">${T('نزل الراتب؟ سجّله','Salary in? Add it')}</button>`:(payInfo()===T('بكرة','tomorrow')?T('الراتب ينزل بكرة','Payday tomorrow'):T('الراتب بعد','Payday in')+' '+payInfo());
+ const over=st.used-st.sal;
+ x.innerHTML=monthBar(p,'qm')+(!st.sal?`<div class="yqsum"><div><span>${T('صرفت','Spent')}</span><b>${MN(st.used)}</b><i><em style="width:0"></em></i><small>${T('حط راتبك من المزيد عشان أحسب كم يبقى لك','Set your salary in More')}</small></div></div>`:yqSum([
+  {l:T('صرفت وحجزت','Spent & set aside'),v:MN(st.used),u:'/ '+MN(st.sal),p:st.used/Math.max(st.sal,1),c:st.lvl==='ok'?'':st.lvl==='warn'?'#E8B04A':'#E0675E',k:st.lvl!=='ok',s:st.lvl==='ok'?'':st.lvl==='warn'?T('فوق دخلك','Over income')+' '+MN(over)+' '+T('من حدك','of your limit')+' '+MN(st.ext):T('فوق دخلك','Over income')+' '+MN(over)+(st.ext?' · '+T('حدك','limit')+' '+MN(st.ext):'')},
+  {l:st.left>=0?T('يبقى لك','Left'):T('زدت','Over'),v:MN(Math.abs(st.left)),u:T('ر.س','SAR'),p:Math.max(0,st.left)/Math.max(st.sal,1),k:cur&&sal&&!salTx()&&salDue(),s:salLine}]))}
 let QD=null;
 function qdName(k){const t=TODAY();return k===t?T('اليوم','Today'):k===addDays(t,-1)?T('أمس','Yesterday'):dshort(k)}
 function kWins(){const has=new Set(Object.values(L.tx).filter(x=>!x.fillm).map(x=>x.date));let d=TODAY();if(!has.has(d))d=addDays(d,-1);let n=0;while(has.has(d)&&n<999){n++;d=addDays(d,-1)}
@@ -1284,7 +1304,7 @@ function kWins(){const has=new Set(Object.values(L.tx).filter(x=>!x.fillm).map(x
  for(const [id,dd] of Object.entries(L.debt||{}))if(!dd.arch&&debtLeft(id)<=0)extra.push(T('انسدّ ','Settled: ')+dd.name);
  for(const [id,a] of Object.entries(L.acc))if(a.goal&&!a.arch&&accBal(id)>=a.goal)extra.push(T('وصلت هدف ','Goal reached: ')+a.name);
  return `<section class="kach"><span class="kmedal">${kic('star',20)}</span><div style="flex:1"><b>${n?(n+' '+T(n===1?'يوم تسجيل':n<11?'أيام تسجيل متتالية':'يوم تسجيل متتالي','day streak')):T('سجّل اليوم وابدأ سلسلتك','Start your streak today')}</b>${line?`<small>${line}</small>`:''}<div class="kdays" aria-hidden="true">${days.map(g=>`<i class="${g?'':'e'}"></i>`).join('')}</div></div></section>${extra.length?`<div style="display:flex;flex-wrap:wrap;gap:6px">${extra.slice(0,3).map(t=>`<span class="kbadge good">${kic('check',14)} ${esc(t)}</span>`).join('')}</div>`:''}`}
-function vSum(){const p=ym(),b=budget(),k=TODAY(),dk=QD||k;
+function vSum(){const p=ym(QM),b=budget(p),k=TODAY(),dk=QD||k;
  const segs=[[T('انصرف','Spent'),b.paid,'#D9A441'],[T('المحافظ','Wallets'),b.fills,'#9DB07C'],[T('الفواتير','Bills'),b.reserved,'#C0574F'],[T('مخطط','Planned'),b.planned,'#9A8FB4']].filter(s=>s[1]>0);
  const base=Math.max(b.base,b.total,1);
  const hero=b.base?`<section class="khero"><div class="khtop"><span class="khl">${T('وين راحت فلوس','Where it went:')} ${ymName(p).split(' ')[0]}</span></div>
@@ -1694,6 +1714,7 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
  if(d.qauto){autoPrices(true);return}
  if(d.qfill){fillWallets();return}
  if(d.qsal){salRecord();return}
+ if(d.qm){const n=QM+(+d.qm);if(n>0)return;QM=n;render();return}
  if(d.qmark){const x=L.tx[d.qmark];delete x.paid;x.date=TODAY();save();render();toast(T('انسجل الدفع ✓','Marked paid ✓'));return}
  if(d.qaacc){if(!QA)return;const was=QA.pick;QA.pick=was===d.qaacc?null:d.qaacc;render();if(QA.pick==='h')setTimeout(()=>{const i=$('qa-h');if(i){i.focus();i.select()}},30);return}
  if(d.qaset!==undefined){if(!QA||!QA.pick)return;if(QA.pick==='type'){const v=d.qaset;if(v!==QA.type){QA.type=v;if(v==='tr'){QA.to='';QA.pick='to';render();return}const c=L.cat[QA.cat];if(!c||c.kind!==v){const o=catOpts(v);QA.cat=o.length?o[0][0]:''}}QA.pick=null;render();return}QA[QA.pick]=d.qaset;if(QA.pick==='acc')QA.accGuess=false;QA.pick=null;render();return}

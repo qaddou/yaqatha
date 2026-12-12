@@ -935,7 +935,7 @@ header .daybar .d b{font-size:15px;color:#FFFFFF}header .daybar .d span{font-siz
 #lqhbars i{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(255,255,255,.25);overflow:hidden;display:block}
 #lqhbars em{display:block;height:100%;border-radius:8px;background:#D9A441}
 #lqhbars>div+div em{background:#FFFFFF}
-header:has(#t-today:not(.on)) .daybar,header:has(#t-today:not(.on)) #lqhbars{display:none}
+
 #nowbox,#askbox,#t4{display:none!important}
 #seg{background:var(--surface);border-radius:12px;padding:4px;gap:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0;margin:12px 0}
 #seg button{border:0;background:none;color:var(--muted);border-radius:9px;padding:9px 0;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
@@ -1381,6 +1381,19 @@ nav.gnav a,nav.gnav button{font-size:12px!important;min-height:48px!important;pa
 .lqsame{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin:6px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink)}
 .lqsame small{color:var(--muted);font-size:12.5px}.lqsame b{font-size:14.5px;line-height:1.6}.lqsame span{color:var(--muted);font-size:13px}
 .lqsame button{background:#D9A441!important;color:#1E1B2E!important;margin-top:6px;font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+
+#lqhbars{height:62px;overflow:hidden;margin:2px 0 10px}
+#lqhbars .lqrem:not(.lqov){display:none}
+#lqhbars:has(.lqmiss){height:auto}
+.daybar{min-height:40px;margin:0 0 10px}
+.daybar button{width:40px;height:40px;font-size:20px;background:rgba(255,255,255,.14)}
+#lqhbars>div{display:flex!important;flex-direction:column;gap:4px}
+#lqhbars b{font-size:20px;font-weight:800;line-height:1.1}
+.daybar{margin:4px 0 10px!important}
+#lqhbars{margin:0 0 10px!important}
+header:has(#lqhbars){padding-bottom:0!important}
+#ddate{display:none}
+#lqhbars .lqburn{background:rgba(255,255,255,.16);color:#FFFFFF;font-weight:600}
 </style></head><body>
 <div class="wrap">
 <header><div class="top"><div style="display:flex;gap:6px;align-items:center"><a id="gohome" href="./" hidden></a><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>لُقمة</h1></div><div style="display:flex;gap:6px"><a class="mode yqi" href="#shop" aria-label="المقاضي" style="text-decoration:none;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 10h10l2-7H7M9 19a1 1 0 1 0 0 .1M17 19a1 1 0 1 0 0 .1"/></svg><span id="cartn" class="yqb" hidden></span></a><a class="mode" href="#plan" aria-label="خطتي" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM6 6h12v15H6zM9 11h6M9 15h4"/></svg></a><button class="mode" id="refresh" type="button" aria-label="تحديث" title="تحديث" style="padding:6px 10px"><svg class="ic" viewBox="0 0 24 24" style="width:17px;height:17px;vertical-align:-3px"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button class="mode" id="mode" type="button">مسائي</button></div></div>
@@ -1844,9 +1857,9 @@ function partyCheck(r){if(key(cur)!==key(new Date())||r.party)return;const sc=sc
 function sleepOf(k,r){return r&&r.sleep!=null?r.sleep:null}
 function renderToday(){
  const k=key(cur),r=rec(k),isToday=k===key(new Date());
- $('dname').textContent=(isToday?'اليوم · ':(cur>new Date()?'بكرة · ':''))+DAYJS[cur.getDay()];$('ddate').textContent=cur.getDate()+' '+MONTHS[cur.getMonth()]+' '+cur.getFullYear();
+ {const y=new Date();y.setDate(y.getDate()-1);$('dname').textContent=isToday?'اليوم':key(cur)===key(y)?'أمس':(cur>new Date()?'بكرة · ':'')+DAYJS[cur.getDay()]+' '+cur.getDate()+' '+MONTHS[cur.getMonth()]}$('ddate').textContent=cur.getDate()+' '+MONTHS[cur.getMonth()]+' '+cur.getFullYear();
  const [tk,tp]=dayTot(cur,r);const TK=tgt(cur,r);const kc=tk/TK,pc=tp/SET.tp;if(isToday){try{const sl=slots(cur,r),ns=nextMeal(sl),nx=ns<0?null:sl.find(y=>y.s===ns),ni=nx?slotInfo(cur,r,ns):null;const d7=new Date();d7.setDate(d7.getDate()-7);store('yq-lq',{d:k,at:Date.now(),k:Math.round(tk),tk:Math.round(TK),p:Math.round(tp),tp:SET.tp,next:nx?{n:nx.n,t:ni.text,k:Math.round(ni.k),at:slotTime(cur,r,nx)}:null,w:lastWeight(k+'~'),w7:lastWeight(key(d7)+'~'),wa:avgW(kAgo(6),kAgo(0)),wa0:avgW(kAgo(13),kAgo(7)),sl:!!(LOG[k]&&LOG[k].slp),wd:typeof weighDay==='function'&&weighDay(cur)&&!r.weight})}catch(e){}try{const H=load('yq-lqh',{});for(let i=1;i<=7;i++){const d=new Date(cur);d.setDate(d.getDate()-i);const kk=key(d);if(LOG[kk]){const r2=rec(kk),t2=dayTot(d,r2);H[kk]={k:Math.round(t2[0]),tk:Math.round(tgt(d,r2)),p:Math.round(t2[1])}}}Object.keys(H).sort().slice(0,-14).forEach(x=>delete H[x]);store('yq-lqh',H)}catch(e){}}
- {const hb=$('lqhbars');const bn=bonus(r),R=NE(),two=R.ok&&R.split,mt=R.ok?R.maint+bn:0;if(hb)hb.innerHTML=(R.ok?'':`<a class="lqmiss" href="#prof">كمّل ملفك (${neMissTxt(R.missing)}) عشان أحسب سعراتك</a>`)+(KIDNS?(()=>{const [me,mn]=kidMeals(cur,r);return `<div class="lqg lqkm"><span>وجباتك</span><b>${me}<small> / ${mn}</small></b><i><em style="width:${Math.min(100,me/(mn||1)*100)}%"></em></i><small class="lqrem">${me>=mn?'كملت وجباتك ✓':'كل وجبة تسجلها نجمة'}</small></div>`})():`<div class="lqg" data-mt="${two?mt:''}" data-tk="${TK}"><span>السعرات${bn?`<small class="lqbn">+${fmt(bn)} حركة</small>`:''}</span><b>${fmt(tk)}<small> / ${fmt(TK)}</small></b><i><em style="width:${Math.min(100,tk/(TK||1)*100)}%"></em></i><small class="lqrem ${two&&tk>TK?(tk<mt?'lqok':'lqov'):''}">${kStat(tk,TK,two?mt:0,1)}</small></div>`)+`<span class="lqsep" aria-hidden="true"></span><div><span>البروتين</span><b>${Math.round(tp)}<small> / ${SET.tp} جم</small></b><i><em style="width:${Math.min(100,pc*100)}%"></em></i><small class="lqrem">${tp>=SET.tp?'كملت البروتين 💪':'باقي '+Math.round(SET.tp-tp)+' جم'}</small></div>`;
+ {const hb=$('lqhbars');const bn=bonus(r),R=NE(),two=R.ok&&R.split,mt=R.ok?R.maint+bn:0;if(hb)hb.innerHTML=(R.ok?'':`<a class="lqmiss" href="#prof">كمّل ملفك (${neMissTxt(R.missing)}) عشان أحسب سعراتك</a>`)+(KIDNS?(()=>{const [me,mn]=kidMeals(cur,r);return `<div class="lqg lqkm"><span>وجباتك</span><b>${me}<small> / ${mn}</small></b><i><em style="width:${Math.min(100,me/(mn||1)*100)}%"></em></i><small class="lqrem">${me>=mn?'كملت وجباتك ✓':'كل وجبة تسجلها نجمة'}</small></div>`})():`<div class="lqg" data-mt="${two?mt:''}" data-tk="${TK}"><span>السعرات${R.ok&&two&&(mt||R.maint)?`<small class="lqbn lqburn">حرقك ${fmt(mt||R.maint)}</small>`:''}${bn?`<small class="lqbn">+${fmt(bn)} حركة</small>`:''}</span><b>${fmt(tk)}<small> / ${fmt(TK)}</small></b><i><em style="width:${Math.min(100,tk/(TK||1)*100)}%"></em></i><small class="lqrem ${two&&tk>TK?(tk<mt?'lqok':'lqov'):''}">${kStat(tk,TK,two?mt:0,1)}</small></div>`)+`<span class="lqsep" aria-hidden="true"></span><div><span>البروتين</span><b>${Math.round(tp)}<small> / ${SET.tp} جم</small></b><i><em style="width:${Math.min(100,pc*100)}%"></em></i><small class="lqrem">${tp>=SET.tp?'كملت البروتين 💪':'باقي '+Math.round(SET.tp-tp)+' جم'}</small></div>`;
   {const sm=$('segmini');if(sm)sm.innerHTML=KIDNS?(()=>{const [me,mn]=kidMeals(cur,r);return `<span><b>${me}</b> / ${mn} وجبات</span><span><b>${Math.round(tp)}</b> / ${SET.tp} جم بروتين</span>`})():`<span><b>${fmt(tk)}</b> / ${fmt(TK)} سعرة</span><span><b>${Math.round(tp)}</b> / ${SET.tp} جم بروتين</span><span class="r">${tk>TK?'زدت '+fmt(tk-TK):'باقي '+fmt(TK-tk)}</span>`}}$('kc').textContent=fmt(tk)+' / '+fmt(TK);$('pc').textContent=Math.round(tp)+' / '+SET.tp+' جم';
  $('kbar').style.width=Math.min(100,kc*100)+'%';$('kbar').style.background=kc>1.1?'#c0392b':kc>0.9?'var(--good)':'var(--accent)';
  $('pbar').style.width=Math.min(100,pc*100)+'%';$('pbar').style.background=pc>=0.8?'var(--good)':'var(--accent)';

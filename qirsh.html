@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261212145322"><title>قِرش</title>
+<meta name="build" content="20261212161402"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -923,7 +923,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261212145322';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261212161402';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1264,14 +1264,14 @@ function dueName(d){if(!d)return T('بدون موعد','No date');const k=TODAY(
 const salTx=(p=ym())=>txIn(p,'in').find(([,x])=>x.cat==='c_salary'||/راتب/.test(x.desc||x.note||''));
 const salDue=()=>{const pd=L.set.payday||27,t=new Date(TODAY()+'T12:00'),last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getDate()>=Math.min(pd,last)};
 function salRecord(){if(!(L.set.salary>0))return;L.tx[uid()]={type:'in',h:L.set.salary,cat:L.cat.c_salary?'c_salary':undefined,acc:L.set.defAcc&&L.acc[L.set.defAcc]?L.set.defAcc:undefined,date:TODAY(),desc:T('الراتب','Salary'),t:Date.now()};save();render();toast(T('سجّلت الراتب ✓','Salary added ✓'))}
-function salState(p){const b=budget(p),sal=L.set.salary||0,ext=L.set.extra||0,used=b.total;
- return {b,sal,ext,used,lvl:!sal?'':used<=sal?'ok':used<=sal+ext?'warn':'bad',left:sal-used,over:used-sal-ext}}
+function salState(p){const b=budget(p),sal=b.base,ext=L.set.extra||0,used=b.total;
+ return {b,sal,ext,used,inc:b.inc>(L.set.salary||0),lvl:!sal?'':used<=sal?'ok':used<=sal+ext?'warn':'bad',left:sal-used,over:used-sal-ext}}
 function qHeader(){const x=$('hx');if(!x)return;const st=salState(),b=st.b;
  const cap=Math.max(st.sal+st.ext,st.used,1),w1=Math.min(st.used,st.sal)/cap*100,w2=Math.max(0,Math.min(st.used,st.sal+st.ext)-st.sal)/cap*100,w3=Math.max(0,st.used-st.sal-st.ext)/cap*100,mk=st.sal/cap*100;
- const msg=!st.sal?T('حط راتبك من المزيد','Set your salary in More'):st.lvl==='ok'?T('باقي من راتبك','Left of your salary')+' '+MN(st.left):st.lvl==='warn'?T('فوق الراتب','Over salary')+' '+MN(st.used-st.sal)+' '+T('من حدك','of your limit')+' '+MN(st.ext):T('فوق الراتب','Over salary')+' '+MN(st.used-st.sal)+(st.ext?' · '+T('حدك','limit')+' '+MN(st.ext):'');
- x.innerHTML=`<div class="qhd2 ${st.lvl}"><div><small>${T('صرفت وحجزت هالشهر','Spent & set aside')}</small><b><span class="kn">${MN(st.used)}</span> <small>${st.sal?T('من راتبك','of salary')+' '+MN(st.sal):''}</small></b>
+ const msg=!st.sal?T('حط راتبك من المزيد','Set your salary in More'):st.lvl==='ok'?T('يبقى لك','Left')+' '+MN(st.left)+' '+T('ر.س','SAR'):st.lvl==='warn'?T('فوق دخلك','Over income')+' '+MN(st.used-st.sal)+' '+T('من حدك','of your limit')+' '+MN(st.ext):T('فوق دخلك','Over income')+' '+MN(st.used-st.sal)+(st.ext?' · '+T('حدك','limit')+' '+MN(st.ext):'');
+ x.innerHTML=`<div class="qhd2 ${st.lvl}"><div><small>${T('صرفت وحجزت هالشهر','Spent & set aside')}</small><b><span class="kn">${MN(st.used)}</span> <small>${st.sal?(st.inc?T('من دخلك','of income'):T('من راتبك','of salary'))+' '+MN(st.sal):''}</small></b>
   ${st.sal?`<i class="qhb" aria-hidden="true"><em style="width:${w1}%"></em><em class="cw" style="width:${w2}%"></em><em class="cx" style="width:${w3}%"></em><s style="inset-inline-start:${mk}%"></s></i>`:''}<span class="qhm">${msg}</span></div>
-  <div class="r"><small>${T('دخل هالشهر','Income this month')}</small><b class="kn">${MN(b.inc)}</b>${!st.sal?'':salTx()?`<small class="qsok">${T('✓ نزل الراتب','✓ Salary in')}</small>`:salDue()?`<button type="button" class="qsal" data-qsal="1">${T('نزل الراتب؟ سجّله','Salary in? Add it')}</button>`:`<small>${payInfo()===T('بكرة','tomorrow')?T('الراتب ينزل بكرة','Payday tomorrow'):T('الراتب بعد','Payday in')+' '+payInfo()}</small>`}</div></div>`}
+  <div class="r">${!(L.set.salary>0)?'':salTx()?`<small class="qsok">${T('✓ نزل الراتب','✓ Salary in')}</small>`:salDue()?`<button type="button" class="qsal" data-qsal="1">${T('نزل الراتب؟ سجّله','Salary in? Add it')}</button>`:`<small>${payInfo()===T('بكرة','tomorrow')?T('الراتب ينزل بكرة','Payday tomorrow'):T('الراتب بعد','Payday in')+' '+payInfo()}</small>`}</div></div>`}
 let QD=null;
 function qdName(k){const t=TODAY();return k===t?T('اليوم','Today'):k===addDays(t,-1)?T('أمس','Yesterday'):dshort(k)}
 function kWins(){const has=new Set(Object.values(L.tx).filter(x=>!x.fillm).map(x=>x.date));let d=TODAY();if(!has.has(d))d=addDays(d,-1);let n=0;while(has.has(d)&&n<999){n++;d=addDays(d,-1)}
@@ -1286,10 +1286,9 @@ function kWins(){const has=new Set(Object.values(L.tx).filter(x=>!x.fillm).map(x
 function vSum(){const p=ym(),b=budget(),k=TODAY(),dk=QD||k;
  const segs=[[T('انصرف','Spent'),b.paid,'#D9A441'],[T('المحافظ','Wallets'),b.fills,'#9DB07C'],[T('الفواتير','Bills'),b.reserved,'#C0574F'],[T('مخطط','Planned'),b.planned,'#9A8FB4']].filter(s=>s[1]>0);
  const base=Math.max(b.base,b.total,1);
- const hero=b.base?`<section class="khero"><div class="khtop"><span class="khl">${T('خطة','Plan for')} ${ymName(p).split(' ')[0]}</span><span class="kbadge dark">${T('دخلك','Income')} ${MN(b.base)}</span></div>
-  <div class="kbig" style="font-size:30px"><span class="kn" style="font-size:30px">${MN(b.total)}</span> <small>${T('ر.س راحت أو محجوزة','SAR spent or set aside')}</small></div>
+ const hero=b.base?`<section class="khero"><div class="khtop"><span class="khl">${T('وين راحت فلوس','Where it went:')} ${ymName(p).split(' ')[0]}</span></div>
   ${segs.length?`<div class="kseg">${segs.map(s=>`<i style="width:${s[1]/base*100}%;background:${s[2]}"></i>`).join('')}<i style="flex:1;background:rgba(243,236,224,.85)"></i></div><div class="kleg">${segs.map(s=>`<div><i class="kdot" style="background:${s[2]}"></i>${s[0]}<bdi>${MN(s[1])}</bdi></div>`).join('')}</div>`:''}
-  <div class="khdiv"><span>${T('يبقى لك','Left')} ${MN(b.avail)} ${T('ر.س','SAR')}</span><b>${Math.max(0,Math.round(b.avail/base*100))}%</b></div></section>`
+  ${segs.length?'':`<p class="khl" style="margin-top:8px">${T('للحين ما صرفت شي هالشهر','Nothing spent yet this month')}</p>`}</section>`
   :`<section class="khero"><div class="khl">${T('حط راتبك عشان أحسب كم يبقى لك','Set your salary')}</div><button type="button" class="kwide gold" data-qopen="set" style="margin-top:12px">${T('حط الراتب','Set salary')}</button></section>`;
  const up=comDue(addDays(k,14));
  const today=Object.entries(L.tx).filter(([,x])=>x.date===dk&&x.type==='out'&&isPaid(x)&&!x.debt).sort((a,c)=>(c[1].t||0)-(a[1].t||0));const ts=today.reduce((a,[,x])=>a+x.h,0);

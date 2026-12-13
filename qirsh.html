@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261214021647"><title>قِرش</title>
+<meta name="build" content="20261214023047"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -434,7 +434,7 @@ function api(fn,args){return fetch(YQ_API,{method:'POST',headers:{'Content-Type'
 function dev(){var u=navigator.userAgent,os=/Android/.test(u)?'أندرويد':/iPhone|iPad/.test(u)?'آيفون':/Mac/.test(u)?'ماك':/Windows/.test(u)?'ويندوز':'جهاز',t=/Tablet|iPad|SM-X|SM-T/.test(u)?' (تابلت)':'';return os+t}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 window.yqWipe=function(){Object.keys(localStorage).forEach(function(k){if(k==='fit-sync'||k==='yq-acct'||k==='yq-mode')return;if(/^(fit-|kid:|nafas-|qirsh-|mufakkira-|mc-|push-sync|bio-)/.test(k))localStorage.removeItem(k)})};
-function save(r){var prev=localStorage.getItem('yq-acct');if(prev&&prev!==r.acct)yqWipe();localStorage.setItem('yq-acct',r.acct);localStorage.setItem('fit-sync',JSON.stringify({url:'',pin:r.tok,who:r.who,acct:r.acct,admin:!!r.admin,apps:r.apps||[],name:r.name||''}))}
+function save(r){var prev=localStorage.getItem('yq-acct');if(prev?prev!==r.acct:(r.acct&&r.acct!=='main'&&r.acct!=='kid'))yqWipe();localStorage.setItem('yq-acct',r.acct);localStorage.setItem('fit-sync',JSON.stringify({url:'',pin:r.tok,who:r.who,acct:r.acct,admin:!!r.admin,apps:r.apps||[],name:r.name||''}))}
 function home(r){return r.who==='kid'||!(r.admin||(r.apps||[]).some(function(a){return a!=='luqma'}))?'luqma.html':'./'}
 function yqDig(s){return String(s||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)})}
 var ERR={pin:'اسم المستخدم أو كلمة المرور غلط',locked:'الدخول مقفول ربع ساعة من كثر المحاولات',off:'حسابك موقوف. كلّم صاحب التطبيق',inv:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد',user:'اسم المستخدم: حروف إنجليزي صغيرة أو أرقام، من 3 لـ 20',pass:'كلمة المرور 6 حروف أو أرقام على الأقل',taken:'اسم المستخدم مأخوذ، اختر غيره',same:'كلمتين المرور مو نفس الشي',net:'ما فيه اتصال، تأكد من النت',fn:'الحسابات تشتغل بعد ما يُنشر كود قوقل الجديد'};
@@ -943,7 +943,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214021647';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214023047';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

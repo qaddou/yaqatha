@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261213095047"><title>يَقَظة</title>
+<meta name="build" content="20261214012607"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -436,17 +436,18 @@ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return
 window.yqWipe=function(){Object.keys(localStorage).forEach(function(k){if(k==='fit-sync'||k==='yq-acct'||k==='yq-mode')return;if(/^(fit-|kid:|nafas-|qirsh-|mufakkira-|mc-|push-sync|bio-)/.test(k))localStorage.removeItem(k)})};
 function save(r){var prev=localStorage.getItem('yq-acct');if(prev&&prev!==r.acct)yqWipe();localStorage.setItem('yq-acct',r.acct);localStorage.setItem('fit-sync',JSON.stringify({url:'',pin:r.tok,who:r.who,acct:r.acct,admin:!!r.admin,apps:r.apps||[],name:r.name||''}))}
 function home(r){return r.who==='kid'||!(r.admin||(r.apps||[]).some(function(a){return a!=='luqma'}))?'luqma.html':'./'}
-var ERR={pin:'اسم المستخدم أو كلمة المرور غلط',locked:'الدخول مقفول ربع ساعة من كثر المحاولات',off:'حسابك موقوف. كلّم صاحب التطبيق',inv:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد',user:'اسم المستخدم: حروف إنجليزي صغيرة أو أرقام، من 3 لـ 20',pass:'كلمة المرور 8 حروف أو أرقام على الأقل',taken:'اسم المستخدم مأخوذ، اختر غيره',same:'كلمتين المرور مو نفس الشي',net:'ما فيه اتصال، تأكد من النت',fn:'الحسابات تشتغل بعد ما يُنشر كود قوقل الجديد'};
+function yqDig(s){return String(s||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)})}
+var ERR={pin:'اسم المستخدم أو كلمة المرور غلط',locked:'الدخول مقفول ربع ساعة من كثر المحاولات',off:'حسابك موقوف. كلّم صاحب التطبيق',inv:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد',user:'اسم المستخدم: حروف إنجليزي صغيرة أو أرقام، من 3 لـ 20',pass:'كلمة المرور 6 حروف أو أرقام على الأقل',taken:'اسم المستخدم مأخوذ، اختر غيره',same:'كلمتين المرور مو نفس الشي',net:'ما فيه اتصال، تأكد من النت',fn:'الحسابات تشتغل بعد ما يُنشر كود قوقل الجديد'};
 function err(r){return ERR[(r&&r.error)||'pin']||ERR.pin}
 function box(h){var o=document.getElementById('yqup');if(!o){o=document.createElement('div');o.id='yqup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.innerHTML=h;var i=o.querySelector('input');if(i)setTimeout(function(){i.focus()},50);return o}
 function closeBox(){var o=document.getElementById('yqup');if(o)o.remove()}
 window.yqUserLogin=function(){var o=box('<h2>ادخل</h2><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="current-password"></label><div class="um" role="alert"></div><button type="submit">دخول</button></form><button type="button" class="alt" data-yqx="1">رجوع</button>');
  o.querySelector('[data-yqx]').onclick=closeBox;
- o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim(),p=o.querySelector('#yqp').value;if(!u||!p)return;m.textContent='لحظة…';
+ o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim(),p=yqDig(o.querySelector('#yqp').value);if(!u||!p)return;m.textContent='لحظة…';
   api('apiLoginUser',[u,p,dev()]).then(function(r){if(r&&r.ok){save(r);location.replace(home(r))}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}};
 function join(code){var o=box('<p>لحظة…</p>');api('apiJoinInfo',[code]).then(function(r){if(!r||!r.ok){box('<h2>الرابط ما يشتغل</h2><p>'+esc(err(r))+'</p><button type="button" data-yqx="1">تمام</button>').querySelector('[data-yqx]').onclick=function(){history.replaceState(null,'',location.pathname);closeBox()};return}
-  o=box('<h2>أهلًا '+esc(r.name)+'</h2><p>'+(r.user?'اختر كلمة مرور جديدة لحسابك':'سوّ حسابك، وبعدها تدخل فيه من أي جهاز')+'</p><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(r.user||'')+'" placeholder="مثلاً: ahmed"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="new-password"></label><label>أعدها<input id="yqp2" type="password" autocomplete="new-password"></label><div class="um" role="alert"></div><button type="submit">سجّل وادخل</button></form><p style="font-size:12.5px">8 حروف أو أرقام على الأقل. ما أحد يقدر يشوف كلمة مرورك.</p>');
-  o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim().toLowerCase(),p=o.querySelector('#yqp').value,p2=o.querySelector('#yqp2').value;
+  o=box('<h2>أهلًا '+esc(r.name)+'</h2><p>'+(r.user?'اختر كلمة مرور جديدة لحسابك':'سوّ حسابك، وبعدها تدخل فيه من أي جهاز')+'</p><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(r.user||'')+'" placeholder="مثلاً: ahmed"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="new-password"></label><label>أعدها<input id="yqp2" type="password" autocomplete="new-password"></label><div class="um" role="alert"></div><button type="submit">سجّل وادخل</button></form><p style="font-size:12.5px">6 حروف أو أرقام على الأقل. ما أحد يقدر يشوف كلمة مرورك.</p>');
+  o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim().toLowerCase(),p=yqDig(o.querySelector('#yqp').value),p2=yqDig(o.querySelector('#yqp2').value);
    if(p!==p2){m.textContent=ERR.same;return}m.textContent='لحظة…';
    api('apiJoin',[code,u,p,dev()]).then(function(r){if(r&&r.ok){save(r);location.replace(home(r))}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}}).catch(function(){box('<p>'+ERR.net+'</p>')})}
 function link(){var g=document.getElementById('pin-go');if(!g||document.getElementById('yqupl'))return;var b=document.createElement('button');b.type='button';b.id='yqupl';b.className='yqupl';b.textContent='عندك اسم مستخدم؟ ادخل فيه';b.onclick=function(){yqUserLogin()};var box2=g.closest('.box')||g.parentNode;box2.appendChild(b)}
@@ -843,7 +844,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261213095047';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261214012607';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

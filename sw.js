@@ -6,6 +6,9 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== FONTS && k !== 'yq-rem').map(k => caches.delete(k)))));
   self.clients.claim();
 });
+const buildOf = t => (t.match(/name="build" content="(\d+)"/) || [])[1] || '';
+function sameBuild(a, b) { return Promise.all([a.text(), b.text()]).then(([x, y]) => buildOf(x) === buildOf(y)).catch(() => true); }
+function refreshAll(c) { return Promise.all(['./', 'index.html', 'luqma.html', 'qirsh.html', 'mufakkira.html'].map(f => fetch(f, { cache: 'no-store' }).then(res => res.ok && c.put(new URL(f, self.registration.scope).href.split('?')[0], res)).catch(() => {}))); }
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
@@ -16,6 +19,17 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return; 
   if (r.cache === 'no-store' || r.cache === 'reload') {
     e.respondWith(fetch(r).then(async res => { if (res.ok) { const x = await caches.open(CACHE); await x.put(u.origin + u.pathname, res.clone()); } return res; }));
+    return;
+  }
+  if (r.mode === 'navigate') {
+    e.respondWith(caches.open(CACHE).then(async c => {
+      const key = u.origin + u.pathname;
+      const net = fetch(r).then(async res => { if (res.ok) { const old = await c.match(key); await c.put(key, res.clone()); if (old) e.waitUntil(sameBuild(old, res.clone()).then(s => s || refreshAll(c))); } return res; });
+      const hit = await c.match(r, { ignoreSearch: true });
+      if (!hit) return net.catch(() => c.match('index.html'));
+      e.waitUntil(net.catch(() => {}));
+      return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), 3000))]);
+    }));
     return;
   }
   e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: r.mode === 'navigate' }).then(hit => {

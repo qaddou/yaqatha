@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261213012605"><title>مُفكّرة</title>
+<meta name="build" content="20261213095047"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -1054,6 +1054,10 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 .yqsum>div+span+div em{background:#FFFFFF}
 .yqsum>div>small{font-size:12px;opacity:.9;line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .yqsum .lqsep{flex:none;width:1px;background:rgba(255,255,255,.18)}
+.yqsum>div>span{display:flex;align-items:center;gap:6px;min-width:0}
+.yqchip{display:inline-block;background:#E0675E;color:#FFFFFF;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1}
+.yqchip .qsal{padding:0;background:none;color:inherit;font-size:inherit}
+.yqchip:has(.qsal){background:#FFE3A5;color:#5a3d00}
 </style></head><body class="a-mufakkira">
 <header class="yh"><div class="yh-in"><div class="yh-row"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>مُفكّرة</h1><span class="sub"></span><button class="yic" id="mode" type="button" aria-label="الوضع المسائي"></button><button class="yav" id="acct" type="button" aria-label="حسابك"></button></div><div class="yh-x" id="hx"></div>
 <nav class="ytabs" id="nav" aria-label="أقسام مُفكّرة"></nav></div></header><svg class="ystrip" width="100%" height="8" aria-hidden="true"><defs><pattern id="ys" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L4 0 L8 8 Z" fill="#A8322D"/><path d="M8 8 L12 0 L16 8 Z" fill="#D9A441"/></pattern></defs><rect width="100%" height="8" fill="url(#ys)"/></svg>
@@ -1067,7 +1071,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261213012605';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261213095047';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1107,7 +1111,7 @@ const dshort=k=>{const d=new Date(k+'T12:00');return DAYS[d.getDay()]+' '+d.getD
 function dayName(k){const t=TODAY();if(k===t)return 'اليوم';if(k===addDays(t,-1))return 'أمس';if(k===addDays(t,1))return 'بكرة';const d=new Date(k+'T12:00');return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]}
 function dayBar(k,a){return `<div class="ydays"><button type="button" data-${a}="-1" aria-label="اليوم اللي قبل"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${dayName(k)}</b><button type="button" data-${a}="1" aria-label="اليوم اللي بعد"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`}
 function monthBar(p,a){const d=new Date(p+'-15T12:00'),now=new Date(),cur=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();return `<div class="ydays"><button type="button" data-${a}="-1" aria-label="الشهر اللي قبل"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${cur?'هالشهر':MONTHS[d.getMonth()]+' '+d.getFullYear()}</b><button type="button" data-${a}="1" aria-label="الشهر اللي بعد"${cur?' disabled':''}><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`}
-function yqSum(cols){return `<div class="yqsum">${cols.map(x=>`<div><span>${x.l}</span><b>${x.v}${x.u?`<small> ${x.u}</small>`:''}</b><i><em style="width:${Math.max(0,Math.min(100,(x.p||0)*100))}%${x.c?';background:'+x.c:''}"></em></i>${x.k&&x.s?`<small>${x.s}</small>`:''}</div>`).join('<span class="lqsep"></span>')}</div>`}
+function yqSum(cols){return `<div class="yqsum">${cols.map(x=>`<div><span>${x.l}${x.k&&x.s?`<small class="yqchip"><bdi>${x.s}</bdi></small>`:''}</span><b>${x.v}${x.u?`<small> ${x.u}</small>`:''}</b><i><em style="width:${Math.max(0,Math.min(100,(x.p||0)*100))}%${x.c?';background:'+x.c:''}"></em></i></div>`).join('<span class="lqsep"></span>')}</div>`}
 window.__gen=(window.__gen||0)+1;const GEN=window.__gen;window.__iv=window.__iv||[];window.__iv.forEach(clearInterval);window.__iv=[];
 const INGAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);
 const SITE=!INGAS&&typeof YQ_API==='string'&&!!YQ_API;
@@ -1157,12 +1161,12 @@ function syncUI(st){if(!document.body)return;let b=document.getElementById('yqsy
  else if(st==='wait')b.className='';
  const n=yqPendN();if(n&&(st==='wait'||!p.hidden)){p.hidden=false;p.textContent='📴 لسا ما ارتفع '+n+' · جرّب الحين'}else if(!n)p.hidden=true}
 addEventListener('load',()=>{if(!navigator.onLine&&yqPendN())syncUI('wait')});
-async function push(){if(!GAS||!isMain()||busy||!PEND.length)return;busy=true;syncUI('run');const ks=PEND.slice();
+async function push(){if(!GAS||!isMain()||busy)return;if(!PEND.length){flushOthers();return}busy=true;syncUI('run');const ks=PEND.slice();
  const rows=ks.filter(k=>ITEMS[k]).map(k=>Object.assign({d:k,u:ITEMS[k].u,j:ITEMS[k].j},rowInfo(k,ITEMS[k].j)));
  try{const j=await gas('apiLifePost',{key:SYNC.pin,rows});
   if(j&&j.ok){PEND=PEND.filter(x=>!ks.includes(x)||(ITEMS[x]&&ITEMS[x].u>(rows.find(r=>r.d===x)||{}).u));store(PK,PEND);syncMsg('متزامن ✓ '+tnow(),true);syncUI('ok')}
   else{authFail(j);syncUI('wait')}}catch(e){syncMsg('ما فيه نت. محفوظ بالجهاز ويرتفع لحاله.',false);syncUI('wait')}
- busy=false;if(PEND.length)setTimeout(push,30000)}
+ busy=false;flushOthers();if(PEND.length)setTimeout(push,30000)}
 async function pull(){if(!GAS||!isMain())return;syncUI('run');
  try{const j=await gas('apiLifeGet',SYNC.pin,APP_KEY);if(!j||!j.ok){syncUI('wait');return authFail(j)}
   const ch=ingest(j.rows);if(ch&&window.__gen===GEN)onData();syncMsg('متزامن ✓ '+tnow(),true);syncUI('ok');if(PEND.length)push();flushOthers()}
@@ -1172,6 +1176,9 @@ async function flushOthers(){if(!GAS||!isMain()||flushing)return;flushing=true;
  for(const a of ['nafas','qirsh','mufakkira']){if(a===APP_ID)continue;const pk=a+'-pending',ik=a+'-items',P0=load(pk,[]);if(!P0.length)continue;
   const I=load(ik,{}),rows=P0.filter(k=>I[k]).map(k=>Object.assign({d:k,u:I[k].u,j:I[k].j},rowInfo(k,I[k].j)));
   try{const j=await gas('apiLifePost',{key:SYNC.pin,rows});if(j&&j.ok){const I2=load(ik,{});store(pk,load(pk,[]).filter(k=>!rows.some(r=>r.d===k&&(!I2[k]||I2[k].u<=r.u))))}}catch(e){break}}
+ try{const P1=load('fit-pending',[]);if(P1.length){const LG=load('fit-log',{}),ST=load('fit-set',{}),rows=P1.map(k=>k==='settings'?(ST.u?{d:'settings',u:ST.u,j:JSON.stringify(ST)}:null):LG[k]?{d:'d'+k,u:LG[k].u||Date.now(),j:JSON.stringify(LG[k]),w:LG[k].weight||''}:null).filter(Boolean);
+  if(rows.length){const j=await gas('apiPost',{key:SYNC.pin,rows});if(j&&j.ok){const LG2=load('fit-log',{}),ST2=load('fit-set',{}),done=rows.filter(r=>r.d==='settings'?(ST2.u||0)<=r.u:(LG2[r.d.slice(1)]||{}).u<=r.u).map(r=>r.d==='settings'?'settings':r.d.slice(1));
+   store('fit-pending',load('fit-pending',[]).filter(k=>!done.includes(k)));store('fit-recalc',[...new Set(load('fit-recalc',[]).concat(done.filter(k=>k!=='settings')))])}}}}catch(e){}
  syncUI('idle');flushing=false}
 function rowInfo(k,j){let v={};try{v=JSON.parse(j||'{}')}catch(e){}const r=k.slice(2).split(':')[0];
  if(!j)return {t:'محذوف'};

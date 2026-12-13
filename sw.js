@@ -1,5 +1,5 @@
 
-const CACHE = 'yaqatha-v7', FONTS = 'yaqatha-fonts-v1';
+const CACHE = 'yaqatha-v8', FONTS = 'yaqatha-fonts-v1';
 const FILES = ['./', 'index.html', 'luqma.html', 'qirsh.html', 'mufakkira.html', 'manifest.json', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable.png?v=2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -8,6 +8,7 @@ self.addEventListener('activate', e => {
 });
 const buildOf = t => (t.match(/name="build" content="(\d+)"/) || [])[1] || '';
 function sameBuild(a, b) { return Promise.all([a.text(), b.text()]).then(([x, y]) => buildOf(x) === buildOf(y)).catch(() => true); }
+const copyOf = res => res ? res.arrayBuffer().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })) : res;
 function refreshAll(c) { return Promise.all(['./', 'index.html', 'luqma.html', 'qirsh.html', 'mufakkira.html'].map(f => fetch(f, { cache: 'no-store' }).then(res => res.ok && c.put(new URL(f, self.registration.scope).href.split('?')[0], res)).catch(() => {}))); }
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
@@ -24,17 +25,18 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') {
     e.respondWith(caches.open(CACHE).then(async c => {
       const key = u.origin + u.pathname;
-      const net = fetch(r).then(async res => { if (res.ok) { const old = await c.match(key); await c.put(key, res.clone()); if (old) e.waitUntil(sameBuild(old, res.clone()).then(s => s || refreshAll(c))); } return res; });
-      const hit = await c.match(r, { ignoreSearch: true });
-      if (!hit) return net.catch(() => c.match('index.html'));
+      let done = false;
+      const net = fetch(r).then(async res => { if (res.ok) { const old = await c.match(key), b = res.clone(), cmp = res.clone(); const w = c.put(key, b).then(() => old && sameBuild(old, cmp).then(s => s || refreshAll(c))).catch(() => {}); if (!done) e.waitUntil(w); else await w; } return res; });
+      const hit = await copyOf(await c.match(r, { ignoreSearch: true }));
+      if (!hit) return net.catch(() => c.match('index.html').then(copyOf));
       e.waitUntil(net.catch(() => {}));
-      return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), 3000))]);
+      return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), 3000))]).then(x => { done = true; return x; });
     }));
     return;
   }
   e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: r.mode === 'navigate' }).then(hit => {
     const net = fetch(r).then(res => { if (res.ok) c.put(r.mode === 'navigate' ? u.origin + u.pathname : r, res.clone()); return res; });
-    if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+    if (hit) { e.waitUntil(net.catch(() => {})); return copyOf(hit); }
     return net.catch(() => c.match('index.html'));
   })));
 });

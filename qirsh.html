@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261214181212"><title>قِرش</title>
+<meta name="build" content="20261214192710"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -106,7 +106,7 @@ async function go(){T=key(new Date());Y=addDays(T,-1);if(!when()||localStorage.g
    if(due(Y)&&(lg[Y]==null||(j.x>1&&lg[Y]<j.x)))habs.push({id:r.d,h:j,k:Y,l:'أمس',was:lg[Y]})}
   if(r.d==='m:pray:'+T){prayRow=j}});
  if(day.mc){localStorage.setItem(NS+'mc-day',T);return}
- var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=!KID&&!(prayRow&&prayRow.f);
+ var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=false;
  var yFed=Object.keys(yday.meals||{}).some(function(k){return yday.meals[k]&&yday.meals[k].eaten})||(yday.extras||[]).length>0,needA=!KID&&yFed&&yday.full==null;
  if(!needS&&!needW&&!needZ&&!needH&&!needA&&!habs.length&&!needF)return;
  var av=function(arr){if(!arr.length)return null;var x=0,y=0;arr.forEach(function(v){x+=Math.cos(v/1440*2*Math.PI);y+=Math.sin(v/1440*2*Math.PI)});var t=Math.round(Math.atan2(y,x)/(2*Math.PI)*1440/15)*15;return ((t%1440)+1440)%1440};
@@ -970,7 +970,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214181212';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214192710';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

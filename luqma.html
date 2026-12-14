@@ -103,7 +103,7 @@ async function go(){T=key(new Date());Y=addDays(T,-1);if(!when()||localStorage.g
    if(due(Y)&&(lg[Y]==null||(j.x>1&&lg[Y]<j.x)))habs.push({id:r.d,h:j,k:Y,l:'أمس',was:lg[Y]})}
   if(r.d==='m:pray:'+T){prayRow=j}});
  if(day.mc){localStorage.setItem(NS+'mc-day',T);return}
- var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=!KID&&!(prayRow&&prayRow.f);
+ var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=false;
  var yFed=Object.keys(yday.meals||{}).some(function(k){return yday.meals[k]&&yday.meals[k].eaten})||(yday.extras||[]).length>0,needA=!KID&&yFed&&yday.full==null;
  if(!needS&&!needW&&!needZ&&!needH&&!needA&&!habs.length&&!needF)return;
  var av=function(arr){if(!arr.length)return null;var x=0,y=0;arr.forEach(function(v){x+=Math.cos(v/1440*2*Math.PI);y+=Math.sin(v/1440*2*Math.PI)});var t=Math.round(Math.atan2(y,x)/(2*Math.PI)*1440/15)*15;return ((t%1440)+1440)%1440};

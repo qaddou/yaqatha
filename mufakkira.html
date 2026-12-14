@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261214181212"><title>مُفكّرة</title>
+<meta name="build" content="20261214192710"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -106,7 +106,7 @@ async function go(){T=key(new Date());Y=addDays(T,-1);if(!when()||localStorage.g
    if(due(Y)&&(lg[Y]==null||(j.x>1&&lg[Y]<j.x)))habs.push({id:r.d,h:j,k:Y,l:'أمس',was:lg[Y]})}
   if(r.d==='m:pray:'+T){prayRow=j}});
  if(day.mc){localStorage.setItem(NS+'mc-day',T);return}
- var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=!KID&&!(prayRow&&prayRow.f);
+ var needS=!day.slp,needW=!day.weight&&isWD,needZ=!day.waist&&isWD&&zAgo>=13,needH=!(yday.wl&&yday.wl.length)&&!yday.water,needF=false;
  var yFed=Object.keys(yday.meals||{}).some(function(k){return yday.meals[k]&&yday.meals[k].eaten})||(yday.extras||[]).length>0,needA=!KID&&yFed&&yday.full==null;
  if(!needS&&!needW&&!needZ&&!needH&&!needA&&!habs.length&&!needF)return;
  var av=function(arr){if(!arr.length)return null;var x=0,y=0;arr.forEach(function(v){x+=Math.cos(v/1440*2*Math.PI);y+=Math.sin(v/1440*2*Math.PI)});var t=Math.round(Math.atan2(y,x)/(2*Math.PI)*1440/15)*15;return ((t%1440)+1440)%1440};
@@ -1099,7 +1099,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261214181212';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261214192710';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1481,6 +1481,11 @@ function prayers(k){if(PCACHE[k])return PCACHE[k];const [y,m,d]=k.split('-').map
  const adj=h=>Math.round((h+PTZ-PLNG/15)*60);const mg=adj(ang(.833,18/24))+1;
  return PCACHE[k]={f:adj(ang(18.5,5/24,1)),sr:adj(ang(.833,6/24,1)),d:adj(mid(.5))+1,a:adj(ang(asrA(13/24),13/24)),m:mg,i:mg+90}}
 const PR=[['f','الفجر',25],['d','الظهر',20],['a','العصر',20],['m','المغرب',10],['i','العشاء',20]];
+const PLBL=['ما سجلت','بالبيت','بالمسجد','بالعمل'];
+function prayInWork(D,pk){try{const P=prayers(D),d=new Date(D+'T12:00').getDay();return SCH().blocks.some(b=>b.work&&b.days.includes(d)&&b.from<=P[pk]&&b.to>=P[pk])}catch(e){return false}}
+function prayCycle(D,pk){const p=L.pray[D]=Object.assign({},L.pray[D]||{}),ord=prayInWork(D,pk)?[0,3,2,1]:[0,1,2,3],cur=+p[pk]||0;p[pk]=ord[(ord.indexOf(cur)+1)%4];return p}
+const prayToast=p=>PR.every(([x])=>p[x]===2)?'ما شاء الله، الخمس بالمسجد':PR.every(([x])=>p[x])?'ما شاء الله، صليت الخمس':'';
+function prayRow(D){const P=prayers(D),pd=L.pray[D]||{};return `<div class="mprs">${PR.map(([k,n])=>{const v=+pd[k]||0;return `<button type="button" class="mpr p${v}" data-pray="${k}" data-pd="${D}" aria-label="${n}: ${PLBL[v]}"><b>${n}</b><small>${v?PLBL[v]:fmt(P[k])}</small></button>`}).join('')}</div>`}
 const prayDone=k=>{const p=L.pray[k]||{};return PR.filter(([x])=>p[x]).length};
 const SCHED0={buf:10,mosque:true,sleep:{from:1410,to:270},blocks:[
  {id:'b1',name:'نومة بعد الفجر',ic:'moon',from:345,to:450,days:[0,1,2,3,4]},{id:'b2',name:'تجهيز وفطور',ic:'food',from:450,to:495,days:[0,1,2,3,4]},
@@ -1866,7 +1871,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.dsel){stop();DSEL=d.dsel;render();return}
  if(d.ask){stop();openAsk();return}
  if(d.askk){stop();showAns(d.askk);return}
- if(d.pray&&d.pd){stop();const p=L.pray[d.pd]=Object.assign({},L.pray[d.pd]||{});{const ord=prayInWork(d.pd,d.pray)?[0,3,2,1]:[0,1,2,3],cur=+p[d.pray]||0;p[d.pray]=ord[(ord.indexOf(cur)+1)%4]}save();render();if(PR.every(([x])=>p[x]===2))toast('ما شاء الله، الخمس بالمسجد');else if(prayDone(d.pd)===5)toast('ما شاء الله، صليت الخمس');return}
+ if(d.pray&&d.pd){stop();const p=prayCycle(d.pd,d.pray);save();render();const m=prayToast(p);if(m)toast(m);return}
  if(d.md){stop();const n=addDays(mDay(),+d.md);MD=n===TODAY()?null:n;render();return}
  if(d.tl){stop();TLV=true;render();window.scrollTo(0,0);return}
  if(d.mfull){stop();MFULL=!MFULL;render();return}
@@ -1917,8 +1922,6 @@ function mHeader(){const x=$('hx');if(!x)return;const k=mDay(),T=TODAY(),g=k===T
  x.innerHTML=dayBar(k,'md')+yqSum([
   {l:'المهام',v:dn,u:'/ '+(dn+left),p:dn+left?dn/(dn+left):0,s:k===T?(g?`وقتك الفاضي ${fmt(g.from)} – ${fmt(g.to)}`:'ما بقى لك وقت فاضي اليوم'):k<T?(dn?'خلصتها بهاليوم':'ما خلصت مهام بهاليوم'):(left?'مرتبة على وقتك الفاضي':'ما عليك شي')},
   {l:'العادات',v:hd.length,u:'/ '+hs.length,p:hs.length?hd.length/hs.length:0,s:!hs.length?'ما عندك عادات':hl.length?'باقي: '+hl.slice(0,2).join('، '):'خلصت عاداتك ✓'}])}
-const PLBL=['ما سجلت','بالبيت','بالمسجد','بالعمل'];
-function prayInWork(D,pk){try{const P=prayers(D),d=dow(D);return SCH().blocks.some(b=>b.work&&b.days.includes(d)&&b.from<=P[pk]&&b.to>=P[pk])}catch(e){return false}}
 const PCAT=[['sleep','نوم','#2E3A59'],['work','دوام','#7A2420'],['road','مشاوير','#C98A1B'],['life','أكل وراحة','#3F6B3A'],['sport','رياضة','#1F6F6B'],['pray','صلاة','#8A3B7A'],['other','ثاني','#6B7280'],['free','فاضي','']];
 const pcatOf=b=>b.k==='pray'?'pray':/نوم|نومة/.test(b.name)?'sleep':b.ic==='car'||/مشوار|طريق/.test(b.name)?'road':b.work||/دوام|عمل/.test(b.name)?'work':/كور|نادي|تمرين|رياض|مشي/.test(b.name)||b.ic==='gym'?'sport':/غدا|عشا|فطور|أكل|تجهيز|راحة|قيلول/.test(b.name)?'life':'other';
 let PLD=null;
@@ -1936,7 +1939,6 @@ function planViz(){const T=TODAY(),D=PLD||T,S=SCH(),st=S.sleep.to,segs=[],tot={}
  <div class="pvl">${PCAT.filter(([k])=>tot[k]).map(([k,n,c])=>`<div><i class="${k}" style="${c?'background:'+c:''}"></i><b>${n}</b><span>${hm(tot[k])}</span></div>`).join('')}</div></section>`}
 let MD=null,MFULL=false;const mDay=()=>MD||TODAY();
 function mToday(){const T=mDay(),past=T<TODAY(),P=prayers(T),pd=L.pray[T]||{},pl=past?{placed:[],un:[]}:dayPlan(T);
- const pr=PR.map(([k,n])=>{const v=+pd[k]||0;return `<button type="button" class="mpr p${v}" data-pray="${k}" data-pd="${T}" aria-label="${n}: ${PLBL[v]}"><b>${n}</b><small>${v?PLBL[v]:fmt(P[k])}</small></button>`}).join('');
  const seen=new Set(),rows=[];
  pl.placed.filter(p=>p.it.task).forEach(p=>{seen.add(p.it.task);rows.push([p.it.task,p.it.t,`${hm(p.to-p.from)} · مقترح ${fmt(p.from)}`])});
  pl.un.forEach(([id,t])=>{if(!seen.has(id)){seen.add(id);rows.push([id,t,'ما لقيت لها وقت اليوم'])}});
@@ -1945,7 +1947,7 @@ function mToday(){const T=mDay(),past=T<TODAY(),P=prayers(T),pd=L.pray[T]||{},pl
  const hs=Object.entries(L.habits).filter(([,h])=>habDueOn(h,T));
  const ck=(on,attr)=>`<button type="button" class="mck${on?' on':''}" ${attr} aria-label="${on?'رجّع':'تم'}">${ic(MI.check,16,3)}</button>`;
  const isT=T===TODAY(),full=!isT||MFULL;
- return `${isT?nowCard(T,pl):''}<section class="w mcard"><div class="mh"><h2>الصلاة</h2></div><div class="mprs">${pr}</div></section>
+ return `${isT?nowCard(T,pl):''}<section class="w mcard"><div class="mh"><h2>الصلاة</h2></div>${prayRow(T)}</section>
  ${past?'':`<section class="w mcard"><div class="mh"><h2>${isT?'يومك':'يوم '+dayName(T)}</h2><span class="mlinks"><button type="button" class="mlink" data-ask="1">اسأل</button>${isT?`<button type="button" class="mlink" data-mfull="1">${full?'من الحين بس':'اليوم كامل'}</button>`:''}</span></div><div class="mline">${tlRows(T,pl,!full)}</div></section>`}<section class="w mcard"><div class="mh"><h2>${past?'اللي خلصته':'مهام '+(T===TODAY()?'اليوم':dayName(T))}</h2><small>${rows.length?(left?'باقي '+left:'خلصتها كلها'):''}</small></div>
  ${rows.length?rows.map(([id,t,sub])=>`<div class="mtr${t.done?' done':''}">${ck(t.done,`data-done="${id}"`)}<button type="button" class="tx" data-more="${id}"><span>${esc(t.t)}</span><small>${esc(t.done?'خلصتها':sub)}</small></button>${t.done?'':`<button type="button" class="mlater" data-later="${id}">أجّل</button>`}</div>`).join(''):`<p class="empty">${past?'ما خلصت مهام هذا اليوم.':'ما عليك مهام.'}</p>`}</section>
  <section class="w mcard"><div class="mh"><h2>عاداتي</h2><small>${hs.length?hs.filter(([,h])=>habDone(h,T)).length+' من '+hs.length:''}</small></div>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261215010328"><title>يَقَظة</title>
+<meta name="build" content="20261215011834"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -263,6 +263,10 @@ html[data-mode="night"] #yqacs .sh{background:#141414;color:#F3ECE0}html[data-mo
 .yqstars{position:fixed;left:0;right:0;top:0;height:210px;pointer-events:none;z-index:2147480000}
 .yqstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF3D1;box-shadow:0 0 6px 1px rgba(255,236,190,.8);opacity:0;animation:yqtw 1.7s ease-in-out both}
 @keyframes yqtw{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}60%{opacity:.5}80%{opacity:.9}100%{opacity:0;transform:scale(.8)}}
+#pf2 .plog{padding:6px 2px 12px;gap:10px}#pf2 .plog label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6B6478}
+#pf2 .plog input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #E3D9C6;background:#fff;color:#1E1B2E}
+#pf2 .perr{margin:0;min-height:18px;font-size:13px;color:#A8322D}#pf2 .pout.pri{background:#D9A441;border-color:#D9A441;color:#1E1B2E;font-weight:800;padding:11px}
+html[data-mode="night"] #pf2 .plog input{background:#1E1E1E;border-color:#2A2A2A;color:#F3ECE0}
 </style>
 <script>(function(){
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
@@ -294,6 +298,10 @@ var PATS=[
  {n:'سدو ونجدي',f:'f2',frame:'<svg class="pfr" viewBox="0 0 64 64" aria-hidden="true"><path d="M2 62 V30 H12 L17 20 L22 30 H27 L32 12 L37 30 H42 L47 20 L52 30 H62 V62 Z" fill="#C99A6B"/></svg>',mark:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 V30 H16 L20 22 L24 30 H28 L32 18 L36 30 H40 L44 22 L48 30 H56 V54 Z" fill="#C99A6B"/><path d="M32 34 L40 42 L32 50 L24 42 Z" fill="#A8322D"/><path d="M32 39 L35 42 L32 45 L29 42 Z" fill="#D9A441"/></svg>',
   strip:function(){return pat('pfs2a',20,14,'<path d="M0 14 V6 H5 L10 0 L15 6 H20 V14 Z" fill="#C99A6B"/>')+pat('pfs2b',16,8,'<rect width="16" height="8" fill="#1F2540"/><path d="M0 8 L4 0 L8 8 Z" fill="#A8322D"/><path d="M8 8 L12 0 L16 8 Z" fill="#D9A441"/>')}}];
 function sadu(c1,c2){var s='<svg class="pst" viewBox="0 0 400 8" preserveAspectRatio="none" aria-hidden="true">';for(var i=0;i<40;i++)s+='<path d="M'+i*10+' 8 L'+(i*10+5)+' 0 L'+(i*10+10)+' 8 Z" fill="'+(i%2?c1:c2)+'"/>';return s+'</svg>'}
+var ME=null,MEL=false,MERR='',LGD={m:'',p:''};
+function meLoad(){if(MEL)return;MEL=true;api2('apiMe',[]).then(function(r){ME=r&&r.ok?r:{off:r&&r.error==='fn'};render()}).catch(function(){ME={net:1};render()})}
+function loginRow(){meLoad();var st=!ME?'لحظة…':ME.off?'بعد نشر كود قوقل الجديد':ME.net?'تحتاج نت':ME.email?ME.email:'ما ثبّته';var op=OPEN==='login';
+ return '<button type="button" class="prow" data-pf="login" aria-expanded="'+op+'"><span style="flex:1">الدخول بالإيميل</span><em dir="ltr">'+esc(st)+'</em><span>'+(op?'⌄':'‹')+'</span></button>'+(op&&ME&&!ME.off&&!ME.net?'<div class="pin3 plog"><p class="phint">عشان لو نسيت كلمة المرور يوصلك رابط على إيميلك. '+(PWU()?'':'رمزك الحالي يظل شغال.')+'</p><label>إيميلك<input id="plm" type="email" autocomplete="email" dir="ltr" value="'+esc(LGD.m)+'"></label><label>كلمة مرور جديدة<input id="plp" type="password" autocomplete="new-password" placeholder="6 حروف أو أكثر" value="'+esc(LGD.p)+'"></label><label>'+(PWU()?'كلمة مرورك الحالية':'رمزك الحالي')+'<input id="plc" type="password" autocomplete="current-password"></label><p class="perr" role="alert">'+esc(MERR)+'</p><button type="button" class="pout pri" data-pfl="save">حفظ</button></div>':'')}
 var OPEN=null,DEV=null,BIO=false,BIOC=false,PLK=false;
 function PWU(){return /^u_/.test(String((Q('fit-sync')||{}).acct||''))}
 function ago(t){if(!t)return '';var d=Math.floor((Date.now()-t)/864e5);return d<=0?'اليوم':d===1?'أمس':'قبل '+d+' يوم'}
@@ -389,7 +397,7 @@ function render(){if(ACC)return accR();var el=document.getElementById('pf2');if(
   +(p.goal===6?row('hx','سكر، اضطراب أكل، أو أدوية تأثر على الوزن؟',p.hx===false?'لا':p.hx===true?'إيه':'جاوب')+ed('hx',chips('hx',['لا','إيه'],p.hx===false?0:p.hx===true?1:-1)+'<small class="phint">'+(p.hx===true?'هالهدف ما يناسبك. نحسب «أنحف بسرعة»، وراجع مختص.':'النزول السريع يحتاج إن ما عندك هالحالات.')+'</small>'):'')+'</div>'}
  h+='<div class="pls"><small>التطبيق</small><div class="ppk"><span>نقشة بطاقتك</span><div>'+PATS.map(function(P,i){return '<button type="button" data-pv="pat|'+i+'" class="'+(pi===i?'on':'')+'" aria-label="'+P.n+'">'+P.mark+'</button>'}).join('')+'</div></div>'+row('mode','الوضع',night?'مسائي':'صباحي')+(k?'':row('city','مدينتك',(S.city||'الرياض')+' · لأوقات الصلاة')+ed('city',chips('city',CITY,CITY.indexOf(S.city||'الرياض'))))+(isAdmin()?'<button type="button" class="prow" data-pfa="mail"><span style="flex:1">إيميلات المتابعة</span><em>تنبيه يومي ومراجعة الأسبوع</em><span>‹</span></button>':'')+'</div>';
  if(!k)h+='<button type="button" class="pbtn" data-pfa="sync">مزامنة الحين</button>';
- h+='<div class="pls"><small>الأمان</small>'+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><span class="psw'+(BIO?' on':'')+'" aria-hidden="true"></span></button>':'<button type="button" class="prow" data-pfa="plock" role="switch" aria-checked="'+PLK+'"><span style="flex:1">اطلب '+(PWU()?'كلمة مروري':'رمزي')+' لما أفتح التطبيق على هالجهاز</span><span class="psw'+(PLK?' on':'')+'" aria-hidden="true"></span></button>')
+ h+='<div class="pls"><small>الأمان</small>'+loginRow()+(BIOC?'<button type="button" class="prow" data-pfa="bio" role="switch" aria-checked="'+BIO+'"><span>قفل بالبصمة</span><span class="psw'+(BIO?' on':'')+'" aria-hidden="true"></span></button>':'<button type="button" class="prow" data-pfa="plock" role="switch" aria-checked="'+PLK+'"><span style="flex:1">اطلب '+(PWU()?'كلمة مروري':'رمزي')+' لما أفتح التطبيق على هالجهاز</span><span class="psw'+(PLK?' on':'')+'" aria-hidden="true"></span></button>')
   +'<div class="pdv">'+(DEV==='ask'?'<div class="prow ro pvf"><span>أجهزتك</span><input id="pfvp" type="password" inputmode="numeric" autocomplete="off" placeholder="'+(PWU()?'كلمة مرورك':'رمزك')+'" aria-label="'+(PWU()?'كلمة مرورك':'رمزك')+'"><button type="button" class="pout" data-pfa="vp">عرض</button></div>'+(VMSG?'<p class="phint" style="color:#A8322D;padding:0 14px">'+esc(VMSG)+'</p>':''):DEV==='old'?'<div class="prow ro"><span>أجهزتك</span><em>تطلع بعد ما تنشر كود قوقل الجديد</em></div>':DEV==='off'?'<div class="prow ro"><span>أجهزتك</span><em>تحتاج نت</em></div>':DEV?DEV.map(function(d){return '<div class="prow ro"><span>'+esc(d.dev)+(d.me?' <b style="font-size:12px;color:#3F7A2A">· هذا الجهاز</b>':'')+'</span><em>'+ago(d.last)+'</em>'+(d.me?'':'<button type="button" class="pout" data-pfr="'+esc(d.id)+'">طلّعه</button>')+'</div>'}).join('')+(DEV.filter(function(d){return !d.me}).length>1?'<button type="button" class="prow" data-pfr="others"><span style="color:#A8322D">طلّع كل الأجهزة الثانية</span></button>':''):'<div class="prow ro"><span>أجهزتك</span><em>لحظة…</em></div>')+'</div></div>';
  h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
@@ -415,7 +423,7 @@ window.yqAcctOpen=function(o){o=o||{};var old=document.getElementById('yqacs');i
   if(a==='prof')window.pfOpen();else if(a==='accts')window.pfAccts();else if(a==='sync'&&o.sync)o.sync();else if(a==='out'&&o.out)o.out()});
  document.body.appendChild(w);setTimeout(function(){var f=w.querySelector('[data-yqa="prof"]');if(f)f.focus()},60)};
 window.pfAccts=function(){if(!isAdmin())return;window.pfOpen();accLoad('list');ACC.solo=true};
-window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;VP=null;VMSG='';ACC=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
+window.pfOpen=function(){if(document.getElementById('pf2'))return;OPEN=null;MEL=false;ME=null;MERR='';var el=document.createElement('div');el.id='pf2';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','ملفي');document.body.appendChild(el);document.documentElement.classList.add('pf2open');DEV=null;VP=null;VMSG='';ACC=null;render();loadDev();['sheet','kacct'].forEach(function(id){var s=document.getElementById(id);if(s){if(id==='kacct')s.remove();else s.classList.add('hidden')}})};
 function close(){var el=document.getElementById('pf2');if(el)el.remove();document.documentElement.classList.remove('pf2open')}
 document.addEventListener('click',function(e){var b=e.target.closest('#pf2 button');if(!b)return;var d=b.dataset;if(ACC&&accClick(d))return;
  if(d.pfa==='accts'){accLoad();return}
@@ -430,6 +438,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('#pf2 butto
   if(f2==='nm'){if(!v)return;S2.prof.nm=v;delete S2.prof.av}else if(f2==='av'){if(v)S2.prof.av=v.slice(0,2);else delete S2.prof.av}
   else{var n=+v.replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)});if(f2==='age'&&!(n>=3&&n<=110))return;if(f2==='h'&&!(n>=60&&n<=230))return;S2.prof[f2]=n}
   OPEN=null;save(S2);render();return}
+ if(d.pfl==='save'){var em=(document.getElementById('plm')||{}).value||'',pw=(document.getElementById('plp')||{}).value||'',cu=(document.getElementById('plc')||{}).value||'';var dg=function(s){return String(s).replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)})};LGD={m:em,p:pw};MERR='لحظة…';render();
+  api2('apiSetLogin',[dg(cu),em.trim(),dg(pw)]).then(function(r){if(r&&r.ok){LGD={m:'',p:''};ME.email=r.email.replace(/^(.{3}).*(@.*)$/,'$1•••$2');MERR='';OPEN=null;try{var L=JSON.parse(localStorage.getItem('yq-last')||'null')||{};L.i=r.email;L.n=L.n||((SETg().prof||{}).nm||'');localStorage.setItem('yq-last',JSON.stringify(L))}catch(e){}}else MERR={mail:'اكتب إيميل صحيح',pass:'كلمة المرور 6 حروف أو أكثر',verify:PWU()?'كلمة المرور الحالية غلط':'الرمز الحالي غلط',mtaken:'الإيميل مستخدم بحساب ثاني',locked:'مقفول ربع ساعة من كثر المحاولات'}[r&&r.error]||'ما قدرت أحفظ';render()}).catch(function(){MERR='تحتاج نت';render()});return}
  if(d.pfa==='plock'){PLK=!PLK;if(window.yqLockSet)yqLockSet(PLK);render();return}
  if(d.pfa==='bio'){var want=!BIO;yqBioSet(want).then(function(){BIO=want;render()}).catch(function(){alert('ما قدرت أشغّل البصمة. تأكد إن جوالك فيه بصمة أو قفل شاشة.')});return}
  if(d.pfr){if(!confirm(d.pfr==='others'?'تطلّع كل الأجهزة الثانية؟ بيحتاجون الرمز عشان يدخلون.':'تطلّع هالجهاز؟ بيحتاج الرمز عشان يدخل.'))return;yqRevoke(d.pfr,VP).then(function(r){if(r&&r.error){VP=null;VMSG='تأكد من رمزك مرة ثانية'}loadDev()});return}
@@ -492,6 +502,7 @@ var go=function(){gate();setTimeout(function(){window.yqTok()},1200)};if(documen
 #yqup form{display:flex;flex-direction:column;gap:10px;width:min(340px,100%)}#yqup label{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:13px;color:#CFC6DC}
 #yqup input{font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:0;background:#fff;color:#1E1B2E;direction:ltr;text-align:left}
 #yqup button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:14px 24px;cursor:pointer;background:#D9A441;color:#1E1B2E}
+#yqup .yqbio{flex-direction:row!important;align-items:center;gap:8px!important;font-size:14px!important;color:#fff!important}#yqup .yqbio input{width:20px;height:20px;padding:0}
 #yqup .alt{background:none;color:#CFC6DC;font-weight:600;font-size:14px;padding:8px;text-decoration:underline}#yqup .um{min-height:20px;color:#F2B8B0;font-size:13.5px}
 .yqupl{display:block;margin:14px auto 0;font:inherit;font-size:14px;background:none;border:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer}</style>
 <script>(function(){
@@ -503,20 +514,39 @@ window.yqWipe=function(){Object.keys(localStorage).forEach(function(k){if(k==='f
 function save(r){var prev=localStorage.getItem('yq-acct');if(prev?prev!==r.acct:(r.acct&&r.acct!=='main'&&r.acct!=='kid'))yqWipe();localStorage.setItem('yq-acct',r.acct);localStorage.setItem('fit-sync',JSON.stringify({url:'',pin:r.tok,who:r.who,acct:r.acct,admin:!!r.admin,apps:r.apps||[],name:r.name||''}))}
 function home(r){return r.who==='kid'||!(r.admin||(r.apps||[]).some(function(a){return a!=='luqma'}))?'luqma.html':'./'}
 function yqDig(s){return String(s||'').replace(/[٠-٩]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'.indexOf(x)}).replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)})}
-var ERR={pin:'اسم المستخدم أو كلمة المرور غلط',locked:'الدخول مقفول ربع ساعة من كثر المحاولات',off:'حسابك موقوف. كلّم صاحب التطبيق',inv:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد',user:'اسم المستخدم: حروف إنجليزي صغيرة أو أرقام، من 3 لـ 20',pass:'كلمة المرور 6 حروف أو أرقام على الأقل',taken:'اسم المستخدم مأخوذ، اختر غيره',same:'كلمتين المرور مو نفس الشي',net:'ما فيه اتصال، تأكد من النت',fn:'الحسابات تشتغل بعد ما يُنشر كود قوقل الجديد'};
+var ERR={pin:'اسم المستخدم أو كلمة المرور غلط',locked:'الدخول مقفول ربع ساعة من كثر المحاولات',off:'حسابك موقوف. كلّم صاحب التطبيق',inv:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد',user:'اسم المستخدم: حروف إنجليزي صغيرة أو أرقام، من 3 لـ 20',pass:'كلمة المرور 6 حروف أو أرقام على الأقل',taken:'اسم المستخدم مأخوذ، اختر غيره',mtaken:'الإيميل مستخدم بحساب ثاني',mail:'اكتب إيميل صحيح',rst:'الرابط انتهى (يشتغل 5 دقايق). اطلب رابط جديد',verify:'الرمز أو كلمة المرور الحالية غلط',same:'كلمتين المرور مو نفس الشي',net:'ما فيه اتصال، تأكد من النت',fn:'الحسابات تشتغل بعد ما يُنشر كود قوقل الجديد'};
 function err(r){return ERR[(r&&r.error)||'pin']||ERR.pin}
 function box(h){var o=document.getElementById('yqup');if(!o){o=document.createElement('div');o.id='yqup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.innerHTML=h;var i=o.querySelector('input');if(i)setTimeout(function(){i.focus()},50);return o}
 function closeBox(){var o=document.getElementById('yqup');if(o)o.remove()}
-window.yqUserLogin=function(){var o=box('<h2>ادخل</h2><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="current-password"></label><div class="um" role="alert"></div><button type="submit">دخول</button></form><button type="button" class="alt" data-yqx="1">رجوع</button>');
- o.querySelector('[data-yqx]').onclick=closeBox;
+function last(){return Q('yq-last')}
+function bioRow(){return '<label class="yqbio" hidden><input type="checkbox" id="yqbio"> افتح التطبيق ببصمتي على هالجهاز</label>'}
+function bioShow(o){if(window.yqBioCan)yqBioCan().then(function(ok){var r=o.querySelector('.yqbio');if(r&&ok)r.hidden=false}).catch(function(){})}
+function done(r,ident,o){save(r);try{localStorage.setItem('yq-last',JSON.stringify({n:r.name||'',i:ident||''}))}catch(e){}
+ var b=o&&o.querySelector('#yqbio');var go=function(){location.replace(home(r))};
+ if(b&&b.checked&&window.yqBioSet){yqBioSet(true).then(go).catch(function(){var x=box('<h2>البصمة</h2><p>اضغط عشان تفعّلها على هالجهاز</p><button type="button" data-yqb="1">فعّل البصمة</button><button type="button" class="alt" data-yqx="1">لاحقًا</button>');x.querySelector('[data-yqb]').onclick=function(){yqBioSet(true).then(go).catch(go)};x.querySelector('[data-yqx]').onclick=go})}else go()}
+window.yqUserLogin=function(mode){var L=mode==='other'?null:last(),o;
+ o=box('<h2>'+(L&&L.n?'أهلًا '+esc(L.n):'ادخل')+'</h2>'+(L&&L.i?'<p dir="ltr">'+esc(L.i.replace(/^(.{3}).*(@.*)$/,'$1•••$2'))+'</p>':'')
+  +'<form>'+(L&&L.i?'<input id="yqu" type="hidden" value="'+esc(L.i)+'">':'<label>الإيميل أو اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email"></label>')
+  +'<label>كلمة المرور<input id="yqp" type="password" autocomplete="current-password"></label>'+bioRow()+'<div class="um" role="alert"></div><button type="submit">دخول</button></form>'
+  +'<button type="button" class="alt" data-yqf="1">نسيت كلمة المرور؟</button>'+(L&&L.i?'<button type="button" class="alt" data-yqo="1">دخول بحساب ثاني</button>':'')+'<button type="button" class="alt" data-yqx="1">الدخول بالرمز</button>');
+ bioShow(o);
+ o.querySelector('[data-yqx]').onclick=closeBox;o.querySelector('[data-yqf]').onclick=function(){forgot(o.querySelector('#yqu').value.trim())};
+ var oo=o.querySelector('[data-yqo]');if(oo)oo.onclick=function(){yqUserLogin('other')};
  o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim(),p=yqDig(o.querySelector('#yqp').value);if(!u||!p)return;m.textContent='لحظة…';
-  api('apiLoginUser',[u,p,dev()]).then(function(r){if(r&&r.ok){save(r);location.replace(home(r))}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}};
+  api('apiLoginUser',[u,p,dev()]).then(function(r){if(r&&r.ok)done(r,u,o);else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}};
+function forgot(pre){var o=box('<h2>نرسل لك رابط</h2><p>اكتب إيميلك أو اسم المستخدم، ويوصلك رابط تحط فيه كلمة مرور جديدة.</p><form><label>الإيميل أو اسم المستخدم<input id="yqfm" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" value="'+esc(pre||'')+'"></label><div class="um" role="alert"></div><button type="submit">أرسل الرابط</button></form><button type="button" class="alt" data-yqx="1">رجوع</button>');
+ o.querySelector('[data-yqx]').onclick=function(){yqUserLogin()};
+ o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),v=o.querySelector('#yqfm').value.trim();if(!v)return;m.textContent='لحظة…';
+  api('apiForgot',[v]).then(function(r){if(r&&r.ok)box('<h2>شيّك إيميلك</h2><p>إذا الحساب له إيميل، بيوصلك رابط خلال دقيقة.<br>الرابط يشتغل 5 دقايق ومرة وحدة. شيّك البريد غير المهم لو ما لقيته.</p><button type="button" data-yqx="1">تمام</button>').querySelector('[data-yqx]').onclick=function(){yqUserLogin()};else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}}
+function reset(code){var o=box('<h2>كلمة مرور جديدة</h2><form><label>كلمة المرور<input id="yqp" type="password" autocomplete="new-password"></label><label>أعدها<input id="yqp2" type="password" autocomplete="new-password"></label>'+bioRow()+'<div class="um" role="alert"></div><button type="submit">حفظ وادخل</button></form>');bioShow(o);
+ o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),p=yqDig(o.querySelector('#yqp').value),p2=yqDig(o.querySelector('#yqp2').value);if(p!==p2){m.textContent=ERR.same;return}m.textContent='لحظة…';
+  api('apiReset',[code,p,dev()]).then(function(r){if(r&&r.ok){history.replaceState(null,'',location.pathname);var L=last()||{};done(r,L.i||'',o)}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}}
 function join(code){var o=box('<p>لحظة…</p>');api('apiJoinInfo',[code]).then(function(r){if(!r||!r.ok){box('<h2>الرابط ما يشتغل</h2><p>'+esc(err(r))+'</p><button type="button" data-yqx="1">تمام</button>').querySelector('[data-yqx]').onclick=function(){history.replaceState(null,'',location.pathname);closeBox()};return}
   o=box('<h2>أهلًا '+esc(r.name)+'</h2><p>'+(r.user?'اختر كلمة مرور جديدة لحسابك':'سوّ حسابك، وبعدها تدخل فيه من أي جهاز')+'</p><form><label>اسم المستخدم<input id="yqu" autocomplete="username" autocapitalize="none" spellcheck="false" value="'+esc(r.user||'')+'" placeholder="مثلاً: ahmed"></label><label>كلمة المرور<input id="yqp" type="password" autocomplete="new-password"></label><label>أعدها<input id="yqp2" type="password" autocomplete="new-password"></label><div class="um" role="alert"></div><button type="submit">سجّل وادخل</button></form><p style="font-size:12.5px">6 حروف أو أرقام على الأقل. ما أحد يقدر يشوف كلمة مرورك.</p>');
   o.querySelector('form').onsubmit=function(e){e.preventDefault();var m=o.querySelector('.um'),u=o.querySelector('#yqu').value.trim().toLowerCase(),p=yqDig(o.querySelector('#yqp').value),p2=yqDig(o.querySelector('#yqp2').value);
    if(p!==p2){m.textContent=ERR.same;return}m.textContent='لحظة…';
    api('apiJoin',[code,u,p,dev()]).then(function(r){if(r&&r.ok){save(r);location.replace(home(r))}else m.textContent=err(r)}).catch(function(){m.textContent=ERR.net})}}).catch(function(){box('<p>'+ERR.net+'</p>')})}
-function link(){var g=document.getElementById('pin-go');if(!g||document.getElementById('yqupl'))return;var b=document.createElement('button');b.type='button';b.id='yqupl';b.className='yqupl';b.textContent='عندك اسم مستخدم؟ ادخل فيه';b.onclick=function(){yqUserLogin()};var box2=g.closest('.box')||g.parentNode;box2.appendChild(b)}
+function link(){var g=document.getElementById('pin-go');if(!g||document.getElementById('yqupl'))return;var b=document.createElement('button');b.type='button';b.id='yqupl';b.className='yqupl';b.textContent='ادخل بالإيميل أو اسم المستخدم';b.onclick=function(){yqUserLogin()};var box2=g.closest('.box')||g.parentNode;box2.appendChild(b)}
 function gate(){var S=Q('fit-sync')||{};if(!S.pin||!S.apps||S.admin)return;var ok=function(a){return S.apps.indexOf(a)>=0};var css='';['qirsh','mufakkira','luqma'].forEach(function(a){if(!ok(a))css+='[data-go="'+a+'"]{display:none!important}'});
  var hasHome=S.who!=='kid'&&(ok('qirsh')||ok('mufakkira'));if(!hasHome)css+='nav.gnav [data-go=""]{display:none!important}';
  if(css){var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
@@ -528,7 +558,8 @@ function navFix(){var S=Q('fit-sync')||{};if(!S.pin||!S.apps||S.admin)return;var
  if(its.length%2){b=document.createElement('button');b.type='button';b.className='g';b.setAttribute('data-pfo','1');b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>ملفي</span>';nv.appendChild(b);its.push(b)}
  var h=its.length/2;its.forEach(function(e,i){e.style.order=i<h?i:i+1});if(add)add.style.order=h;nv.style.gridTemplateColumns='repeat('+(its.length+(add?1:0))+',minmax(0,1fr))'}
 document.addEventListener('click',function(e){if(e.target.closest('nav.gnav [data-pfo]')&&typeof window.pfOpen==='function')window.pfOpen()});
-function boot(){var m=/[#&]join=([A-Za-z0-9]{16})/.exec(location.hash||'');if(m)join(m[1].toUpperCase());link();navFix();setInterval(link,1500)}
+addEventListener('hashchange',function(){var rs=/[#&]reset=([a-f0-9]{40})/.exec(location.hash||'');if(rs)reset(rs[1])});
+function boot(){var m=/[#&]join=([A-Za-z0-9]{16})/.exec(location.hash||''),rs=/[#&]reset=([a-f0-9]{40})/.exec(location.hash||'');if(m)join(m[1].toUpperCase());else if(rs)reset(rs[1]);else if(last()&&document.getElementById('pin-go')&&!(Q('fit-sync')||{}).pin)yqUserLogin();link();navFix();setInterval(link,1500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();</script><script>(function(){
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
@@ -923,7 +954,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261215010328';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261215011834';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

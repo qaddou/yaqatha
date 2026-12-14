@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261214200108"><title>قِرش</title>
+<meta name="build" content="20261214211531"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -873,8 +873,14 @@ a.tileapp{text-decoration:none;color:inherit}
 .kbills>summary{list-style:none;cursor:pointer}.kbills>summary::-webkit-details-marker{display:none}.kbills>summary .kchev{transition:transform .2s;color:#fff}.kbills[open]>summary .kchev{transform:rotate(180deg)}
 .kbills[open]>summary{margin-bottom:6px}
 button.kstrip.knudge{width:100%;border:0;font:inherit;text-align:start;cursor:pointer;color:#fff}
-.kbak .kbk{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 2px;border-top:1px solid var(--line)}
-.kbak .kbk p{margin:0;font-size:12.5px;color:var(--muted)}
+.kbak .kbk{display:flex;flex-wrap:wrap;gap:8px;padding:4px 13px 14px}
+
+.kadds{display:flex;gap:8px;margin:10px 0 4px}
+.kadd{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.kadd.pri{flex:1;background:#D9A441;border-color:#D9A441;color:#1E1B2E}
+.kcatd .kcatbox{padding:0 13px 13px;display:flex;flex-direction:column}
+.kfill{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid #D9A441}.kfill .ktx{flex:1}
+.kfill .kgo{background:#D9A441;border-color:#D9A441;color:#1E1B2E;font-weight:700}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -1012,7 +1018,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214200108';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214211531';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1392,7 +1398,7 @@ function vSum(){const p=ym(QM),b=budget(p),k=TODAY(),dk=QD||k;
  const up=comDue(addDays(k,14));
  const today=Object.entries(L.tx).filter(([,x])=>x.date===dk&&x.type==='out'&&isPaid(x)&&!x.debt).sort((a,c)=>(c[1].t||0)-(a[1].t||0));const ts=today.reduce((a,[,x])=>a+x.h,0);
  const t=finTotals(),own=Object.keys(L.debt||{}).reduce((a,id)=>{const d=L.debt[id];if(d.arch)return a;const l=Math.max(0,debtLeft(id));return a+(d.dir==='in'?l:-l)},0);
- return `${askBox()}${hero}${kWins()}${billsNudge()}
+ return `${askBox()}${hero}${kWins()}${fillAsk()}${billsNudge()}
  ${up.length?kSt(T('القادم عليك','Coming up'),`<button type="button" data-qgob="bills">${T('كل الفواتير','All bills')} ${kic('back',14)}</button>`)+`<div class="kcard">${up.slice(0,4).map(([id,c])=>`<div class="krow"><span class="kico">${kic(kicOf(c.name,c.cat))}</span><button type="button" class="ktx qlink" data-qcom="${id}" style="background:none;border:0;text-align:start;font:inherit;color:inherit;padding:0"><b>${esc(c.name)}</b><small class="${c.due<k?'r':''}">${dueName(c.due)}${c.left>0?' · '+T('باقي ','left ')+c.left:''}</small></button><div class="kend">${c.vary?`<span class="kbadge">~${MN(c.h)}</span>`:kA(c.h)}<button type="button" class="kpay" data-qpay="${id}">${T('سجّل الدفع','Mark paid')}</button></div></div>`).join('')}</div>`:''}
  ${kSt(qdName(dk)+' · '+MN(ts)+' '+T('ر.س','SAR'),`<span style="display:flex"><button type="button" data-qd="-1" aria-label="${T('اليوم اللي قبل','Previous day')}"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>${dk<k?`<button type="button" data-qd="1" aria-label="${T('اليوم اللي بعد','Next day')}"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`:''}</span>`)}
  <div class="kcard">${today.length?today.map(([id,x])=>`<button type="button" class="krow" data-qedit="${id}"><span class="kico n">${kic(kicOf(x.desc,x.cat))}</span><span class="ktx"><b>${esc(x.desc||catName(x.cat))}</b><small>${esc(catName(x.cat))}${x.acc?' · '+adot(x.acc)+esc(accName(x.acc)):''}</small></span>${kA(x.h)}</button>`).join(''):`<div class="krow"><span class="ktx"><small>${T('ما صرفت شي','Nothing spent')}</small></span></div>`}</div>
@@ -1401,11 +1407,13 @@ function vSum(){const p=ym(QM),b=budget(p),k=TODAY(),dk=QD||k;
   <div class="kal"><span>${kic('bank',16)} ${T('البنك والمحافظ','Banks & wallets')}</span>${kA(t.bank)}</div>
   ${own?`<div class="kal"><span>${kic('users',16)} ${own>0?T('لك عند الناس','Owed to you'):T('عليك للناس','You owe')}</span>${kA(own)}</div>`:''}
   ${t.inv?`<div class="kal"><span>${kic('chart',16)} ${T('الاستثمار','Investments')}</span>${kA(t.inv)}</div>`:''}</section>`}
+function fillAsk(){const d=+TODAY().slice(8),pd=+(L.set.payday||0);if(!pd||d<pd||L.set.filled===ym()||L.set.fillLater===TODAY()||!pockets().length)return '';
+ return `<section class="kcard kfill"><span class="ktx"><b>${T('حوّلت للمحافظ؟','Moved money to wallets?')}</b><small>${MN(fillTotal())} ${T('ر.س لـ','SAR to')} ${pockets().length} ${T('محافظ','wallets')}</small></span><button type="button" class="kpay kgo" data-qfill="1">${T('حوّلت','Done')}</button><button type="button" class="kpay" data-qflater="1">${T('بعدين','Later')}</button></section>`}
 function billsDue(){const me=addDays(TODAY(),30);return Object.values(L.com||{}).filter(c=>!c.arch&&c.on!==false&&c.due&&c.due<=me).reduce((a,c)=>a+c.h,0)}
 function billsNudge(){const d=+TODAY().slice(8),pd=+(L.set.payday||1),on=(d>=pd&&d<pd+5)||d<=5;if(!on)return '';const tot=billsDue();if(!tot)return '';
  return `<button type="button" class="kstrip knudge" data-qgob="bills"><div><b>${T('طلّع فلوس الفواتير','Set aside for bills')}</b><small>${T('اللي عليك خلال شهر','due within a month')}</small></div>${kA(tot)}</button>`}
-let QBV='bills',QBO=false;
-document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('kbills'))QBO=e.target.open},true);
+let QBV='bills',QBO=false,QCO=false;
+document.addEventListener('toggle',e=>{const c=e.target.classList;if(!c)return;if(c.contains('kbills'))QBO=e.target.open;if(c.contains('kcatd'))QCO=e.target.open},true);
 function vBud(){if(QBV==='wallets')QBV='bills';const v=QBV;
  return `<div class="ksub" role="tablist">${[['bills',T('الفواتير','Bills')],['debts',T('الديون','Debts')]].map(([k,l])=>`<button type="button" role="tab" aria-selected="${v===k}" class="${v===k?'on':''}" data-qbv="${k}">${l}</button>`).join('')}</div>
  ${v==='bills'?vBills():vDebts()}`}
@@ -1424,18 +1432,18 @@ function vBills(){const coms=Object.entries(L.com||{}).filter(([,c])=>!c.arch).s
  const bc=byCat(ym()),lim=Object.entries(L.bud||{}).filter(([c,v])=>v>0&&L.cat[c]);
  const planned=txIn(ym(),'out',false).filter(([,x])=>!isPaid(x));
  const nn=G.reduce((a,g)=>a+g[1].length,0);
- return `<details class="kbills"${QBO?' open':''}><summary class="kstrip"><div><b>${T('عليك خلال شهر','Due within a month')}</b><small>${nn?nn+' '+T(nn>2&&nn<11?'فواتير وأقساط':'فاتورة وقسط','bills')+' · '+T('اضغط للتفاصيل','tap for details'):T('ما فيه فواتير','No bills')}</small></div>${kA(tot)}<span class="kchev">${kic('chev',16)}</span></summary>
+ return `<details class="kbills"${QBO?' open':''}><summary class="kstrip"><div><b>${T('عليك خلال شهر','Due within a month')}</b><small>${nn?(nn===1?T('فاتورة وحدة','1 bill'):nn===2?T('فاتورتين','2 bills'):nn+' '+T(nn<11?'فواتير':'فاتورة','bills'))+' · '+T('اضغط للتفاصيل','tap for details'):T('ما فيه فواتير','No bills')}</small></div>${kA(tot)}<span class="kchev">${kic('chev',16)}</span></summary>
  ${G.map(([t,l])=>kSt(t)+`<div class="kcard">${l.map(comLine).join('')}</div>`).join('')}</details>
+ <div class="kadds"><button type="button" class="kadd pri" data-qopen="com">${kic('plus',16)} ${T('فاتورة أو قسط','Bill')}</button>${lim.length?'':`<button type="button" class="kadd" data-qopen="bud">${kic('target',16)} ${T('حد شهري','Limit')}</button>`}</div>
  ${planned.length?kSt(T('مخطط ما اندفع','Planned'))+`<div class="kcard">${planned.map(([id,x])=>`<div class="krow"><span class="kico n">${kic(kicOf(x.desc,x.cat))}</span><button type="button" class="ktx qlink" data-qedit="${id}" style="background:none;border:0;text-align:start;font:inherit;color:inherit;padding:0"><b>${esc(x.desc||catName(x.cat))}</b><small>${dshort(x.date)}</small></button><div class="kend">${kA(x.h)}<button type="button" class="kpay" data-qmark="${id}">${T('سجّل الدفع','Mark paid')}</button></div></div>`).join('')}</div>`:''}
  ${off.length?`<details class="kcard"><summary><span class="ktx"><b>${T('خلصت أو متوقفة','Finished or paused')}</b></span><span class="muted">${off.length}</span><span class="kchev">${kic('chev',16)}</span></summary>${off.map(comLine).join('')}</details>`:''}
- <button type="button" class="kwide out" data-qopen="com">${kic('plus',18)} ${T('إضافة فاتورة أو قسط','Add a bill')}</button>
- ${lim.length?kSt(T('حدود التصنيفات','Category limits'),`<button type="button" data-qopen="bud">${T('تعديل','Edit')}</button>`)+`<div class="kcard">${lim.map(([c,v])=>{const s=bc[c]||0,pc=s/v*100;return `<div class="kplan"><div class="kph"><span class="kico">${kic(kicOf('',c))}</span><span class="ktx"><b>${esc(catName(c))}</b><small>${MN(s)} ${T('من','of')} ${MN(v)}</small></span>${pc>=100?`<span class="kbadge warn">${T('تجاوزت','Over')}</span>`:''}</div><div class="kprog${pc>=80?' gold':''}"><i style="width:${Math.min(100,pc)}%"></i></div></div>`}).join('')}</div>`:`<button type="button" class="kwide out" data-qopen="bud">${kic('target',18)} ${T('حد شهري لتصنيف','Category limit')}</button>`}`}
+ ${lim.length?kSt(T('حدود التصنيفات','Category limits'),`<button type="button" data-qopen="bud">${T('تعديل','Edit')}</button>`)+`<div class="kcard">${lim.map(([c,v])=>{const s=bc[c]||0,pc=s/v*100;return `<div class="kplan"><div class="kph"><span class="kico">${kic(kicOf('',c))}</span><span class="ktx"><b>${esc(catName(c))}</b><small>${MN(s)} ${T('من','of')} ${MN(v)}</small></span>${pc>=100?`<span class="kbadge warn">${T('تجاوزت','Over')}</span>`:''}</div><div class="kprog${pc>=80?' gold':''}"><i style="width:${Math.min(100,pc)}%"></i></div></div>`}).join('')}</div>`:''}`}
 function vWallets(){const ps=pockets(),done=L.set.filled===ym(),tot=fillTotal(),pd=L.set.payday;
  const goals=ps.filter(([,a])=>a.goal>0),spend=ps.filter(([,a])=>!(a.goal>0));
  const monthsTo=d=>{if(!d)return 0;const [y,m]=d.split('-').map(Number),[y0,m0]=ym().split('-').map(Number);return Math.max(1,(y-y0)*12+(m-m0))};
  const allBal=ps.reduce((a,[id])=>a+accBal(id),0);
  if(!ps.length)return '';
- return `${kSt(T('المحافظ','Wallets'))}<section class="kcard" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b style="font-size:14.5px">${T('كل شهر','Every month')} ${MN(tot)} ${T('ر.س','SAR')}</b><small class="muted" style="display:block">${done?T('تعبّت هالشهر ✓','Filled this month ✓'):pd?T('تتعبى تلقائي يوم','Filled automatically on day')+' '+pd:T('حط يوم الراتب عشان تتعبى تلقائي','Set payday to fill automatically')}</small></span>${!done?`<button type="button" class="kpay soft" data-qfill="1">${T('عبّها الحين','Fill now')}</button>`:''}</section>
+ return `${kSt(T('المحافظ','Wallets'))}<section class="kcard" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b style="font-size:14.5px">${T('كل شهر','Every month')} ${MN(tot)} ${T('ر.س','SAR')}</b><small class="muted" style="display:block">${done?T('تعبّت هالشهر ✓','Filled this month ✓'):pd?T('يسألك يوم','Asks you on day')+' '+pd:''}</small></span>${!done?`<button type="button" class="kpay soft" data-qfill="1">${T('عبّها الحين','Fill now')}</button>`:''}</section>
  ${goals.length?kSt(T('محافظ التجميع','Saving goals'))+goals.map(([id,a])=>{const b=accBal(id),pc=Math.min(100,Math.max(0,b/a.goal*100)),m=monthsTo(a.gdate),need=a.gdate?Math.max(0,Math.ceil((a.goal-b)/m/100)*100):a.fill;
   return `<section class="kgoal"><div class="kgt"><div><b style="font-size:17px">${esc(a.name)}</b><small class="muted" style="display:block">${a.gdate?kic('target',13)+' '+dshort(a.gdate):T('بدون موعد','No date')}</small></div><span class="kbadge good">${Math.round(pc)}%</span></div>
    <div class="kga"><span class="kn">${MN(b)}</span><small>${T('من','of')} ${MN(a.goal)}</small></div><div class="kprog"><i style="width:${pc}%"></i></div>
@@ -1565,23 +1573,19 @@ function vTx(){const m=QF.m||ym();const q=qn(QF.q);
   <div class="load"><span>${T('مصروف','Spent')}: <b class="r">${M(out)}</b></span><span>${T('دخل','Income')}: <b class="g">${M(inc)}</b></span><span>${arr.length} ${T('حركة','items')}</span></div>
   ${txList(arr)||`<div class="empty">${T('ما فيه حركات بهالفلتر.','Nothing matches.')}</div>`}`)}
  ${W('📊 '+T('مقارنة الأشهر','Month by month'),`<table class="qtab"><tr><th>${T('الشهر','Month')}</th><th>${T('دخل','Income')}</th><th>${T('مصروف','Spent')}</th><th>${T('الفرق','Net')}</th></tr>${[-5,-4,-3,-2,-1,0].map(o=>ym(o)).map(k=>{const i=monthSum(k,'in'),o=monthSum(k,'out');return `<tr><td>${ymName(k)}</td><td>${MN(i)}</td><td>${MN(o)}</td><td class="${i-o>=0?'g':'r'}">${MN(i-o)}</td></tr>`}).join('')}</table>`)}`}
-addEventListener('yq-pulled',()=>{try{const d=+TODAY().slice(8),pd=+(L.set.payday||0);if(pd&&d>=pd&&L.set.filled!==ym()&&L.set.defAcc&&L.acc[L.set.defAcc]&&pockets().some(([id])=>id!==L.set.defAcc))fillWallets(true)}catch(e){}});
-function fillWallets(auto){const src=L.set.defAcc;if(!src||!L.acc[src]){toast(T('اختر حسابك الافتراضي (اللي ينزل فيه الراتب) من المزيد','Set your default account first'));return}
+function fillWallets(){const src=L.set.defAcc;if(!src||!L.acc[src]){toast(T('اختر حسابك الافتراضي (اللي ينزل فيه الراتب) من المزيد','Set your default account first'));return}
  const m=ym();let n=0;for(const [id,a] of pockets()){if(id===src)continue;L.tx[uid()]={type:'tr',h:a.fill,acc:src,to:id,date:TODAY(),desc:T('تعبئة المحافظ','Wallet fill'),fillm:m,t:Date.now()+n};n++}
- L.set.filled=m;save();render();toast(auto?T(`تعبّت المحافظ تلقائي (${n}) ✓`,`${n} wallets filled automatically ✓`):T(`تعبّت ${n} محافظ ✓`,`${n} wallets filled ✓`))}
+ L.set.filled=m;save();render();toast(T(`تعبّت ${n} محافظ ✓`,`${n} wallets filled ✓`))}
 function vMore(){const acc=Object.entries(L.acc).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0));const tabs=(L.set.tabs||QTABS.map(t=>t[0]));
  const catRows=kind=>`<div class="kcats">${Object.entries(L.cat).filter(([,c])=>c.kind===kind&&!c.parent).sort((a,b)=>(a[1].ord||0)-(b[1].ord||0)).map(([id,c])=>`<button type="button" class="${c.arch?'off':''}" data-qcat="${id}">${kic(kicOf(c.name),15)}${esc(catName(id))}</button>`).join('')}<button type="button" class="add" data-qopen="cat:${kind}">${kic('plus',14)} ${T('تصنيف','Category')}</button></div>`;
  return `${vAccounts()}
  ${vWallets()}
- ${kSt(T('التصنيفات','Categories'))}<section class="kcard kcatbox"><small class="muted">${T('المصاريف','Expenses')}</small>${catRows('out')}<small class="muted" style="margin-top:10px">${T('الدخل','Income')}</small>${catRows('in')}</section>
+ <details class="kcard kcatd"${QCO?' open':''}><summary><span class="ktx"><b>${T('التصنيفات','Categories')}</b></span><span class="muted">${Object.values(L.cat).filter(c=>!c.parent&&!c.arch).length}</span><span class="kchev">${kic('chev',16)}</span></summary><div class="kcatbox"><small class="muted">${T('المصاريف','Expenses')}</small>${catRows('out')}<small class="muted" style="margin-top:10px">${T('الدخل','Income')}</small>${catRows('in')}</div></details>
  ${W('⚙️ '+T('الإعدادات','Settings'),`<div class="li"><div class="t"><b>${T('الراتب الشهري','Monthly salary')}</b><span>${L.set.salary?M(L.set.salary):'—'} · ${T('ينزل يوم','payday')} ${L.set.payday||'—'}</span></div><button type="button" class="sbtn" data-qopen="set">${T('تعديل','Edit')}</button></div><div class="li"><div class="t"><b>${T('التوزيعات من الدخل الشهري','Dividends as monthly income')}</b><span>${divOn()?T('تنحسب','Counted'):T('ما تنحسب','Not counted')}</span></div><button type="button" class="sbtn" data-qdivon="1">${divOn()?T('أوقفها','Turn off'):T('شغّلها','Turn on')}</button></div>
   <div class="li"><div class="t"><b>${T('اللغة','Language')}</b></div>${chipRow('lang',[['ar','عربي'],['en','English']],LANG())}</div>
   <div class="li"><div class="t"><b>${T('الأقسام وترتيبها','Sections & order')}</b><span>${T('أخفِ اللي ما تحتاجه، ورتّب الباقي','Hide what you do not need, reorder the rest')}</span></div></div>
   ${tabs.map((k,i)=>{const t=QTABS.find(x=>x[0]===k);if(!t)return '';const fixed=k==='sum'||k==='more';return `<div class="li"><div class="t"><b>${t[1]} ${T(t[2],t[3])}</b></div><button type="button" class="sbtn" data-qtup="${i}" ${i?'':'disabled'}>▲</button><button type="button" class="sbtn" data-qtdn="${i}" ${i<tabs.length-1?'':'disabled'}>▼</button>${fixed?'':`<button type="button" class="sbtn${vis(k)?' ok':''}" data-qtoff="${k}">${vis(k)?T('ظاهر','Shown'):T('مخفي','Hidden')}</button>`}</div>`}).join('')}`)}
- <details class="kcard kbak"><summary><span class="ktx"><b>${T('نسخة احتياطية','Backup')}</b><small>${T('بياناتك محفوظة بحسابك، وهذي لو تبي نسخة عندك','Your data is saved in your account; this is an extra copy')}</small></span><span class="kchev">${kic('chev',16)}</span></summary>
-  <div class="kbk"><button type="button" class="sbtn" data-qexp="json">${T('حفظ نسخة كاملة','Save full copy')}</button><p>${T('ملف فيه كل بيانات قِرش. احفظه عندك احتياط، وترجّعه بـ«استرجاع نسخة» لو احتجت.','One file with all your قِرش data. Keep it as a spare and bring it back with Restore.')}</p></div>
-  <div class="kbk"><button type="button" class="sbtn" data-qexp="csv">${T('تصدير الحركات للإكسل','Export to Excel')}</button><p>${T('جدول بكل مصاريفك ودخلك، تفتحه بالإكسل لو تبي تحلل أو ترسله لأحد.','A table of all your spending and income to open in Excel.')}</p></div>
-  <div class="kbk"><label class="sbtn">${T('استرجاع نسخة','Restore a copy')}<input type="file" id="qimp" accept=".json,application/json" hidden></label><p>${T('ترجّع ملف النسخة الكاملة. يضيف ويحدّث، وما يحذف شي موجود.','Brings back a full copy. Adds and updates, never deletes.')}</p></div></details>`}
+ <details class="kcard kbak"><summary><span class="ktx"><b>${T('نسخة احتياطية','Backup')}</b></span><span class="kchev">${kic('chev',16)}</span></summary><div class="kbk"><button type="button" class="sbtn" data-qexp="json">${T('حفظ نسخة','Save a copy')}</button><button type="button" class="sbtn" data-qexp="csv">${T('ملف إكسل','Excel file')}</button><label class="sbtn">${T('استرجاع نسخة','Restore')}<input type="file" id="qimp" accept=".json,application/json" hidden></label></div></details>`}
 function mopen(kind,id,pre){MF={kind,id,pre:pre||{}};const s=$('sbox');const today=TODAY();let h='';
  if(kind==='out'||kind==='in'){const x=pre&&pre.__x?pre.__x:id?L.tx[id]:Object.assign({type:kind,h:0,cat:'',acc:L.set.defAcc&&L.acc[L.set.defAcc]&&!L.acc[L.set.defAcc].arch?L.set.defAcc:'',date:today,desc:'',note:'',paid:true},pre||{});MF.x=JSON.parse(JSON.stringify(x));delete MF.x.__x;kind=MF.x.type;MF.kind=kind;
   const top=catOpts(kind),cur=MF.x.cat,par=L.cat[cur]&&L.cat[cur].parent?L.cat[cur].parent:cur;const subs=par?catOpts(kind,par):[];
@@ -1766,6 +1770,7 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
   return}
  if(d.qopen){const [k,kind,par]=d.qopen.split(':');mopen(k,null,kind?{kind,par}:{});return}
  if(d.qbv){QBV=d.qbv;render();return}
+ if(d.qflater){L.set.fillLater=TODAY();save();render();return}
  if(d.qgoinv){IVT='div';location.hash='inv';return}
  if(d.qgob){QBV=d.qgob;location.hash='bud';return}
  if(d.qix){invSheet(d.qix);return}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261214211531"><title>قِرش</title>
+<meta name="build" content="20261215005600"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -257,6 +257,12 @@ html[data-mode="night"] #pf2 .pbtn{background:#1E1E1E;color:#EEE}
 html[data-mode="night"] #yqacs .sh{background:#141414;color:#F3ECE0}html[data-mode="night"] #yqacs .ls,html[data-mode="night"] #yqacs .x{background:#1E1E1E}html[data-mode="night"] #yqacs .ls i{background:#262626;color:#F3ECE0}html[data-mode="night"] #yqacs .ls button{border-color:#2A2A2A}
 @keyframes yqacsf{from{background:rgba(20,16,30,0)}}@keyframes yqacsu{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#yqacs,#yqacs .sh{animation:none}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:yqcirc .65s cubic-bezier(.45,0,.2,1)}
+@keyframes yqcirc{from{clip-path:circle(0 at var(--vx,90%) var(--vy,32px))}to{clip-path:circle(160vmax at var(--vx,90%) var(--vy,32px))}}
+.yqstars{position:fixed;left:0;right:0;top:0;height:210px;pointer-events:none;z-index:2147480000}
+.yqstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF3D1;box-shadow:0 0 6px 1px rgba(255,236,190,.8);opacity:0;animation:yqtw 1.7s ease-in-out both}
+@keyframes yqtw{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.15)}60%{opacity:.5}80%{opacity:.9}100%{opacity:0;transform:scale(.8)}}
 </style>
 <script>(function(){
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
@@ -388,6 +394,12 @@ function render(){if(ACC)return accR();var el=document.getElementById('pf2');if(
  h+='<button type="button" class="pbtn out" data-pfa="out">تسجيل الخروج</button></div></div>';
  el.innerHTML=h;var fi=el.querySelector('.pedt input');if(fi){fi.focus();fi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=el.querySelector('[data-pok]');if(b)b.click()}})}}
 window.pfIsAdmin=isAdmin;
+window.yqModeFx=function(apply,toNight,el){var r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,x=r?r.left+r.width/2:innerWidth-40,y=r?r.top+r.height/2:32;
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!document.startViewTransition||still){apply();return}
+ var d=document.documentElement;d.style.setProperty('--vx',x+'px');d.style.setProperty('--vy',y+'px');
+ var tr;try{tr=document.startViewTransition(apply)}catch(e){apply();return}
+ if(toNight)tr.ready.then(function(){var o=document.createElement('div');o.className='yqstars';o.setAttribute('aria-hidden','true');var P=[[8,14],[18,44],[30,20],[44,60],[56,28],[66,52],[78,16],[88,40],[24,70],[72,78],[50,8],[94,70],[12,82],[38,88]];
+  o.innerHTML=P.map(function(p,i){return '<i style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(250+i*55)+'ms"></i>'}).join('');document.body.appendChild(o);setTimeout(function(){o.remove()},2600)}).catch(function(){})};
 function acIc(d){return '<i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg></i>'}
 window.yqAcctOpen=function(o){o=o||{};var old=document.getElementById('yqacs');if(old)old.remove();var s=SY(),P=Q('fit-set')||{},nm=((P.prof||{}).nm||s.name||'').trim(),ad=isAdmin();
  var role=ad?'المالك':s.who==='kid'?'حساب طفل':'مستخدم';
@@ -409,7 +421,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('#pf2 butto
  if(d.pfa==='accts'){accLoad();return}
  if(d.pfa==='mail'){accLoad('mail');return}e.stopPropagation();
  if(d.pfx){close();return}
- if(d.pf){if(d.pf==='mode'){var m=document.documentElement.dataset.mode==='night'?'day':'night';if(typeof setMode==='function')setMode(m);else{document.documentElement.dataset.mode=m;localStorage.setItem('fit-mode',JSON.stringify(m))}render();return}OPEN=OPEN===d.pf?null:d.pf;render();return}
+ if(d.pf){if(d.pf==='mode'){var m=document.documentElement.dataset.mode==='night'?'day':'night';if(typeof setMode==='function'){if(window.yqModeFx)yqModeFx(function(){setMode(m);render()},m==='night',e&&e.target&&e.target.closest&&e.target.closest('[data-pf]'));else setMode(m)}else{document.documentElement.dataset.mode=m;localStorage.setItem('fit-mode',JSON.stringify(m))}render();return}OPEN=OPEN===d.pf?null:d.pf;render();return}
  if(d.pv){var a=d.pv.split('|'),f=a[0],i=+a[1],S=SETg();S.prof=S.prof||{};
   if(f==='sex')S.prof.sex=i?'f':'m';else if(f==='act')S.prof.act=i;else if(f==='goal'){if(S.prof.goal!==i)delete S.prof.adj;S.prof.goal=i}else if(f==='hx')S.prof.hx=i===1;else if(f==='city')S.city=CITY[i];else if(f==='av')delete S.prof.av;else if(f==='pat')S.prof.pat=i;
   OPEN=null;save(S);render();return}
@@ -881,6 +893,20 @@ button.kstrip.knudge{width:100%;border:0;font:inherit;text-align:start;cursor:po
 .kcatd .kcatbox{padding:0 13px 13px;display:flex;flex-direction:column}
 .kfill{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid #D9A441}.kfill .ktx{flex:1}
 .kfill .kgo{background:#D9A441;border-color:#D9A441;color:#1E1B2E;font-weight:700}
+
+.ksh-hero{text-align:center;padding:2px 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ksh-hero>small{color:var(--muted);font-size:13px}.ksh-hero>b{font-size:32px;font-weight:800;letter-spacing:-.5px}
+.kpl{display:inline-flex;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px}.kpl.g{background:rgba(63,107,42,.12);color:var(--ko)}.kpl.r{background:rgba(168,50,45,.1);color:var(--kr)}
+.ksh-sub{font-size:12.5px;color:var(--muted)}
+#sbox .qprice[hidden]{display:none}
+.ksh-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ksh-c{background:var(--soft);border:0;border-radius:16px;padding:12px 14px;text-align:start;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.ksh-c small{color:var(--muted);font-size:12.5px}.ksh-c i{font-style:normal}.ksh-c b{font-size:20px;font-weight:800}.ksh-c em{font-style:normal;font-size:12px;font-weight:700}
+.ksh-c em.g{color:var(--ko)}.ksh-c em.r{color:var(--kr)}
+.ksh-box{background:var(--soft);border-radius:16px;padding:2px 14px;margin:8px 0 12px}
+.ksh-box>div{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}.ksh-box>div:first-child{border-top:0}
+.ksh-box span{color:var(--muted)}.ksh-box b{font-size:16px}
+#sbox .qprice{margin:8px 0}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -1018,7 +1044,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261214211531';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261215005600';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1536,13 +1562,17 @@ function invSheet(id){const v=L.inv[id],h=holding(id);MF={kind:'ix',id,pre:{}};
  const pk=iperGet(),then=iperThen(pk),r=h.qty?invRow(id,then):null,pv=portfolio().value;
  const mv=!h.qty?'':`<div class="kisum">${iperChips(pk)}${r&&!r.miss?`${invChart(then,id)}<div class="kmove ${r.diff>=0?'up':'dn'} lt"><b class="kn">${sgn(r.diff)}</b><span class="kn">${pct(r.pct)}</span><small>${perName(pk)}</small></div>
   <div class="kcmp"><div><small>${T('السعر','Price')}</small><span><span class="kn">${(+r.p0).toFixed(2)}</span> ← <b class="kn">${(+r.p1).toFixed(2)}</b></span></div><div><small>${T('قيمة اللي معك','Your value')}</small><span><span class="kn">${MN(r.v0)}</span> ← <b class="kn">${MN(r.v1)}</b></span></div><div><small>${T('أثره على محفظتك','Effect on portfolio')}</small><span><b class="kn ${r.diff>=0?'g':'r'}">${sgn(r.diff)}</b> <small class="muted">${pv?pct(r.diff/(pv-r.diff)*100):''}</small></span></div></div>`:`<p class="note">${T('ما فيه سعر قديم لهالفترة','No older price for this period')}</p>`}</div>`;
- $('sbox').innerHTML=`<h3>${esc(invShort(v.name)||v.name)}</h3>${mv}
- <div class="kgrid" style="border:0;padding:0;margin-bottom:12px"><div><small>${T('القيمة','Value')}</small><span class="kn">${MN(h.value)}</span></div><div><small>${T('ربحك مع التوزيعات','P/L incl. dividends')}</small><span class="kn ${h.total>=0?'g':'r'}">${MN(h.total)}</span><small style="display:block;margin-top:2px">${T('بدون التوزيعات','Without dividends')} <b class="kn ${h.total-h.div>=0?'g':'r'}">${MN(h.total-h.div)}</b></small></div><div><small>${T('السعر الحين','Price')}</small><span class="kn">${h.price??'—'}</span></div><button type="button" data-qiop="${id}:adj" style="all:unset;cursor:pointer;display:block"><small>${T('متوسط شرائك','Avg cost')} ✏️</small><span class="kn">${h.avg.toFixed(2)}</span></button><div><small>${T('الكمية','Shares')}</small><span class="kn">${+h.qty.toFixed(4)}</span></div><div><small>${T('توزيعات','Dividends')}</small><span class="kn g">${MN(h.div)}</span></div></div>
+ const cost=Math.round(h.avg*h.qty*100),pd=h.avg&&h.price!=null?(h.price/h.avg-1)*100:null;
+ $('sbox').innerHTML=`<h3>${esc(invShort(v.name)||v.name)}${v.sym?` <small class="muted" style="font-weight:500;font-size:13px">${esc(v.sym)}</small>`:''}</h3>
+ <div class="ksh-hero"><small>${T('القيمة الحين','Value now')}</small><b class="kn">${MN(h.value)}</b>${h.qty?`<span class="kpl ${h.total>=0?'g':'r'}">${h.total>=0?'▲':'▼'} ${MN(Math.abs(h.total))} ${h.total>=0?T('ربحك','gain'):T('خسارتك','loss')}${cost?' · '+pct(h.total/cost*100).replace(/^[+−-]/,''):''}</span><small class="ksh-sub">${T('يشمل التوزيعات · بدونها','Incl. dividends · without')} <b class="kn ${h.total-h.div>=0?'g':'r'}">${MN(h.total-h.div)}</b></small>`:''}</div>
+ <div class="ksh-two"><button type="button" class="ksh-c" data-qpx="${id}"><small>${T('السعر الحين','Price now')} <i class="muted">✎</i></small><b class="kn">${h.price??'—'}</b>${pd!=null?`<em class="${pd>=0?'g':'r'}">${pd>=0?'+':'−'}${Math.abs(pd).toFixed(1)}% ${T('من متوسطك','vs your avg')}</em>`:''}</button><button type="button" class="ksh-c" data-qiop="${id}:adj"><small>${T('متوسط شرائك','Your avg')} <i class="muted">✎</i></small><b class="kn">${h.avg?h.avg.toFixed(2):'—'}</b></button></div>
+ <div class="qprice" id="qpx-${id}" hidden><input id="qp-${id}" inputmode="decimal" placeholder="${T('السعر الجديد','New price')}"><button type="button" class="sbtn ok" data-qprice="${id}">${T('حفظ','Save')}</button></div>
+ <div class="ksh-box"><div><span>${T('إجمالي الشراء','Total cost')}</span><b class="kn">${MN(cost)}</b></div><div><span>${T('الكمية','Shares')}</span><b class="kn">${+h.qty.toFixed(4)}</b></div><div><span>${T('التوزيعات','Dividends')}</span><b class="kn g">${MN(h.div)}</b></div></div>
  <div class="kgrid2" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
   <button type="button" class="kmet" data-qiop="${id}:buy" style="display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:700;color:var(--ko);min-height:80px;justify-content:center;cursor:pointer">${kic('plus',22)}${T('شراء','Buy')}</button>
   <button type="button" class="kmet" data-qiop="${id}:sell" style="display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:700;color:var(--kr);min-height:80px;justify-content:center;cursor:pointer">${kic('minus',22)}${T('بيع','Sell')}</button>
   <button type="button" class="kmet" data-qiop="${id}:div" style="display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-weight:700;background:var(--kg);color:#1E1B2E;border-color:var(--kg);min-height:80px;justify-content:center;cursor:pointer">${kic('down',22)}${T('توزيعات','Dividend')}</button></div>
- <div class="qprice"><input id="qp-${id}" inputmode="decimal" placeholder="${T('السعر الجديد','New price')}"><button type="button" class="sbtn ok" data-qprice="${id}">${T('حدّث السعر','Update price')}</button></div>
+ ${mv}
  <details style="margin-top:10px"><summary>${T('العمليات','History')} (${h.ops.length})</summary>${h.ops.slice().reverse().map(([oid,o])=>`<button type="button" class="li qtx" data-qiopedit="${oid}"><div class="t"><b>${{buy:T('شراء','Buy'),sell:T('بيع','Sell'),div:T('توزيعات','Dividend'),fee:T('عمولة','Fee'),adj:T('تعديل عدد','Adjust')}[o.type]}${o.type==='buy'||o.type==='sell'?' '+o.qty+' × '+(+o.price).toFixed(2):o.type==='adj'?' → '+o.qty+(o.avg?' · '+T('متوسط','avg')+' '+(+o.avg).toFixed(2):''):''}</b><span>${dshort(o.date)}</span></div><span class="amt">${o.type==='adj'?'':M(Math.abs(iopCash(o)))}</span></button>`).join('')}</details>
  <div class="acts"><button type="button" class="sbtn" data-qiop="${id}:adj">${T('عدّل الكمية أو المتوسط','Fix shares or avg')}</button><button type="button" class="sbtn" data-qinvedit="${id}">${T('تعديل','Edit')}</button><button class="sbtn" data-close type="button">${T('إغلاق','Close')}</button></div>`;
  $('sheet').classList.remove('hidden')}
@@ -1770,6 +1800,7 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
   return}
  if(d.qopen){const [k,kind,par]=d.qopen.split(':');mopen(k,null,kind?{kind,par}:{});return}
  if(d.qbv){QBV=d.qbv;render();return}
+ if(d.qpx){const r=$('qpx-'+d.qpx);if(r){r.hidden=!r.hidden;if(!r.hidden)$('qp-'+d.qpx).focus()}return}
  if(d.qflater){L.set.fillLater=TODAY();save();render();return}
  if(d.qgoinv){IVT='div';location.hash='inv';return}
  if(d.qgob){QBV=d.qgob;location.hash='bud';return}
@@ -1884,7 +1915,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(b.id==='logout'){logout();return}
  if(b.id==='errfix'){if(!PEND.length){store(IK,{});ITEMS={}}pull().then(()=>onData());return}
  if(b.id==='refresh'){b.disabled=true;Promise.all([push(),pull()]).finally(()=>{b.disabled=false;checkBuild()});return}
- if(b.id==='mode'){setMode(document.documentElement.dataset.mode==='night'?'day':'night');return}
+ if(b.id==='mode'){const m=document.documentElement.dataset.mode==='night'?'day':'night';if(window.yqModeFx)yqModeFx(()=>setMode(m),m==='night',b);else setMode(m);return}
  if(d.open){open(d.open);return}
  if(d.close!==undefined){close();return}
  if(b.id==='x-save'){saveForm();return}

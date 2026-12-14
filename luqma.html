@@ -1366,7 +1366,10 @@ nav.gnav a,nav.gnav button{font-size:12px!important;min-height:48px!important;pa
 .rempan .remrow{display:flex;align-items:center;gap:8px}
 .rempan .remrow span{flex:1;font-size:14px}
 .rempan .tg{transform:scale(.85)}
-.rempan input[type=time]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:3px 8px;background:var(--soft);color:var(--ink)}
+.rempan .remst{display:flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px}
+.rempan .remst button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.rempan .remst button:active{background:var(--line)}
+.rempan .remst b{min-width:76px;text-align:center;font-size:15px;font-weight:600}
 .rempan .remmsg{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .lqsame{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin:6px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink)}
 .lqsame small{color:var(--muted);font-size:12.5px}.lqsame b{font-size:14.5px;line-height:1.6}.lqsame span{color:var(--muted);font-size:13px}
@@ -1545,15 +1548,14 @@ let PEND=load('fit-pending',[]);
 let RECENT=load('fit-recent',[]);
 let cur=new Date();cur.setHours(0,0,0,0);let scur=new Date(cur);
 let REMO=-1;
-function remPanel(s,n,h){const RM=(SET.rem||{})[s]||{},on=!!RM.on,m=RM.hm!=null?RM.hm:Math.round(h*60),v=String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function remPanel(s,n,h){const RM=(SET.rem||{})[s]||{},on=!!RM.on,m=RM.hm!=null?RM.hm:Math.round(h*60);
  const st=typeof yqPushState==='function'?yqPushState():'no';
- return `<div class="rempan"><div class="remrow"><span>ذكّرني الساعة</span><input type="time" id="remt" data-rems="${s}" value="${v}" aria-label="وقت ${n}"><button type="button" class="tg" data-remtg="${s}" aria-pressed="${on}" aria-label="ذكّرني بـ${n}"></button></div>${st==='no'?'<p class="remmsg">على الآيفون: نزّل التطبيق على الشاشة الرئيسية أول، وبعدها شغّل التذكير منه.</p>':st==='denied'?'<p class="remmsg">الإشعارات مقفلة لهالموقع. افتحها من إعدادات المتصفح، وارجع هنا.</p>':''}</div>`}
+ return `<div class="rempan"><div class="remrow"><span>ذكّرني</span><div class="remst"><button type="button" data-remstep="${s}|${m}|-15" aria-label="أبكر ربع ساعة">−</button><b id="remv">${hm(m)}</b><button type="button" data-remstep="${s}|${m}|15" aria-label="أأخر ربع ساعة">+</button></div><button type="button" class="tg" data-remtg="${s}" data-remm="${m}" aria-pressed="${on}" aria-label="ذكّرني بـ${n}"></button></div>${st==='no'?'<p class="remmsg">على الآيفون: نزّل التطبيق على الشاشة الرئيسية أول، وبعدها شغّل التذكير منه.</p>':st==='denied'?'<p class="remmsg">الإشعارات مقفلة لهالموقع. افتحها من إعدادات المتصفح، وارجع هنا.</p>':''}</div>`}
 function ydayMeal(s){const y=new Date(cur);y.setDate(y.getDate()-1);const yk=key(y),yr=LOG[yk];if(!yr||!yr.meals||!yr.meals[s]||!yr.meals[s].eaten)return null;const si=slotInfo(y,rec(yk),s);const items=(si.items||[]).filter(it=>norm(it));return items.length?{items,k:si.k}:null}
 function sameYday(s){const y=ydayMeal(s);if(!y)return '<div class="lqt lqempty">ما سجلت شي</div>';const nm=y.items.map(it=>itName(it)).filter(Boolean);
  return `<div class="lqempty lqsame"><small>أمس بنفس الوجبة</small><b>${esc(nm.slice(0,4).join('، ')+(nm.length>4?' و'+(nm.length-4)+' ثانية':''))}</b><span>${fmt(y.k)} سعرة</span><button type="button" class="lqpri" data-same="${s}">نفس أمس</button></div>`}
-function remSave(s,on,hm0){const RM=(SET.rem||{})[s]||{};if(hm0==null){const p=(($('remt')||{}).value||'').split(':');hm0=p.length===2?(+p[0])*60+(+p[1]):RM.hm}
- SET.rem=Object.assign({},SET.rem||{},{[s]:{on,hm:hm0}});saveSET();renderToday();
- remSync(on).then(r=>{if(!on){toast('وقّفت التذكير');return}toast(r==='ok'?'بيجيك تذكير الساعة '+hm(hm0):r==='tick'?'انحفظ. باقي خطوة وحدة بكود قوقل (setupAll)':r==='old'?'انحفظ. يشتغل بعد ما تنشر كود قوقل الجديد':r==='denied'?'الإشعارات مقفلة بالمتصفح، افتحها من الإعدادات':r==='no'?'جهازك ما يدعم الإشعارات من المتصفح. على الآيفون نزّل التطبيق على الشاشة الرئيسية':'ما قدرت أشغّل التذكير، جرّب مرة ثانية')})}
+let REMT=0;
+function remSave(s,on,hm0){SET.rem=Object.assign({},SET.rem||{},{[s]:{on,hm:hm0}});saveSET();renderToday();clearTimeout(REMT);REMT=setTimeout(()=>remSync(on).then(r=>{if(!on){toast('وقّفت التذكير');return}toast(r==='ok'?'بيجيك تذكير الساعة '+hm(hm0):r==='tick'?'انحفظ. باقي خطوة وحدة بكود قوقل (setupAll)':r==='old'?'انحفظ. يشتغل بعد ما تنشر كود قوقل الجديد':r==='denied'?'الإشعارات مقفلة بالمتصفح، افتحها من الإعدادات':r==='no'?'جهازك ما يدعم الإشعارات من المتصفح. على الآيفون نزّل التطبيق على الشاشة الرئيسية':'ما قدرت أشغّل التذكير، جرّب مرة ثانية')}),900)}
 function remList(){const R0=SET.rem||{},sl=slots(new Date(),rec(key(new Date())));return Object.keys(R0).filter(k=>R0[k]&&R0[k].on).map(k=>{const x=sl.find(z=>z.s===+k);return {n:x?x.n:MN[+k],hm:R0[k].hm}})}
 function remSync(ask){if(typeof yqPushSync!=='function')return Promise.resolve('no');return yqPushSync(remList(),ask)}
 let mtext=null,openMeal=null,curG=(()=>{try{const g=localStorage.getItem('lq-g');return ['food','gym','track'].includes(g)?g:'food'}catch(e){return 'food'}})(),snooze={},newF=false,openRec=-1,openSwap=-1,openBuild=-1,build=[],pick=null,pickIdx=-1,SUG=new Set(),psearch='',openExtra=false;
@@ -1928,7 +1930,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.cust!==undefined){KP=false;const s=+ds.cust;const open=openBuild!==s;openBuild=open?s:-1;openSwap=-1;openExtra=false;pick=null;pickIdx=-1;psearch='';menuSel=null;mtext=null;const si=slotInfo(cur,rec(key(cur)),s);build=open&&(si.eaten||si.kind!=='plan'||SUG.has(key(cur)+':'+s))?(si.items||[]).map(it=>norm(it).slice()):[];renderToday();return}
  if(ds.same!==undefined){const s=+ds.same,y=ydayMeal(s);if(!y)return;setMeal(s,{custom:y.items.map(it=>JSON.parse(JSON.stringify(norm(it)))),eaten:true,opt:null});toast('سجّلت نفس أكل أمس');return}
  if(ds.rem!==undefined){const s=+ds.rem;REMO=REMO===s?-1:s;renderToday();return}
- if(ds.remtg!==undefined){const s=+ds.remtg,RM=(SET.rem||{})[s]||{};remSave(s,!RM.on);return}
+ if(ds.remtg!==undefined){const s=+ds.remtg,RM=(SET.rem||{})[s]||{};remSave(s,!RM.on,+ds.remm);return}
+ if(ds.remstep!==undefined){const [s,m,d]=ds.remstep.split('|').map(Number);remSave(s,true,((d>0?Math.floor(m/15)*15+15:Math.ceil(m/15)*15-15)+1440)%1440);return}
  if(ds.unsug!==undefined){const s=+ds.unsug;SUG.delete(key(cur)+':'+s);openSwap=-1;openBuild=-1;const m=rec(key(cur)).meals[s]||{};if(m.opt!=null||m.custom)setMeal(s,{opt:null,custom:null,eaten:false});else renderToday();return}
  if(ds.sug!==undefined){const kk=key(cur)+':'+ds.sug;SUG.has(kk)?SUG.delete(kk):SUG.add(kk);openBuild=-1;openSwap=-1;renderToday();return}
  if(t.id==='xopen'){qlOpen('x');return}
@@ -2018,7 +2021,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(t.id==='exp'){const b=new Blob([JSON.stringify({app:'fitness-abdullah',saved:new Date().toISOString(),log:LOG,set:SET},null,1)],{type:'application/json'});const a=document.createElement('a');const d=new Date();a.href=URL.createObjectURL(b);a.download='نسخة متابعة النحف '+d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear()+'.json';document.body.appendChild(a);a.click();a.remove();return}
 });
 document.addEventListener('change',e=>{
- if(e.target.id==='remt'&&e.target.dataset.rems){const p=e.target.value.split(':');if(p.length===2)remSave(+e.target.dataset.rems,true,(+p[0])*60+(+p[1]));return}
  if(e.target.id==='phfile'){const f=e.target.files[0];e.target.value='';if(!f)return;shrink(f).then(data=>{const d=key(new Date());phSave({id:d+'-'+Date.now(),d,data}).then(()=>{phSel=[];phLoad();toast('📸 انحفظت الصورة بجهازك')})}).catch(()=>toast('ما قدرت أقرأ الصورة'));return}
 });
 document.addEventListener('input',e=>{const el=e.target;

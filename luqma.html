@@ -1467,6 +1467,26 @@ header:has(#lqhbars){padding-bottom:0!important}
 #lqhbars .lqrem{display:none!important}
 #lqhbars>div>span{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
 #lqhbars .lqovn{color:#FFB4A8;font-weight:800;opacity:1}
+
+
+.psec{width:100%;display:flex;flex-direction:column;gap:10px;margin:2px 0 6px}
+.pgrp{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pgh{display:flex;align-items:center;gap:8px;padding:9px 12px 7px;font-weight:700;font-size:14px;color:var(--sc)}
+.pgh i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--sc) 13%,transparent)}
+.pgh small{margin-inline-start:auto;color:var(--muted);font-weight:500;font-size:12.5px}
+#plist .prw{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:7px 12px;border-top:1px solid var(--line);cursor:pointer;color:var(--ink)}
+#plist .prw:active{background:var(--soft)}#plist .prw:focus-visible{outline:2px solid var(--sc,#D9A441);outline-offset:-2px}
+#plist .prw .lqth{width:32px;height:32px;border-radius:9px}#plist .prw .lqth img{width:26px;height:26px}
+#plist .prw b{flex:1;min-width:0;font-size:14.5px;font-weight:600}
+#plist .prw em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}#plist .prw .pp{color:#3E5F2B;font-weight:700}
+#plist .pall{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 12px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--sc);cursor:pointer}
+.psecs{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 2px}
+#plist .psecs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 7px;border-radius:14px;font-size:12px;font-weight:700;color:var(--sc);border:1.5px solid color-mix(in srgb,var(--sc) 25%,transparent);background:var(--surface);margin:0}
+#plist .psecs button.on{background:var(--sc);color:#fff;border-color:var(--sc)}
+.psubs{width:100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+#plist .psubs button{flex:none;margin:0;font-size:12.5px;padding:5px 12px}
+#plist .psubs button.on{background:var(--sc);border-color:var(--sc);color:#fff}
+:root[data-mode="night"] #plist .prw .pp{color:#9BC48A}
 </style></head><body>
 <div class="wrap">
 <header><div class="top"><div style="display:flex;gap:6px;align-items:center"><a id="gohome" href="./" hidden></a><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>لُقمة</h1></div><div style="display:flex;gap:6px"><a class="mode" href="#plan" aria-label="خطتي" style="text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM6 6h12v15H6zM9 11h6M9 15h4"/></svg></a><button class="mode" id="refresh" type="button" aria-label="تحديث" title="تحديث" style="padding:6px 10px"><svg class="ic" viewBox="0 0 24 24" style="width:17px;height:17px;vertical-align:-3px"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button><button class="mode" id="mode" type="button">مسائي</button></div></div>
@@ -1755,18 +1775,42 @@ function fsearch(q){const n=nrm(q);if(!n)return [];const rm=SET.removed||[];cons
   if(nm===n||al.includes(n))s=100;else if(nm.startsWith(n))s=80;else if(nm.includes(n))s=60;else if(al.some(a=>a&&(a.startsWith(n)||n.startsWith(a)&&a.length>=3)))s=50;else if(al.some(a=>a&&a.includes(n)))s=40;else if(x[2].some((v,k)=>!((x[6]||{}).hv||[]).includes(k)&&nrm(v[0]).includes(n)))s=20;else if(nrm(x[1]).includes(n))s=10;
   if(s)sc.push([id,s])}const u=usage();const top=sc.some(z=>z[1]>=40);return sc.filter(z=>!top||z[1]>10).sort((a,b)=>(b[1]-a[1])||((u[b[0]]||0)-(u[a[0]]||0))).map(x=>x[0])}
 const CATS=()=>[...new Set(Object.values(D.F).map(x=>x[1]))];
+const PSEC=[['مكوّنات','#4E7A3A','<path d="M12 3c3.5 0 6 4.5 6 9a6 6 0 0 1-12 0c0-4.5 2.5-9 6-9z"/>'],['طبخات','#B8741A','<path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2"/>'],['مطاعم','#9B3D52','<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>'],['جاهز','#2F6F86','<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>'],['مشروبات','#7A5230','<path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M11 3v2"/>']];
+const PSUB={'البيك':['مطاعم','البيك'],'وجبات سريعة':['مطاعم','وجبات سريعة'],'طبخات ووجبات':['طبخات','أطباق'],'مشاوي':['طبخات','مشاوي'],'بقوليات وشوربات':['طبخات','شوربات وبقوليات'],'حلويات':['طبخات','حلا'],
+ 'دجاج ولحوم':['مكوّنات','دجاج ولحم'],'أسماك وبحريات':['مكوّنات','سمك'],'البيض':['مكوّنات','بيض وألبان'],'ألبان وأجبان':['مكوّنات','بيض وألبان'],'رز ونشويات':['مكوّنات','رز وخبز'],'خبز ومعجنات':['مكوّنات','رز وخبز'],'خضار':['مكوّنات','خضار وفواكه'],'فواكه':['مكوّنات','خضار وفواكه'],'مكسرات ودهون':['مكوّنات','مكسرات وزيوت'],'صوصات وإضافات':['مكوّنات','صوصات'],
+ 'منتجات (من الملصق)':['جاهز','منتجات'],'سناكات':['جاهز','سناكات'],'مشروبات':['مشروبات','مشروبات']};
+const PDISH=/كبسة|مندي|مقلوب|برياني|مضغوط|ملوخية|كاري|بالكريمة|بالفرن|شوربة|سيزر|مرق|مسحب/,PFAST=/شاورما|بروست|زنجر|برجر|ساندويش|راب\b|سوبر بيك|مطعم|ناجتس|هوت دوق/,PSNACK=/سنكرز|كيت كات|شوكولات|بار\b|شيبس|بسكويت/;
+function psecOf(id){const x=D.F[id];if(!x)return ['جاهز','منتجات'];const n=x[0],b=PSUB[x[1]]||['جاهز','منتجات'];
+ if(b[0]==='مكوّنات'&&PFAST.test(n))return ['مطاعم','وجبات سريعة'];if(b[0]==='مكوّنات'&&PDISH.test(n))return ['طبخات','أطباق'];if(x[1]==='حلويات'&&PSNACK.test(n))return ['جاهز','سناكات'];return b}
+const psecIc=(s,z)=>{const c=PSEC.find(x=>x[0]===s)||PSEC[3];return `<svg width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c[2]}</svg>`};
+const psecCol=s=>(PSEC.find(x=>x[0]===s)||PSEC[3])[1];
+let psub='',pexp={};
+function pkp(id){try{const k=itKP([id,0,0,1]);return `<em>${fmt(k[0])} سعرة · <span class="pp">${fmt(k[1])} بروتين</span></em>`}catch(e){return ''}}
 function plistHtml(){const q=psearch.trim();const u=usage();const hid=SET.hidden||[];const rm=SET.removed||[];
- const btn=(id,c='')=>D.F[id]?`<button type="button" class="${c}" data-pf="${id}">${(SET.fav||[]).includes(id)?'★ ':''}${D.F[id][0]}</button>`:'';
+ const chip=(id,c='')=>D.F[id]?`<button type="button" class="${c}" data-pf="${id}">${(SET.fav||[]).includes(id)?'★ ':''}${D.F[id][0]}</button>`:'';
+ const row=id=>`<button type="button" class="prw" data-pf="${id}">${lqThumb(id,0,D.F[id])}<b>${(SET.fav||[]).includes(id)?'★ ':''}${D.F[id][0]}</b>${pkp(id)}</button>`;
+ const mrow=([k,m])=>`<button type="button" class="prw" data-menu="${k}"><span class="lqth nf" aria-hidden="true">${psecIc(m.r?'مطاعم':'طبخات',18)}</span><b>${m.t.replace(/^\S+\s/,'')}</b><em>${m.r?'منيو':'صحن'}</em></button>`;
+ const grp=(s,items,all)=>{const c=psecCol(s),n=items.length,open=all||pexp[s],sh=open?items:items.slice(0,3);
+  return `<div class="pgrp" style="--sc:${c}"><div class="pgh"><i>${psecIc(s)}</i>${s}<small>${n}</small></div>${sh.join('')}${!open&&n>3?`<button type="button" class="pall" data-pexp="${s}">الكل (${n})</button>`:''}</div>`};
  const mk=Object.entries(MENUS).filter(([k,m])=>!q||m.t.includes(q)||m.keys.some(w=>w.includes(q)||q.includes(w)));
- const rk=mk.filter(([k,m])=>m.r),dk=mk.filter(([k,m])=>!m.r),dbtn=([k,m])=>`<button type="button" data-menu="${k}">${m.t.replace(/^\S+\s/,'')}</button>`;
- let h=rk.length&&(q||!pcat)?'<small>مطاعم</small>'+rk.map(([k,m])=>`<button type="button" class="mbtn" data-menu="${k}">${m.t}</button>`).join(''):'';if(q&&dk.length)h+='<small></small>'+dk.map(dbtn).join('');
- if(q){const ids=fsearch(q);const sh=ids.filter(id=>!hid.includes(id)),hd=ids.filter(id=>hid.includes(id));h+=sh.map(id=>btn(id)).join('');if(hd.length)h+='<small>أكلات ما تاكلها عادة</small>'+hd.map(id=>btn(id,'hid')).join('');if(!ids.length&&!mk.length)h+='<small>ما لقيت شي بهالاسم.</small>'}
+ let h='';
+ if(q){const ids=fsearch(q),sh=ids.filter(id=>!hid.includes(id)),hd=ids.filter(id=>hid.includes(id)),G={};
+  mk.forEach(e=>{const s=e[1].r?'مطاعم':(PSUB[e[1].cat]||['طبخات'])[0];(G[s]=G[s]||[]).push(mrow(e))});
+  sh.forEach(id=>{const s=psecOf(id)[0];(G[s]=G[s]||[]).push(row(id))});
+  h+=`<div class="psec">${PSEC.map(([s])=>G[s]?grp(s,G[s]):'').join('')}</div>`;
+  if(hd.length)h+='<small>أكلات ما تاكلها عادة</small>'+hd.map(id=>chip(id,'hid')).join('');
+  if(!ids.length&&!mk.length)h+='<small>ما لقيت شي بهالاسم.</small>'}
  else{
-  const ml=SET.meals||[];if(ml.length&&!pcat)h+='<small>💾 وجباتي (ضغطة وحدة تضيفها كاملة)</small>'+ml.map((m,i)=>`<button type="button" class="mbtn" data-muse="${i}">🍱 ${m.n} <span data-mdel="${i}" role="button" aria-label="احذف الوجبة ${m.n}" style="opacity:.7;padding:6px 10px;margin:-6px -8px -6px 0;font-size:16px">×</span></button>`).join('');
-  const fav=(SET.fav||[]).filter(id=>D.F[id]&&!rm.includes(id));if(fav.length&&!pcat)h+='<small>⭐ المفضلة</small>'+fav.map(id=>btn(id)).join('');
-  const top=Object.keys(D.F).filter(id=>u[id]&&!DUPH.has(id)&&!LISTH.has(id)&&!rm.includes(id)&&!hid.includes(id)&&!fav.includes(id)).sort((a,b)=>u[b]-u[a]).slice(0,10);if(top.length&&!pcat)h+='<small>🕘 تاكلها كثير</small>'+top.map(id=>btn(id)).join('');
-  h+=`<small>الأقسام</small><div class="pcats">${CATS().map(c=>`<button type="button" data-pcat="${c}" class="${c===pcat?'on':''}">${c}</button>`).join('')}</div>`;
-  if(pcat){Object.entries(MENUS).filter(([k,m])=>!m.r&&m.cat===pcat).forEach(e=>{h+=dbtn(e)});const ids=Object.keys(D.F).filter(id=>D.F[id][1]===pcat&&!DUPH.has(id)&&!LISTH.has(id)&&!rm.includes(id)).sort((a,b)=>(hid.includes(a)-hid.includes(b))||((u[b]||0)-(u[a]||0)));h+=ids.map(id=>btn(id,hid.includes(id)?'hid':'')).join('')}}
+  const ml=SET.meals||[];if(ml.length&&!pcat)h+='<small>وجباتي (ضغطة وحدة تضيفها كاملة)</small>'+ml.map((m,i)=>`<button type="button" class="mbtn" data-muse="${i}">🍱 ${m.n} <span data-mdel="${i}" role="button" aria-label="احذف الوجبة ${m.n}" style="opacity:.7;padding:6px 10px;margin:-6px -8px -6px 0;font-size:16px">×</span></button>`).join('');
+  const fav=(SET.fav||[]).filter(id=>D.F[id]&&!rm.includes(id));if(fav.length&&!pcat)h+='<small>المفضلة</small>'+fav.map(id=>chip(id)).join('');
+  const top=Object.keys(D.F).filter(id=>u[id]&&!DUPH.has(id)&&!LISTH.has(id)&&!rm.includes(id)&&!hid.includes(id)&&!fav.includes(id)).sort((a,b)=>u[b]-u[a]).slice(0,10);if(top.length&&!pcat)h+='<small>تاكلها كثير</small>'+top.map(id=>chip(id)).join('');
+  h+=`<div class="psecs">${PSEC.map(([s,c])=>`<button type="button" data-pcat="${s}" style="--sc:${c}" class="${s===pcat?'on':''}" aria-pressed="${s===pcat}">${psecIc(s,20)}<span>${s}</span></button>`).join('')}</div>`;
+  if(pcat){const all=Object.keys(D.F).filter(id=>!DUPH.has(id)&&!LISTH.has(id)&&!rm.includes(id)&&psecOf(id)[0]===pcat);
+   const subs=[...new Set(all.map(id=>psecOf(id)[1]))];if(psub&&!subs.includes(psub))psub='';
+   if(subs.length>1)h+=`<div class="psubs" style="--sc:${psecCol(pcat)}">${subs.map(s=>`<button type="button" data-psub="${s}" class="${s===psub?'on':''}">${s}</button>`).join('')}</div>`;
+   const ms=Object.entries(MENUS).filter(([k,m])=>pcat==='مطاعم'?m.r:(!m.r&&(PSUB[m.cat]||[''])[0]===pcat&&(!psub||(PSUB[m.cat]||['',''])[1]===psub)));
+   const ids=all.filter(id=>!psub||psecOf(id)[1]===psub).sort((a,b)=>(hid.includes(a)-hid.includes(b))||((u[b]||0)-(u[a]||0)));
+   h+=`<div class="psec">${grp(pcat,ms.map(mrow).concat(ids.map(row)),true)}</div>`}}
  return h+`<small></small><button type="button" data-newf="1" style="border-style:dashed">+ أكلة مو موجودة؟ أضفها</button>`}
 function newFoodHtml(){const f=(id,l,ph,v='')=>`<div class="setrow" style="flex:1"><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" placeholder="${ph}" value="${v}"></div>`;
  return `<div class="builder" style="border-style:solid"><b>أكلة جديدة</b><span class="olab">تنحفظ بقائمتك وتقدر تستخدمها كل مرة. انقل الأرقام من الملصق اللي على الكرتون.</span>
@@ -2044,7 +2088,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.evsave!==undefined||ds.evreset!==undefined){if(!canEditF(pick&&pick[0]))return;const [f,v,sz]=pick,x=D.F[f],mm=isGU(x[3][sz][0])?x[3][sz][1]*100:x[3][sz][1];SET.ov=Object.assign({},SET.ov||{});const o=Object.assign({},SET.ov[f]||{});
   if(ds.evreset!==undefined)delete o[v];else o[v]=NK.map((_,i)=>{const t=$('ev'+i).value;return t===''?null:Math.round(+t/mm*1000)/1000});
   if(Object.keys(o).length)SET.ov[f]=o;else delete SET.ov[f];mergeCF();saveSET();pedit=false;toast(ds.evreset!==undefined?'رجعت القيم الأصلية':'انحفظت القيم ✏️');renderToday();return}
- if(ds.pcat!==undefined){pcat=pcat===ds.pcat?'':ds.pcat;$('plist').innerHTML=plistHtml();return}
+ if(ds.pcat!==undefined){pcat=pcat===ds.pcat?'':ds.pcat;psub='';$('plist').innerHTML=plistHtml();return}
+ if(ds.psub!==undefined){psub=psub===ds.psub?'':ds.psub;$('plist').innerHTML=plistHtml();return}
+ if(ds.pexp!==undefined){pexp[ds.pexp]=1;$('plist').innerHTML=plistHtml();return}
  if(ds.mdel!==undefined){const ml=(SET.meals||[]).slice();const m=ml.splice(+ds.mdel,1)[0];SET.meals=ml;saveSET();toast('انحذفت: '+(m&&m.n));$('plist').innerHTML=plistHtml();return}
  if(ds.muse!==undefined){const m=(SET.meals||[])[+ds.muse];if(m){build.push(...m.items.map(x=>x.slice()));toast('انضافت: '+m.n+' ✓')}renderToday();return}
  if(ds.msave!==undefined){msave='';renderToday();setTimeout(()=>{const e=$('msname');if(e)e.focus()},30);return}
@@ -2111,7 +2157,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='phfile'){const f=e.target.files[0];e.target.value='';if(!f)return;shrink(f).then(data=>{const d=key(new Date());phSave({id:d+'-'+Date.now(),d,data}).then(()=>{phSel=[];phLoad();toast('📸 انحفظت الصورة بجهازك')})}).catch(()=>toast('ما قدرت أقرأ الصورة'));return}
 });
 document.addEventListener('input',e=>{const el=e.target;
- if(el.id==='psearch'){psearch=el.value;if(psearch)pcat='';$('plist').innerHTML=plistHtml();return}
+ if(el.id==='psearch'){psearch=el.value;pexp={};if(psearch)pcat='';$('plist').innerHTML=plistHtml();return}
  if(el.id==='pgram'&&pick){const v=+el.value;if(v>0){pick[3]=v;const x=D.F[pick[0]];const out=el.closest('.builder');const o=out&&out.querySelector('output');if(o)o.textContent=szTxt(x,pick[2],v);const g=out&&out.querySelector('.ngrid');if(g)g.outerHTML=nutGrid(itN(pick),[1,2,3,4,5,6,7].map(i=>x[2][pick[1]][i]==null))}return}
  if(el.dataset&&el.dataset.reps){const k=key(cur),r=rec(k);LOG[k]=Object.assign(r,{reps:Object.assign({},r.reps,{[el.dataset.reps]:el.value})});touch(k);return}
  if(el.id==='f-weight'){const r=rec(key(cur)),v=wParse(el.value);wDraft=v;$('wtout').textContent=(v||r.weight||lastWeight(key(cur))||84.5).toFixed(1);wtBtn(r,lastWeight(key(cur)));return}

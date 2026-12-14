@@ -1364,12 +1364,14 @@ nav.gnav a,nav.gnav button{font-size:12px!important;min-height:48px!important;pa
 :root[data-mode="night"] .lqh .lqbell.on{background:#3A3020;color:#E9C98F}
 .rempan{border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:6px 0;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
 .rempan .remrow{display:flex;align-items:center;gap:8px}
-.rempan .remrow span{flex:1;font-size:14px}
+.rempan .remrow>span{flex:1;font-size:14px}
 .rempan .tg{transform:scale(.85)}
-.rempan .remst{display:flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:2px}
-.rempan .remst button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer}
-.rempan .remst button:active{background:var(--line)}
-.rempan .remst b{min-width:76px;text-align:center;font-size:15px;font-weight:600}
+.rwheel{position:relative;display:flex;gap:4px;padding:0 6px;border-radius:12px;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.rwheel::before{content:'';position:absolute;inset:32px 0;background:var(--soft);border-radius:10px;pointer-events:none}
+.rwcol{position:relative;height:96px;width:44px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:32px 0;box-sizing:border-box;overscroll-behavior:contain}
+.rwcol::-webkit-scrollbar{display:none}
+.rwcol:focus-visible{outline:2px solid #D9A441;outline-offset:-2px;border-radius:8px}
+.rwi{height:32px;line-height:32px;text-align:center;scroll-snap-align:center;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer}
 .rempan .remmsg{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .lqsame{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin:6px 0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink)}
 .lqsame small{color:var(--muted);font-size:12.5px}.lqsame b{font-size:14.5px;line-height:1.6}.lqsame span{color:var(--muted);font-size:13px}
@@ -1548,9 +1550,17 @@ let PEND=load('fit-pending',[]);
 let RECENT=load('fit-recent',[]);
 let cur=new Date();cur.setHours(0,0,0,0);let scur=new Date(cur);
 let REMO=-1;
+const RWH=32,rw5=m=>((Math.round(m/5)*5)%1440+1440)%1440;
+function remWheel(s,m,n){m=rw5(m);const h=Math.floor(m/60),col=(c,arr,lb)=>`<div class="rwcol" data-rwc="${c}" data-rws="${s}" tabindex="0" role="listbox" aria-label="${lb}">${arr.map((x,i)=>`<div class="rwi" data-rwi="${i}">${x}</div>`).join('')}</div>`;
+ return `<div class="rwheel" dir="ltr" data-rwm="${m}" aria-label="وقت تذكير ${n}">${col('h',[12,1,2,3,4,5,6,7,8,9,10,11],'الساعة')}${col('m',Array.from({length:12},(_,i)=>String(i*5).padStart(2,'0')),'الدقيقة')}${col('a',['ص','م'],'ص أو م')}</div>`}
+function rwSet(){document.querySelectorAll('.rwheel').forEach(w=>{const m=+w.dataset.rwm,h=Math.floor(m/60),I={h:h%12,m:(m%60)/5,a:h>=12?1:0};w.querySelectorAll('.rwcol').forEach(c=>{c.scrollTop=I[c.dataset.rwc]*RWH})})}
+function rwRead(w){const g=c=>Math.max(0,Math.round(w.querySelector('[data-rwc="'+c+'"]').scrollTop/RWH));const h=g('h')%12+(g('a')?12:0);return h*60+Math.min(11,g('m'))*5}
+let RWT=0;
+document.addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList.contains('rwcol'))return;const w=c.closest('.rwheel');clearTimeout(RWT);RWT=setTimeout(()=>{if(!w.isConnected)return;const v=rwRead(w);if(v===+w.dataset.rwm)return;w.dataset.rwm=v;remSave(+c.dataset.rws,true,v)},450)},true);
+document.addEventListener('click',e=>{const it=e.target.closest('.rwi');if(!it)return;it.parentNode.scrollTo({top:+it.dataset.rwi*RWH,behavior:'smooth'})});
 function remPanel(s,n,h){const RM=(SET.rem||{})[s]||{},on=!!RM.on,m=RM.hm!=null?RM.hm:Math.round(h*60);
  const st=typeof yqPushState==='function'?yqPushState():'no';
- return `<div class="rempan"><div class="remrow"><span>ذكّرني</span><div class="remst"><button type="button" data-remstep="${s}|${m}|-15" aria-label="أبكر ربع ساعة">−</button><b id="remv">${hm(m)}</b><button type="button" data-remstep="${s}|${m}|15" aria-label="أأخر ربع ساعة">+</button></div><button type="button" class="tg" data-remtg="${s}" data-remm="${m}" aria-pressed="${on}" aria-label="ذكّرني بـ${n}"></button></div>${st==='no'?'<p class="remmsg">على الآيفون: نزّل التطبيق على الشاشة الرئيسية أول، وبعدها شغّل التذكير منه.</p>':st==='denied'?'<p class="remmsg">الإشعارات مقفلة لهالموقع. افتحها من إعدادات المتصفح، وارجع هنا.</p>':''}</div>`}
+ return `<div class="rempan"><div class="remrow"><span>ذكّرني الساعة</span>${remWheel(s,m,n)}<button type="button" class="tg" data-remtg="${s}" data-remm="${m}" aria-pressed="${on}" aria-label="ذكّرني بـ${n}"></button></div>${st==='no'?'<p class="remmsg">على الآيفون: نزّل التطبيق على الشاشة الرئيسية أول، وبعدها شغّل التذكير منه.</p>':st==='denied'?'<p class="remmsg">الإشعارات مقفلة لهالموقع. افتحها من إعدادات المتصفح، وارجع هنا.</p>':''}</div>`}
 function ydayMeal(s){const y=new Date(cur);y.setDate(y.getDate()-1);const yk=key(y),yr=LOG[yk];if(!yr||!yr.meals||!yr.meals[s]||!yr.meals[s].eaten)return null;const si=slotInfo(y,rec(yk),s);const items=(si.items||[]).filter(it=>norm(it));return items.length?{items,k:si.k}:null}
 function sameYday(s){const y=ydayMeal(s);if(!y)return '<div class="lqt lqempty">ما سجلت شي</div>';const nm=y.items.map(it=>itName(it)).filter(Boolean);
  return `<div class="lqempty lqsame"><small>أمس بنفس الوجبة</small><b>${esc(nm.slice(0,4).join('، ')+(nm.length>4?' و'+(nm.length-4)+' ثانية':''))}</b><span>${fmt(y.k)} سعرة</span><button type="button" class="lqpri" data-same="${s}">نفس أمس</button></div>`}
@@ -1824,7 +1834,7 @@ function renderToday(){
   const tg=i.kind==='alt'?'<span class="tagalt">بديل</span>':i.kind==='custom'?'<span class="tagalt">معدّلة</span>':'';const rw=(i.items||[]).map(it=>lqRow(it)).join('');
   if(openBuild===s)return `<div class="lqm${s===nx?' next':''} bopen"><div class="lqh"><b>${x}</b>${tg}${bell}</div>${rp}${extra}</div>`;
   return `<div class="lqm${s===nx?' next':''}${i.eaten?' done':''}"><div class="lqh"><b>${x}</b>${tg}${bell}</div>${rp}${!i.eaten&&i.kind==='plan'&&!SUG.has(key(cur)+':'+s)?sameYday(s):`<div class="lqk">${i.eaten?'':'<em>المقترح</em>'}<span>${fmt(i.k)} سعرة</span><span>${Math.round(i.p)} جم بروتين</span></div>${rw?`<div class="lqrows">${rw}</div>`:`<div class="lqt">${i.text}</div>`}`}
-  <div class="lqb">${i.eaten?`<button type="button" class="lqdone ${popSlot===s?'pop':''}" data-eat="${s}" aria-label="تم تناولها، اضغط للتراجع">✓ تم تناولها</button><button type="button" data-cust="${s}">${openBuild===s?'إغلاق':'عدّل'}</button>`:i.kind==='plan'&&!SUG.has(key(cur)+':'+s)?`<button type="button" class="lqpri" data-cust="${s}">${openBuild===s?'إغلاق':'+ أضف أكل'}</button><button type="button" data-sug="${s}">اقترح لي</button>`:`<button type="button" class="lqpri" data-eat="${s}">تناولتها</button><button type="button" data-sw="${s}">${openSwap===s?'إغلاق':'استبدال'}</button><button type="button" data-cust="${s}">${openBuild===s?'إغلاق':'وجبة أخرى'}</button><button type="button" class="lqx" data-unsug="${s}" aria-label="شيل الاقتراح">شيل الاقتراح</button>`}</div>${extra}</div>`}).join('')+suhRow;popSlot=-1;
+  <div class="lqb">${i.eaten?`<button type="button" class="lqdone ${popSlot===s?'pop':''}" data-eat="${s}" aria-label="تم تناولها، اضغط للتراجع">✓ تم تناولها</button><button type="button" data-cust="${s}">${openBuild===s?'إغلاق':'عدّل'}</button>`:i.kind==='plan'&&!SUG.has(key(cur)+':'+s)?`<button type="button" class="lqpri" data-cust="${s}">${openBuild===s?'إغلاق':'+ أضف أكل'}</button><button type="button" data-sug="${s}">اقترح لي</button>`:`<button type="button" class="lqpri" data-eat="${s}">تناولتها</button><button type="button" data-sw="${s}">${openSwap===s?'إغلاق':'استبدال'}</button><button type="button" data-cust="${s}">${openBuild===s?'إغلاق':'وجبة أخرى'}</button><button type="button" class="lqx" data-unsug="${s}" aria-label="شيل الاقتراح">شيل الاقتراح</button>`}</div>${extra}</div>`}).join('')+suhRow;popSlot=-1;if(REMO>=0)rwSet();
  const ex=r.extras||[];const [ek]=itemsTot(ex);
  $('extras').innerHTML=(ex.length?`<div class="ilist">${ex.map(it=>lqRow(it,'data-qledit="x"')).join('')}</div>`:'')+(openExtra?builderHtml('x'):'')+(openExtra?'':'<button type="button" class="sbtn" id="xopen2">+ ابحث عن أكلة</button>')+'<button type="button" id="xopen" hidden>+</button>'
  const w=workoutOf(cur);$('wchip').textContent=w?'تمرين '+w:'راحة + مشي';$('wchip').className='chip'+(w?' go':'');
@@ -1931,7 +1941,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-mdel]')||e
  if(ds.same!==undefined){const s=+ds.same,y=ydayMeal(s);if(!y)return;setMeal(s,{custom:y.items.map(it=>JSON.parse(JSON.stringify(norm(it)))),eaten:true,opt:null});toast('سجّلت نفس أكل أمس');return}
  if(ds.rem!==undefined){const s=+ds.rem;REMO=REMO===s?-1:s;renderToday();return}
  if(ds.remtg!==undefined){const s=+ds.remtg,RM=(SET.rem||{})[s]||{};remSave(s,!RM.on,+ds.remm);return}
- if(ds.remstep!==undefined){const [s,m,d]=ds.remstep.split('|').map(Number);remSave(s,true,((d>0?Math.floor(m/15)*15+15:Math.ceil(m/15)*15-15)+1440)%1440);return}
  if(ds.unsug!==undefined){const s=+ds.unsug;SUG.delete(key(cur)+':'+s);openSwap=-1;openBuild=-1;const m=rec(key(cur)).meals[s]||{};if(m.opt!=null||m.custom)setMeal(s,{opt:null,custom:null,eaten:false});else renderToday();return}
  if(ds.sug!==undefined){const kk=key(cur)+':'+ds.sug;SUG.has(kk)?SUG.delete(kk):SUG.add(kk);openBuild=-1;openSwap=-1;renderToday();return}
  if(t.id==='xopen'){qlOpen('x');return}

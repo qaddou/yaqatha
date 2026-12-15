@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261215011834"><title>مُفكّرة</title>
+<meta name="build" content="20261215102307"><title>مُفكّرة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -81,7 +81,7 @@ if(document.readyState==='complete')go();else addEventListener('load',go);setTim
 </style>
 <script>(function(){
 var Q=function(s){try{return JSON.parse(localStorage.getItem(s)||'null')}catch(e){return null}};
-var SY=Q('fit-sync')||{},KID=SY.who==='kid';if(!SY.pin||(SY.who!=='main'&&!KID)||typeof YQ_API!=='string')return;
+var SY=Q('fit-sync')||{},KID=SY.who==='kid',canM=!SY.apps||SY.admin||SY.apps.indexOf('mufakkira')>=0;if(!SY.pin||(SY.who!=='main'&&!KID)||typeof YQ_API!=='string')return;
 var P=KID?'L':'d',NS=KID?'kid:':'',LK=NS+'fit-log',RX=new RegExp('^'+P+'\\d{4}-');
 window.MC_ON=1;
 var pad=function(n){return (n<10?'0':'')+n},key=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},
@@ -95,7 +95,7 @@ function fmt(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60,ap=h<12?'�
 function durTxt(d){var h=Math.floor(d/60),m=d%60;return h+' س'+(m?' '+m+' د':'')}
 var ST=null;
 async function go(){T=key(new Date());Y=addDays(T,-1);if(!when()||localStorage.getItem(NS+'mc-day')===T||later()>=2||document.getElementById('mc'))return;
- var a,b;try{var r=await Promise.all([api('apiGet',SY.pin),KID?Promise.resolve({ok:true,rows:[]}):api('apiLifeGet',SY.pin,'mufakkira')]);a=r[0];b=r[1]}catch(e){return}
+ var a,b;try{var r=await Promise.all([api('apiGet',SY.pin),KID||!canM?Promise.resolve({ok:true,rows:[]}):api('apiLifeGet',SY.pin,'mufakkira')]);a=r[0];b=r[1];if(b&&!b.ok&&b.error==='perm')b={ok:true,rows:[]}}catch(e){return}
  if(!a||!a.ok||!b||!b.ok)return;
  var day={},yday={},hist=[];(a.rows||[]).forEach(function(r){if(r.d===P+Y){try{yday=JSON.parse(r.j)}catch(e){}}if(r.d===P+T){try{day=JSON.parse(r.j)}catch(e){}}else if(RX.test(r.d)&&r.d>P+addDays(T,-15)){try{var j=JSON.parse(r.j);if(j.slp)hist.push(j.slp)}catch(e){}}});
  var lastW=0,lwk='',lastZ=0,lzk='';(a.rows||[]).forEach(function(r){if(RX.test(r.d)&&r.d<P+T){try{var j=JSON.parse(r.j);if(j.weight&&r.d>lwk){lastW=+j.weight;lwk=r.d}if(j.waist&&r.d>lzk){lastZ=+j.waist;lzk=r.d}}catch(e){}}});
@@ -519,7 +519,7 @@ function err(r){return ERR[(r&&r.error)||'pin']||ERR.pin}
 function box(h){var o=document.getElementById('yqup');if(!o){o=document.createElement('div');o.id='yqup';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.innerHTML=h;var i=o.querySelector('input');if(i)setTimeout(function(){i.focus()},50);return o}
 function closeBox(){var o=document.getElementById('yqup');if(o)o.remove()}
 function last(){return Q('yq-last')}
-function bioRow(){return '<label class="yqbio" hidden><input type="checkbox" id="yqbio"> افتح التطبيق ببصمتي على هالجهاز</label>'}
+function bioRow(){return '<label class="yqbio" hidden><input type="checkbox" id="yqbio"> تفعيل البصمة</label>'}
 function bioShow(o){if(window.yqBioCan)yqBioCan().then(function(ok){var r=o.querySelector('.yqbio');if(r&&ok)r.hidden=false}).catch(function(){})}
 function done(r,ident,o){save(r);try{localStorage.setItem('yq-last',JSON.stringify({n:r.name||'',i:ident||''}))}catch(e){}
  var b=o&&o.querySelector('#yqbio');var go=function(){location.replace(home(r))};
@@ -1174,7 +1174,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261215011834';
+const APP_ID='mufakkira',APP_KEY='mufakkira',PFX='m:',BUILD='20261215102307';
 const TABS=[['today',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2\"/></svg>",'اليوم'],['tasks',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",'المهام'],['habits',"<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5\"/></svg>",'العادات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

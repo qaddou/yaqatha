@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261216145527"><title>يَقَظة</title>
+<meta name="build" content="20261216182005"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -583,6 +583,8 @@ function api(fn,args){return fetch(YQ_API,{method:'POST',headers:{'Content-Type'
 function same(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
 window.yqPushCan=function(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!(window.crypto&&crypto.subtle)};
 window.yqPushState=function(){return !window.yqPushCan()?'no':Notification.permission};
+window.yqRemAll=function(){var o=[];['luqma','mf'].forEach(function(s){var l=Q('yq-rem-'+s);if(Array.isArray(l))o=o.concat(l)});return o.slice(0,100)};
+window.yqRemSet=function(src,list,ask){var js=JSON.stringify(list||[]);if(localStorage.getItem('yq-rem-'+src)===js&&!ask&&!window.yqRemDirty)return Promise.resolve('same');localStorage.setItem('yq-rem-'+src,js);if(!window.yqPushCan())return Promise.resolve('no');if(Notification.permission!=='granted'&&!ask)return Promise.resolve('off');return window.yqPushSync(window.yqRemAll(),ask)};
 window.yqPushSync=function(rem,ask){if(!window.yqPushCan())return Promise.resolve('no');var sy=Q('fit-sync')||{};if(!sy.pin||typeof YQ_API!=='string')return Promise.resolve('err');
  var perm=Notification.permission==='granted'?Promise.resolve('granted'):(ask?Notification.requestPermission():Promise.resolve(Notification.permission));
  return perm.then(function(p){if(p!=='granted')return 'denied';
@@ -591,10 +593,11 @@ window.yqPushSync=function(rem,ask){if(!window.yqPushCan())return Promise.resolv
     if(sub&&sub.options&&sub.options.applicationServerKey&&!same(new Uint8Array(sub.options.applicationServerKey),K.pub))return sub.unsubscribe().then(function(){return null});return sub}).then(function(sub){
     return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:K.pub})}).then(function(sub){
     var aud=new URL(sub.endpoint).origin,jobs=[],d0=new Date();d0.setHours(0,0,0,0);
-    for(var i=0;i<21;i++){var e=new Date(d0);e.setDate(e.getDate()+i+1);jobs.push((function(exp){return sign(K.priv,aud,exp).then(function(j){return {e:exp,j:j}})})(Math.floor(e.getTime()/1000)-60))}
+    for(var i=0;i<10;i++){var e=new Date(d0);e.setDate(e.getDate()+i+1);jobs.push((function(exp){return sign(K.priv,aud,exp).then(function(j){return {e:exp,j:j}})})(Math.floor(e.getTime()/1000)-60))}
     return Promise.all(jobs).then(function(jw){
      try{caches.open('yq-rem').then(function(c){c.put('/__rem',new Response(JSON.stringify({rem:rem,kid:sy.who==='kid'}),{headers:{'Content-Type':'application/json'}}))})}catch(x){}
-     return api('apiPushSave',[sy.pin,{ep:sub.endpoint,k:b64u(K.pub),jw:jw,rem:rem}]).then(function(res){
+     var srv=rem.map(function(r){var x={hm:r.hm};if(r.d)x.d=r.d;return x}),old=function(){return api('apiPushSave',[sy.pin,{ep:sub.endpoint,k:b64u(K.pub),jw:jw,rem:rem.filter(function(r){return !r.d}).slice(0,8).map(function(r){return {n:r.t||r.n||'',hm:r.hm}})}])};
+     return api('apiPushSave2',[sy.pin,{ep:sub.endpoint,k:b64u(K.pub),jw:jw,rem:srv}]).then(function(res){return res&&res.error==='fn'?old():res}).then(function(res){
       if(res&&res.ok){localStorage.setItem('push-sync',JSON.stringify({t:Date.now(),tick:!!res.tick,n:rem.length}));return res.tick?'ok':'tick'}
       return res&&res.error==='fn'?'old':'err'})})})})}).catch(function(){return 'err'})};
 window.yqPushOff=function(){if(!window.yqPushCan())return Promise.resolve();var sy=Q('fit-sync')||{};return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){if(!sub)return;var ep=sub.endpoint;return sub.unsubscribe().then(function(){if(sy.pin)return api('apiPushOff',[sy.pin,ep])})}).catch(function(){})};
@@ -962,7 +965,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261216145527';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261216182005';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1352,6 +1355,34 @@ const TPL={
  learn:{name:'تعلّم',ic:'book',ph:[['البداية',[['اختر مصدر واحد: كورس أو كتاب',30],['قسّمه لدروس',20]]],['التعلّم',[['الدروس 1–3',90],['الدروس 4–6',90],['الدروس 7–9',90]]],['التطبيق',[['مشروع صغير تطبّق فيه',120],['شارك اللي تعلمته',30,1]]]]},
  trip:{name:'سفر',ic:'plane',ph:[['قبل',[['حدّد الميزانية في قِرش',20],['احجز الطيران والسكن',60],['تأكد من الجواز والتأشيرة',20]]],['التجهيز',[['قائمة الأغراض',20],['جهّز الشنطة',45]]]]},
  gen:{name:'مشروع',ic:'rocket',ph:[['البداية',[['حدّد الهدف بالضبط ومتى يخلص',20],['اكتب الخطوات الكبيرة',30]]],['الشغل',[['أول خطوة',60],['الخطوة الثانية',60],['الخطوة الثالثة',60]]],['النهاية',[['راجع وش تعلمت',15,1]]]]}};
+const NTF=()=>(L.set||{}).ntf||{};
+function mfRemList(){const o=[],T=TODAY(),N=NTF(),U='mufakkira.html';
+ Object.values(L.tasks||{}).forEach(t=>{if(t.rm==null||t.done)return;o.push({t:t.t,b:'تذكير بمهمتك',hm:+t.rm,d:t.due&&t.due>T?t.due:T,u:U})});
+ if(N.n&&N.n.on)o.push({t:'آخر اليوم',b:'شيك على مهامك وعاداتك قبل تنام',hm:N.n.hm||1290,u:U});
+ Object.values(L.habits||{}).forEach(h=>{if(h.rm==null)return;for(let i=0;i<7;i++){const k=addDays(T,i);if(habDueOn(h,k))o.push({t:h.name,b:'وقت عادتك',hm:+h.rm,d:k,u:U})}});
+ if(N.p&&N.p.on){const W=N.p.w||PR.map(x=>x[0]),pre=+N.p.pre||0,m=new Date().getHours()*60+new Date().getMinutes();
+  for(let i=0;i<10&&o.length<100;i++){const k=addDays(T,i),P=prayers(k);PR.forEach(([pk,n])=>{if(!W.includes(pk)||o.length>=100)return;const hm=Math.round(P[pk])-pre;if(i===0&&hm<m-15)return;o.push({t:'صلاة '+n,b:pre?'باقي '+pre+' دقايق على الأذان':'حان وقت الأذان',hm:(hm+1440)%1440,d:k,u:U})})}}
+ return o.slice(0,100)}
+function mfRemQ(ask){if(typeof yqRemSet!=='function')return Promise.resolve('no');if(ask)window.yqRemDirty=true;return yqRemSet('mf',mfRemList(),ask).then(r=>{window.yqRemDirty=false;return r})}
+const ntfMsg=r=>r==='ok'||r==='same'?'':r==='tick'?'انحفظ. باقي خطوة وحدة بكود قوقل (setupAll)':r==='old'?'انحفظ. يشتغل بعد ما تنشر كود قوقل الجديد':r==='denied'?'الإشعارات مقفلة بالمتصفح، افتحها من الإعدادات':r==='no'?'جهازك ما يدعم الإشعارات. على الآيفون أضف التطبيق للشاشة الرئيسية':r==='off'?'':'ما قدرت أشغّل التنبيه، جرّب مرة ثانية';
+const BELL='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+const bellBtn=(attr,on,lbl)=>`<button type="button" class="mbell${on?' on':''}" ${attr} aria-label="${lbl}">${BELL}</button>`;
+const RMT=[[480,'8:00 ص'],[720,'12:00 م'],[960,'4:00 م'],[1260,'9:00 م']];
+function openBell(kind,id){const it=kind==='h'?L.habits[id]:L.tasks[id];if(!it)return;const cur=it.rm,nm=kind==='h'?it.name:it.t,hh=cur!=null?pad2(Math.floor(cur/60))+':'+pad2(cur%60):'';
+ $('sbox').innerHTML=`<h3>ذكّرني بـ «${esc(nm)}»</h3><p class="note">${kind==='h'?'بأيام العادة':'يوم موعدها'+(it.due?' ('+rel(it.due)+')':'')}</p>
+ <div class="opts" style="margin-top:10px">${RMT.map(([m,l])=>`<button type="button" data-rmv="${m}" class="${cur===m?'on':''}">${l}</button>`).join('')}</div>
+ <div class="f" style="margin-top:10px"><label>وقت ثاني</label><input type="time" id="rm-t" class="qin" style="width:auto" value="${hh}"></div>
+ <div class="acts">${cur!=null?'<button class="sbtn" type="button" data-rmv="-1">بدون تذكير</button>':''}<button class="sbtn ok" type="button" data-rmok="1">حفظ</button></div>`;
+ $('sbox').dataset.rk=kind+'|'+id;$('sheet').classList.remove('hidden')}
+function openNtf(){const N=NTF(),p=N.p||{},n=N.n||{},W=p.w||PR.map(x=>x[0]);
+ $('sbox').innerHTML=`<h3>التنبيهات</h3>
+ <div class="ntg"><b>نبهني للصلاة</b><button type="button" class="msw${p.on?' on':''}" data-ntp="on" role="switch" aria-checked="${!!p.on}" aria-label="نبهني للصلاة"></button></div>
+ ${p.on?`<div class="opts">${PR.map(([k,nm])=>`<button type="button" data-ntw="${k}" class="${W.includes(k)?'on':''}">${nm}</button>`).join('')}</div>
+ <div class="opts" style="margin-top:8px"><button type="button" data-ntpre="0" class="${!p.pre?'on':''}">وقت الأذان</button><button type="button" data-ntpre="10" class="${p.pre==10?'on':''}">قبل الأذان بـ 10 دقايق</button></div>`:''}
+ <div class="ntg" style="margin-top:14px"><b>تذكير آخر اليوم<small>واحد بس، يذكرك بمهامك وعاداتك</small></b><button type="button" class="msw${n.on?' on':''}" data-ntn="on" role="switch" aria-checked="${!!n.on}" aria-label="تذكير آخر اليوم"></button></div>
+ ${n.on?`<div class="opts">${[1260,1290,1320,1350].map(m=>`<button type="button" data-ntnh="${m}" class="${(n.hm||1290)===m?'on':''}">${fmt(m)}</button>`).join('')}</div>`:''}
+ <p class="note" style="margin-top:12px">على الآيفون التنبيهات تشتغل بس لو التطبيق مضاف للشاشة الرئيسية.</p>
+ <div class="acts"><button class="sbtn ok" type="button" data-close>تم</button></div>`;$('sheet').classList.remove('hidden')}
 const dow=k=>new Date(k+'T12:00').getDay();
 const HI=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const APPC={luqma:'#3F5A2A',qirsh:'#7A5310',mufakkira:'#7A2420'};

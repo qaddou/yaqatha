@@ -1657,7 +1657,7 @@ const SPORTS={football:['كورة',8,90,7,'كوره|كورة|قدم|فوتبول
 const spW=()=>{try{return lastWeight(key(new Date())+'~')||75}catch(e){return 75}};
 const SPMET={football:[5,7,10],padel:[4.5,6,7.3],walk:[3,3.8,5],run:[6,7.5,10],swim:[5,6,9.5],bike:[4,6.8,10],gym:[3,3.5,6],tennis:[5,7.3,8],basket:[4.5,6.5,8],volley:[3,4,6],other:[4,5,7]};
 const SPIN=['خفيف','متوسط','شديد'];
-const spKpm=(t,i)=>Math.max(0,(SPMET[t]||SPMET.other)[i==null?1:i]-1)*spW()*3.5/200;
+const spKpm=t=>Math.max(0,(SPMET[t]||SPMET.other)[1]-1)*spW()*3.5/200;
 function sportMin(r){return (r.sport||[]).reduce((a,x)=>a+x.m,0)}
 function sportBurn(r){return (r.sport||[]).reduce((a,x)=>a+spKpm(x.t,x.i)*x.m,0)}
 function liftMin(r){const n=Object.values(r.lift||{}).reduce((a,s)=>a+(s||[]).filter(z=>z&&z[2]).length,0);return n?n*2.5:(r.workout?45:0)}
@@ -2044,11 +2044,11 @@ function renderToday(){
  const w=workoutOf(cur);$('wchip').textContent=w?'تمرين '+w:'راحة + مشي';$('wchip').className='chip'+(w?' go':'');
  if(typeof trRender==='function')trRender(r);
  {const e=$('spcard');if(e){const sp=r.sport||[];const QK=['football','padel','walk','run','gym'];
-  e.innerHTML=`<h2>رياضتك اليوم${sp.length?` <span class="chip">${fmt(sportBurn(r))} سعرة</span>`:''}</h2>`+sp.map((x,i)=>`<div class="sprow"><span><b>${(SPORTS[x.t]||SPORTS.other)[0]}</b><small>${x.m} دقيقة · ${fmt(spKpm(x.t,x.i)*x.m)} سعرة</small></span><button type="button" class="spi" data-spi="${i}" aria-label="الشدة">${SPIN[x.i==null?1:x.i]}</button><button type="button" data-spm="${i}:-15" aria-label="أقل">−</button><button type="button" data-spm="${i}:15" aria-label="أكثر">+</button><button type="button" data-spdel="${i}" aria-label="حذف">✕</button></div>`).join('')+
+  e.innerHTML=`<h2>رياضتك اليوم${sp.length?` <span class="chip">${fmt(sportBurn(r))} سعرة</span>`:''}</h2>`+sp.map((x,i)=>`<div class="sprow"><span><b>${(SPORTS[x.t]||SPORTS.other)[0]}</b><small>${x.m} دقيقة · ${fmt(spKpm(x.t,x.i)*x.m)} سعرة</small></span><button type="button" data-spm="${i}:-15" aria-label="أقل">−</button><button type="button" data-spm="${i}:15" aria-label="أكثر">+</button><button type="button" data-spdel="${i}" aria-label="حذف">✕</button></div>`).join('')+
   `<div class="spadd" hidden>${QK.map(k=>`<button type="button" data-spadd="${k}">+ ${SPORTS[k][0]}</button>`).join('')}<button type="button" id="spmore">+ أخرى</button></div>`;e.hidden=!sp.length}}
  {const sp=r.sport||[];const burn=sportBurn(r);
   $('sportbox').innerHTML=
-  (sp.length?`<div class="ilist">${sp.map((x,i)=>`<div class="irow"><span class="n">${SPORTS[x.t][0]} · ${x.m} دقيقة<br><span class="kc">حوالي ${fmt(spKpm(x.t,x.i)*x.m)} سعرة</span></span><span class="q"><button type="button" class="spi" data-spi="${i}" aria-label="الشدة" style="width:auto;padding:0 10px">${SPIN[x.i==null?1:x.i]}</button><button type="button" data-spm="${i}:-15" aria-label="أقل">−</button><button type="button" data-spm="${i}:15" aria-label="أكثر">+</button><button type="button" class="x" data-spdel="${i}" aria-label="حذف">×</button></span></div>`).join('')}</div>`:'')+
+  (sp.length?`<div class="ilist">${sp.map((x,i)=>`<div class="irow"><span class="n">${SPORTS[x.t][0]} · ${x.m} دقيقة<br><span class="kc">حوالي ${fmt(spKpm(x.t,x.i)*x.m)} سعرة</span></span><span class="q"><button type="button" data-spm="${i}:-15" aria-label="أقل">−</button><button type="button" data-spm="${i}:15" aria-label="أكثر">+</button><button type="button" class="x" data-spdel="${i}" aria-label="حذف">×</button></span></div>`).join('')}</div>`:'')+
   `<div class="spadd">${['football','padel','walk','run','swim'].map(k=>`<button type="button" data-spadd="${k}">+ ${SPORTS[k][0]}</button>`).join('')}<button type="button" id="spmore">+ أخرى</button></div>`}
  {const sp=r.slp;$('slcard').innerHTML=sp||r.sleep!=null?`<div class="slmini"><span aria-hidden="true">${SLI.s}</span><b>نمت ${sp?slDurTxt(((sp.w-sp.s)%1440+1440)%1440+(sp.nap?30:0)):r.sleep+' ساعات'}</b><button type="button" data-slopen="${k}">عدّل</button></div>`:`<div class="slmini no"><span aria-hidden="true">${SLI.s}</span><b>ما سجلت نومك</b><button type="button" data-slopen="${k}">سجّل</button></div>`;const sl=sleepOf(k,r),au=r.sleep==null;$('slv').textContent=(sl==null?'—':sl)+' ساعات';$('slnote').textContent='الهدف 7 ساعات';
   $('slchips').innerHTML=[5,5.5,6,6.5,7,7.5,8,9].map(v=>`<button type="button" data-slset="${v}" class="${sl===v?'on':''}">${v}</button>`).join('')}

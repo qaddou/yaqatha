@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261216194008"><title>يَقَظة</title>
+<meta name="build" content="20261217125159"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -828,6 +828,10 @@ a.tileapp{text-decoration:none;color:inherit}
 .mpr.p0{background:var(--soft);color:var(--muted)}.mpr.p1{background:#F5E3E1;color:#7A2420}.mpr.p2{background:#7A2420;color:#FFFFFF}
 :root[data-mode="night"] .mpr.p1{background:#3A2428;color:#F3ECE0}:root[data-mode="night"] .mpr.p2{background:var(--gold);color:var(--goldink)}
 .mpr.p3{background:#C98A1B;color:#fff}:root[data-mode="night"] .mpr.p3{background:#8A5E12;color:#FFF3D6}
+.htile.hday2{min-height:0;border-radius:20px;padding:14px 16px;gap:10px}.hdt{font-family:'Reem Kufi',sans-serif;font-size:19px;color:#3D5A2A}
+.hrgs{display:flex;gap:4px}.hrg{flex:1;display:grid;justify-items:center;gap:4px;position:relative}.hrg svg{width:96px;height:96px;grid-area:1/1}.hrv{grid-area:1/1;align-self:center;display:flex;flex-direction:column;align-items:center;line-height:1.15}.hrv b{font-size:18px;font-weight:800}.hrv small{font-size:10.5px;opacity:.65}.hrl{font-size:13.5px}
+.hchs{display:flex;gap:8px}.hch{flex:1;background:var(--hch,#F7F1E6);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:500}
+[data-mode="night"] .hch{--hch:rgba(255,255,255,.06)}[data-mode="night"] .hrg{--hrg0:rgba(255,255,255,.1)}[data-mode="night"] .hdt{color:#9BBF7E}
 :root{--bg:#F3ECE0;--surface:#FFFFFF;--ink:#1E1B2E;--muted:#5C5668;--line:#E6DCCB;--soft:#F7F1E6;--gold:#D9A441;--goldink:#1E1B2E;--sadu:#A8322D;--app:#1E1B2E;--appt:#1E1B2E;--accent:var(--appt);--brand:var(--appt);--good:#3F5A2A;--bad:#A8322D;--warn:#8A6015;--ckbg:var(--app);--ckfg:#FFFFFF;--mint:#D9A441;color-scheme:light}
 body.a-luqma{--app:#3F5A2A;--appt:#3F5A2A}body.a-qirsh{--app:#7A5310;--appt:#7A5310}body.a-mufakkira{--app:#7A2420;--appt:#7A2420}body.a-home{--app:#1E1B2E;--appt:#1E1B2E}
 :root[data-mode="night"]{--bg:#15131F;--surface:#211E2E;--ink:#F3ECE0;--muted:#B9B2C4;--line:#353049;--soft:#2A2639;--good:#A9C98A;--bad:#F08C84;--warn:#E8C27A;--ckfg:#FFFFFF;color-scheme:dark}
@@ -965,7 +969,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261216194008';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261217125159';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1404,6 +1408,17 @@ function wideLq(){const c=APPC.luqma,D=hDay(),s=lqOn(D),yh=(load('yq-lqh',{})||{
  const col=(v,of,u,pct,cl,rest)=>`<div class="hlc"><span class="hv"><b>${v}</b><small>/ ${of} ${u}</small></span>${bar(pct,cl)}<span class="hl2">${rest}</span></div>`;
  const k=s?s.k:0,tk=s?s.tk:0,p=s?s.p:0,tp=s?s.tp:0;
  return `<a class="htile hwide" data-go="luqma"><span class="hn"><b style="color:${c}">لُقمة</b>${yh?`<small>أمس ${N(yh.k)}</small>`:''}</span>${s?`<div class="hcols">${col(N(k),N(tk),'سعرة',k/tk*100,c,k<=tk?'باقي '+N(tk-k):'زدت '+N(k-tk))}${tp?col(p,tp,'جم بروتين',p/tp*100,'var(--gold)',p>=tp?'كملت البروتين':'باقي '+(tp-p)+' جم'):''}</div>`:`<span class="hl2">${D===TODAY()?'ما سجلت أكل اليوم. خطتك جاهزة':'ما فيه أكل مسجل '+dayName(D)}</span>`}</a>`}
+function ring(v,of,lbl,sub,col){const r=41,C=2*Math.PI*r,p=of?Math.max(0,Math.min(1,v/of)):0;return `<div class="hrg"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--hrg0,#EFE7D8)" stroke-width="9"/>${p>0?`<circle cx="48" cy="48" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 48 48)"/>`:''}</svg><span class="hrv"><b>${v.toLocaleString('en-US')}</b><small>${sub}</small></span><b class="hrl">${lbl}</b></div>`}
+const DTN={train:'🏋️ تمرين حديد',walk:'🚶 اليوم مشي',sport:'⚽ اليوم كورة',rest:'😌 اليوم راحة'};
+function dayCard(){const D=hDay(),s=lqOn(D),N=v=>Number(v||0).toLocaleString('en-US');
+ if(!s)return `<a class="htile hday2" data-go="luqma"><span class="hn"><b class="hdt">يومك</b></span><span class="hl2">${D===TODAY()?'ما سجلت أكل اليوم. خطتك جاهزة':'ما فيه أكل مسجل '+dayName(D)}</span></a>`;
+ const kid=Array.isArray(s.km),left=s.tk-s.k;
+ const r1=kid?ring(s.km[0],s.km[1],'وجباتك','من '+s.km[1],'#D9A441'):ring(s.k,s.tk,'السعرات','من '+N(s.tk),'#D9A441');
+ const nx=D===TODAY()&&s.next?`<span class="hch">🍽️ ${esc(s.next.n)} ${s.next.at?'الجاي '+fmt(s.next.at):''}</span>`:'',dt=D===TODAY()&&s.dt&&DTN[s.dt]?`<span class="hch">${DTN[s.dt]}</span>`:'';
+ return `<a class="htile hday2" data-go="luqma"><span class="hn"><b class="hdt">يومك</b>${kid?'':`<small>${left>=0?'باقي '+N(left)+' سعرة':'زدت '+N(-left)+' سعرة'}</small>`}</span>
+ <div class="hrgs">${r1}${s.tp?ring(s.p||0,s.tp,'البروتين','من '+s.tp+' جم','#3D5A2A'):''}${s.sg?ring(s.st||0,s.sg,'الخطوات','من '+N(s.sg),'#A8322D'):''}</div>${nx||dt?`<div class="hchs">${nx}${dt}</div>`:''}</a>`}
+function rowM(){const k=hDay(),hs=Object.values(L.habits||{}).filter(h=>habDueOn(h,k));if(!hs.length)return '';const dn=hs.filter(h=>habDone(h,k)).length;
+ return `<a class="htile hrowq" data-go="mufakkira"><span class="hn"><b style="color:${APPC.mufakkira}">مُفكّرة</b><small>عاداتك ${k===TODAY()?'اليوم':dayName(k)}</small></span><span class="hv"><b>${dn}</b><small>من ${hs.length}${dn===hs.length?' ✓':''}</small></span></a>`}
 function rowQ(){const c=APPC.qirsh,D=hDay(),Y=addDays(D,-1),sum=Object.values(L.tx||{}).filter(x=>x.date===D&&x.type==='out').reduce((a,x)=>a+x.h,0),ys=Object.values(L.tx||{}).filter(x=>x.date===Y&&x.type==='out').reduce((a,x)=>a+x.h,0);
  return `<a class="htile hrowq" data-go="qirsh"><span class="hn"><b style="color:${c}">قِرش</b><small>أمس ${MN(ys)}</small></span><span class="hv"><b>${MN(sum)}</b><small>ر.س صرفتها ${D===TODAY()?'اليوم':dayName(D)}</small></span></a>`}
 function nudges(){const s=lqSum(),out=[];if(hDay()!==TODAY())return '';
@@ -1428,7 +1443,7 @@ function homeHeader(){const h=new Date().getHours(),np=nextPrayer(),k=hDay(),T=T
   {l:'المهام',v:dn,u:'/ '+(dn+left),p:dn+left?dn/(dn+left):0,s:left?'باقي '+left+(left===1?' مهمة':' مهام'):dn?'خلصتها ✓':'ما عليك مهام'}])}
 function viewHome(){homeHeader();
  const on=tilesOn(),rest=on.filter(x=>x!=='lq'&&x!=='spend');
- return `<div class="hlite"><section class="hpray" aria-label="صلاتك">${prayRow(hDay())}</section>${nudges()}${on.includes('lq')?wideLq():''}${on.includes('spend')?rowQ():''}</div>
+ return `<div class="hlite"><section class="hpray" aria-label="صلاتك">${prayRow(hDay())}</section>${nudges()}${on.includes('lq')?dayCard():''}${on.includes('spend')?rowQ():''}${on.includes('habits')?'':rowM()}</div>
  ${rest.length?`<div class="htiles">${rest.map(tileHtml).join('')}</div>`:''}
  <button class="hedit" type="button" data-tiles="1">${HI('M4 20h4L19 9l-4-4L4 16zM14 6l4 4')}غيّر المربعات</button>`}
 function tilesSheet(){const on=tilesOn();$('sbox').innerHTML=`<h3>اختر مربعاتك</h3><p class="empty">لُقمة وقِرش تكفي، والباقي لو تبيه (4 بالكثير)</p>

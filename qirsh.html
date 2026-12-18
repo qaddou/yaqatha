@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261218020912"><title>قِرش</title>
+<meta name="build" content="20261218041405"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -87,14 +87,15 @@ window.MC_ON=1;
 var pad=function(n){return (n<10?'0':'')+n},key=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},
  fromKey=function(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2])},addDays=function(k,n){var d=fromKey(k);d.setDate(d.getDate()+n);return key(d)},
  dow=function(k){return fromKey(k).getDay()},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var T=key(new Date()),Y=addDays(T,-1);
+var dayNow=function(){return key(new Date(Date.now()-4*3600e3))};
+var T=dayNow(),Y=addDays(T,-1);
 function api(fn){var a=[].slice.call(arguments,1);return fetch(YQ_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a}),keepalive:true}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
-function when(){var h=new Date().getHours(),t=localStorage.getItem('mc-test');if(navigator.webdriver&&!t)return false;if(t)return true;return h>=4&&h<14}
+function when(){var t=localStorage.getItem('mc-test');if(navigator.webdriver&&!t)return false;if(t)return true;return true}
 function later(){var x=Q(NS+'mc-later')||{};return x.k===T?x.n:0}
 function fmt(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60,ap=h<12?'ص':'م';h=h%12||12;return h+':'+pad(mi)+' '+ap}
 function durTxt(d){var h=Math.floor(d/60),m=d%60;return h+' س'+(m?' '+m+' د':'')}
 var ST=null;
-async function go(){T=key(new Date());Y=addDays(T,-1);if(!when()||localStorage.getItem(NS+'mc-day')===T||later()>=2||document.getElementById('mc'))return;
+async function go(){T=dayNow();Y=addDays(T,-1);if(!when()||localStorage.getItem(NS+'mc-day')===T||later()>=2||document.getElementById('mc'))return;
  var a,b;try{var r=await Promise.all([api('apiGet',SY.pin),KID||!canM?Promise.resolve({ok:true,rows:[]}):api('apiLifeGet',SY.pin,'mufakkira')]);a=r[0];b=r[1];if(b&&!b.ok&&b.error==='perm')b={ok:true,rows:[]}}catch(e){return}
  if(!a||!a.ok||!b||!b.ok)return;
  var day={},yday={},hist=[];(a.rows||[]).forEach(function(r){if(r.d===P+Y){try{yday=JSON.parse(r.j)}catch(e){}}if(r.d===P+T){try{day=JSON.parse(r.j)}catch(e){}}else if(RX.test(r.d)&&r.d>P+addDays(T,-15)){try{var j=JSON.parse(r.j);if(j.slp)hist.push(j.slp)}catch(e){}}});
@@ -1086,7 +1087,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261218020912';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261218041405';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}

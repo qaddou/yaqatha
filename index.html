@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261218124119"><title>يَقَظة</title>
+<meta name="build" content="20261220171501"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -292,7 +292,9 @@ function avPh(S){var p=(S||SETg()).prof||{};return typeof p.ph==='string'&&/^dat
 window.pfPhoto=avPh;
 function avIn(S){var ph=avPh(S);return ph?'<img class="avim" src="'+ph+'" alt="">':esc(ini(S))}
 function pickPh(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(){var f=i.files&&i.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=192;var x=c.getContext('2d');x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(u);var S=SETg();S.prof=S.prof||{};S.prof.ph=c.toDataURL('image/jpeg',0.82);OPEN=null;save(S);render()};im.onerror=function(){URL.revokeObjectURL(u)};im.src=u};i.click()}
-function paint(){var t=ini(),ph=avPh();['acct','kacctb'].forEach(function(id){var b=document.getElementById(id);if(b){b.textContent=ph?'':t;b.classList.toggle('hasph',!!ph);b.style.backgroundImage=ph?'url('+ph+')':'';b.setAttribute('aria-label','ملفي وحسابك')}})}
+function paint(){var t=ini(),ph=avPh(),hh=new Date().getHours(),nm=String(((SETg().prof)||{}).nm||'').trim().split(/\s+/)[0];
+ document.querySelectorAll('.yhg').forEach(function(e){e.textContent=hh>=4&&hh<12?'صباح الخير':'مساء الخير'});document.querySelectorAll('.yhn').forEach(function(e){if(!e.getAttribute('data-t'))e.setAttribute('data-t',e.textContent);e.textContent=nm||e.getAttribute('data-t')});
+['acct','kacctb'].forEach(function(id){var b=document.getElementById(id);if(b){b.textContent=ph?'':t;b.classList.toggle('hasph',!!ph);b.style.backgroundImage=ph?'url('+ph+')':'';b.setAttribute('aria-label','ملفي وحسابك')}})}
 function idColor(){var h=document.querySelector('header');if(h){var b=getComputedStyle(h,'::before').backgroundColor;if(b&&b!=='rgba(0, 0, 0, 0)'&&b!=='transparent')return b;var c=getComputedStyle(h).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c}var v=getComputedStyle(document.documentElement).getPropertyValue('--appt').trim();return v||'#1E1B2E'}
 function pat(id,w,h,inner){return '<svg class="pst" width="100%" height="'+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="'+id+'" width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse">'+inner+'</pattern></defs><rect width="100%" height="'+h+'" fill="url(#'+id+')"/></svg>'}
 var PATS=[
@@ -957,8 +959,46 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 .yqchip{display:inline-block;background:#E0675E;color:#FFFFFF;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:1}
 .yqchip .qsal{padding:0;background:none;color:inherit;font-size:inherit}
 .yqchip:has(.qsal){background:#FFE3A5;color:#5a3d00}
+
+
+.yh-row>svg:first-of-type,header .top svg[viewBox="0 0 64 64"]{display:none}
+.yh-row .yav{order:-2}
+.yh-row h1{order:-1}
+.yh-row h1,header .top h1{display:flex;flex-direction:column;justify-content:center;line-height:1.15;margin:0;font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif!important;color:#FFFFFF}
+.yhg{font-size:12.5px;font-weight:500;opacity:.78}.yhg:empty{display:none}
+.yhn{font-size:21px;font-weight:800}
+header .top{display:flex!important;align-items:center;gap:8px}
+header .top>div{display:contents!important}
+header .top .kacb{order:-2}
+header .top h1{order:-1;margin-inline-end:auto!important}
+.yh-row .yav,header .top button.kacb{width:44px!important;height:44px!important;min-width:44px!important;border-radius:14px!important;border:0!important;background:linear-gradient(145deg,#F7DB95,#C88B26)!important;color:#3A2706!important;font-weight:800;font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -10px rgba(0,0,0,.8)!important;margin:0!important}
+.yh-row .yav.hasph,header .top button.kacb.hasph{background-size:cover!important;background-position:center!important;color:transparent!important}
+.yh .yic,.yh .yh-row .mode,header .top a.mode,header .top button.mode{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;border-radius:13px!important;border:0!important;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px -8px rgba(0,0,0,.6)!important;color:#FFFFFF!important;display:grid!important;place-items:center!important}
+.yh .yic svg,header .top .mode svg{width:20px;height:20px}
+.ystr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px -14px 12px;padding:2px 14px 4px;-webkit-overflow-scrolling:touch}
+.ystr::-webkit-scrollbar{display:none}
+.ystr .yd{flex:0 0 46px;border:0!important;background:none!important;color:rgba(255,255,255,.85)!important;font:inherit;font-size:11.5px;padding:7px 0!important;border-radius:13px!important;display:flex!important;flex-direction:column;align-items:center;gap:1px;cursor:pointer;width:auto!important;height:auto!important;min-height:0!important;box-shadow:none!important;white-space:nowrap}
+.ystr .yd b{font-size:17px;font-weight:700;color:#FFFFFF;font-variant-numeric:tabular-nums;line-height:1.2}
+.ystr .yd i{width:14px;height:3px;border-radius:2px;margin-top:3px;background:transparent}
+.ystr .yd i.m{background:rgba(255,255,255,.55)}
+.ystr .yd.on{background:#F6EEDC!important;color:#2E2A1F!important;box-shadow:0 8px 16px -10px rgba(0,0,0,.7)!important}
+.ystr .yd.on b{color:#1E1B2E}.ystr .yd.on i{background:#C68A24}
+.ystr .yd.fu{opacity:.6}
+.ystr .ym{flex:0 0 auto;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.12)!important;color:#FFFFFF!important;font:inherit;font-size:14px;font-weight:600;padding:9px 16px!important;cursor:pointer;width:auto!important;height:auto!important;white-space:nowrap}
+.ystr .ym.on{background:#F6EEDC!important;color:#3A2706!important}
+header .daybar{display:block!important;margin:0!important}
+html[data-mode="night"] .ystr .yd{background:none!important;color:#BDBDBD!important}
+html[data-mode="night"] .ystr .yd b{color:#ECECEC}
+html[data-mode="night"] .ystr .yd.on{background:#E2B866!important;color:#1E1B2E!important}html[data-mode="night"] .ystr .yd.on b{color:#1E1B2E}
+html[data-mode="night"] .ystr .ym{background:#2A2A2A!important}html[data-mode="night"] .ystr .ym.on{background:#E2B866!important;color:#1E1B2E!important}
+html[data-mode="night"] .yh .yic,html[data-mode="night"] header .top .mode{background:#2A2A2A!important;box-shadow:none!important}
+html[data-mode="night"] .yh-row h1,html[data-mode="night"] header .top h1{color:#ECECEC!important}
+.yh-row h1,header .top h1{height:auto!important;min-height:0!important;line-height:1.15!important;padding:0!important}
+.yhg,.yhn{display:block;line-height:1.2}
+.yhn{font-family:'Reem Kufi','IBM Plex Sans Arabic',sans-serif}
+.yhg{margin-bottom:3px}
 </style></head><body class="a-home">
-<header class="yh"><div class="yh-in"><div class="yh-row"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1>يَقَظة</h1><span class="sub"></span><button class="yic" id="mode" type="button" aria-label="الوضع المسائي"></button><button class="yav" id="acct" type="button" aria-label="حسابك"></button></div><div class="yh-x" id="hx"></div>
+<header class="yh"><div class="yh-in"><div class="yh-row"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L58 32 L32 58 L6 32 Z" fill="#A8322D"/><path d="M32 19 L45 32 L32 45 L19 32 Z" fill="#D9A441"/><rect x="28" y="28" width="8" height="8" fill="#F3ECE0"/></svg><h1><small class="yhg"></small><span class="yhn">يَقَظة</span></h1><span class="sub"></span><button class="yic" id="mode" type="button" aria-label="الوضع المسائي"></button><button class="yav" id="acct" type="button" aria-label="حسابك"></button></div><div class="yh-x" id="hx"></div>
 <nav class="ytabs" id="nav" aria-label="أقسام يَقَظة"></nav></div></header><svg class="ystrip" width="100%" height="8" aria-hidden="true"><defs><pattern id="ys" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L4 0 L8 8 Z" fill="#A8322D"/><path d="M8 8 L12 0 L16 8 Z" fill="#D9A441"/></pattern></defs><rect width="100%" height="8" fill="url(#ys)"/></svg>
 <div class="app">
 <span id="sync"></span>
@@ -970,7 +1010,7 @@ html[data-mode="night"] .lqsep{background:#2F2F2F!important}
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261218124119';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261220171501';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1008,8 +1048,16 @@ function streak(h){const ok=k=>(h.log[k]||0)>=(h.x||1);if(h.t){let n=0,ws=addDay
 const hm=m=>m>=60?Math.floor(m/60)+' س'+(m%60?' '+m%60+' د':''):m+' د';
 const dshort=k=>{const d=new Date(k+'T12:00');return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]};
 function dayName(k){const t=TODAY();if(k===t)return 'اليوم';if(k===addDays(t,-1))return 'أمس';if(k===addDays(t,1))return 'بكرة';const d=new Date(k+'T12:00');return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]}
-function dayBar(k,a){return `<div class="ydays"><button type="button" data-${a}="-1" aria-label="اليوم اللي قبل"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${dayName(k)}</b><button type="button" data-${a}="1" aria-label="اليوم اللي بعد"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`}
-function monthBar(p,a){const d=new Date(p+'-15T12:00'),now=new Date(),cur=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();return `<div class="ydays"><button type="button" data-${a}="-1" aria-label="الشهر اللي قبل"><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>${cur?'هالشهر':MONTHS[d.getMonth()]+' '+d.getFullYear()}</b><button type="button" data-${a}="1" aria-label="الشهر اللي بعد"${cur?' disabled':''}><svg class="chv" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`}
+const YDSH=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+function yStrip(sel,a,fut,mark){const t=TODAY(),e0=addDays(t,fut||0),end=sel>e0?addDays(sel,2):e0;let k=addDays(end,-34);if(sel<addDays(k,3))k=addDays(sel,-3);const s0=new Date(sel+'T12:00');let h='';
+ while(k<=end){const d=new Date(k+'T12:00'),off=Math.round((d-s0)/864e5);h+=`<button type="button" class="yd${k===sel?' on':''}${k>t?' fu':''}" data-${a}="${off}" aria-label="${dayName(k)}" aria-pressed="${k===sel}">${k===t?'اليوم':d.getDate()===1?MONTHS[d.getMonth()]:YDSH[d.getDay()]}<b>${d.getDate()}</b><i${mark&&mark(k)?' class="m"':''}></i></button>`;k=addDays(k,1)}
+ return `<div class="ystr">${h}</div>`}
+function dayBar(k,a,mark){return yStrip(k,a,a==='md'?7:0,mark)}
+function monthBar(p,a){const now=new Date(),cm=now.getFullYear()*12+now.getMonth(),d=new Date(p+'-15T12:00'),pm=d.getFullYear()*12+d.getMonth();let h='';
+ for(let m=cm;m>=Math.min(pm,cm-11);m--){const y=Math.floor(m/12),mo=m%12;h+=`<button type="button" class="ym${m===pm?' on':''}" data-${a}="${m-pm}" aria-pressed="${m===pm}">${m===cm?'هالشهر':MONTHS[mo]+(y!==now.getFullYear()?' '+y:'')}</button>`}
+ return `<div class="ystr ymo">${h}</div>`}
+function yStrFix(){document.querySelectorAll('.ystr:not([data-c])').forEach(s=>{s.setAttribute('data-c','1');const o=s.querySelector('.on');if(!o)return;const r=o.getBoundingClientRect(),q=s.getBoundingClientRect();s.scrollLeft+=(r.left+r.width/2)-(q.left+q.width/2)})}
+new MutationObserver(()=>requestAnimationFrame(yStrFix)).observe(document.documentElement,{childList:true,subtree:true});
 function yqSum(cols){return `<div class="yqsum">${cols.map(x=>`<div><span>${x.l}${x.k&&x.s?`<small class="yqchip"><bdi>${x.s}</bdi></small>`:''}</span><b>${x.v}${x.u?`<small> ${x.u}</small>`:''}</b><i><em style="width:${Math.max(0,Math.min(100,(x.p||0)*100))}%${x.c?';background:'+x.c:''}"></em></i></div>`).join('<span class="lqsep"></span>')}</div>`}
 window.__gen=(window.__gen||0)+1;const GEN=window.__gen;window.__iv=window.__iv||[];window.__iv.forEach(clearInterval);window.__iv=[];
 const INGAS=typeof google!=='undefined'&&!!(google.script&&google.script.run);
@@ -1436,7 +1484,7 @@ function tileHtml(id){const T0=TILES[id],c=APPC[T0.app];let big='',unit='',extra
  else if(id==='tasks'){let n=0;try{n=dayPlan(TODAY()).placed.filter(p=>p.it.task&&!p.it.t.done).length}catch(e){}big=String(n);unit='مهام اليوم';line=n?'مرتبة على وقتك الفاضي':'ما عليك مهام اليوم';const yd=Object.values(L.tasks||{}).filter(t=>t.doneAt===Y).length;cmp=`<span class="hcmp">خلصت أمس ${yd}</span>`}
  return `<a class="htile" data-go="${T0.app}"><span class="hn" style="color:${c}">${T0.n}</span><span class="hv"><b>${big}</b><small>${unit}</small></span>${extra}<span class="hl">${line}</span>${cmp}</a>`}
 function homeHeader(){const h=new Date().getHours(),np=nextPrayer(),k=hDay(),T=TODAY(),pd=L.pray[k]||{};
- const t=document.querySelector('.yh h1');if(t)t.textContent=h<12?'صباح الخير':'مساء الخير';
+ const t=document.querySelector('.yh .yhg');if(t)t.textContent=h>=4&&h<12?'صباح الخير':'مساء الخير';
  const x=$('hx');if(!x)return;const n=prayDone(k);
  let dn=Object.values(L.tasks||{}).filter(t=>t.doneAt===k).length,left=0;try{if(k>=T)left=dayPlan(k).placed.filter(p=>p.it.task&&!p.it.t.done).length}catch(e){}
  x.innerHTML=dayBar(k,'hday')+yqSum([

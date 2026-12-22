@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261222080212"><title>قِرش</title>
+<meta name="build" content="20261222085157"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -1307,7 +1307,7 @@ html[data-mode="night"] .yh-row h1,html[data-mode="night"] header .top h1{color:
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261222080212';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20261222085157';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1598,7 +1598,7 @@ function finParse(text){const s=qn(text);if(!s)return null;
  if(type==='tr'&&r.inv){r.acc=L.set.defAcc&&L.set.defAcc!==r.to?L.set.defAcc:Object.keys(L.acc).find(id=>id!==r.to&&!L.acc[id].arch&&L.acc[id].kind!=='inv')||null}
  else if(type==='tr'){const tm=s.match(/\s(?:الي\s|الى\s|لحساب|للحساب|ل(?=\S))\s*(?:حساب\s*)?(.+)$/),fm=s.match(/\sمن\s+(?:حساب\s+)?(.+?)(?=\s(?:الي|الى|لحساب|ل\S)|$)/);
   r.to=tm?accFind(tm[1]):null;r.acc=fm?accFind(fm[1]):null;if(!r.acc)r.acc=L.set.defAcc&&L.set.defAcc!==r.to?L.set.defAcc:Object.keys(L.acc).find(id=>id!==r.to&&!L.acc[id].arch)||null}
- else{const fm=s.match(/(?:من|ب|في|على)\s*(?:حساب\s+)?([a-z0-9\u0600-\u06ff]+(?:\s+[a-z0-9]+)?)/g);let a=null;if(fm)for(const x of fm){a=accFind(x);if(a)break}r.acc=a||L.set.defAcc||'';r.accGuess=!a&&!!r.acc;
+ else{const fm=s.match(/(?:من|ب|في|على)\s*(?:حساب\s+)?([a-z0-9\u0600-\u06ff]+(?:\s+[a-z0-9]+)?)/g);let a=null;if(fm)for(const x of fm){a=accFind(x);if(a)break}const pa=type==='out'&&L.set.payAcc&&L.acc[L.set.payAcc]&&!L.acc[L.set.payAcc].arch?L.set.payAcc:'';r.acc=a||pa||L.set.defAcc||'';r.accGuess=!a&&!!r.acc;
   r.cat=catFind(text,type==='in'?'in':'out')||(type!=='in'&&window.yqIsFood&&yqIsFood(text)&&L.cat.c_rest?'c_rest':'')||('c_'+(type==='in'?'iother':'other'))}
  let d=' '+String(text)+' ';d=d.replace(/\s(\d[\d,٬.٫]*|[٠-٩][٠-٩,٬.٫]*)\s*(الف|ألف)?\s*(ريال|ر\.س|ر س|sar)?(?=\s)/i,' ').replace(/ريال|ر\.س|sar/gi,' ');
  d=d.replace(/^\s*(انا\s+|اليوم\s+|امس\s+|أمس\s+)?(دفعت|اشتريت|صرفت|حطيت|سددت|حولت|استلمت|جاني|نزل|وصلني|شريت)\s*/,' ');
@@ -1890,7 +1890,7 @@ function vMore(){const acc=Object.entries(L.acc).sort((a,b)=>(a[1].ord||0)-(b[1]
   ${tabs.map((k,i)=>{const t=QTABS.find(x=>x[0]===k);if(!t)return '';const fixed=k==='sum'||k==='more';return `<div class="li"><div class="t"><b>${t[1]} ${T(t[2],t[3])}</b></div><button type="button" class="sbtn" data-qtup="${i}" ${i?'':'disabled'}>▲</button><button type="button" class="sbtn" data-qtdn="${i}" ${i<tabs.length-1?'':'disabled'}>▼</button>${fixed?'':`<button type="button" class="sbtn${vis(k)?' ok':''}" data-qtoff="${k}">${vis(k)?T('ظاهر','Shown'):T('مخفي','Hidden')}</button>`}</div>`}).join('')}`)}
  <details class="kcard kbak"><summary><span class="ktx"><b>${T('نسخة احتياطية','Backup')}</b></span><span class="kchev">${kic('chev',16)}</span></summary><div class="kbk"><button type="button" class="sbtn" data-qexp="json">${T('حفظ نسخة','Save a copy')}</button><button type="button" class="sbtn" data-qexp="csv">${T('ملف إكسل','Excel file')}</button><label class="sbtn">${T('استرجاع نسخة','Restore')}<input type="file" id="qimp" accept=".json,application/json" hidden></label></div></details>`}
 function mopen(kind,id,pre){MF={kind,id,pre:pre||{}};const s=$('sbox');const today=TODAY();let h='';
- if(kind==='out'||kind==='in'){const x=pre&&pre.__x?pre.__x:id?L.tx[id]:Object.assign({type:kind,h:0,cat:'',acc:L.set.defAcc&&L.acc[L.set.defAcc]&&!L.acc[L.set.defAcc].arch?L.set.defAcc:'',date:today,desc:'',note:'',paid:true},pre||{});MF.x=JSON.parse(JSON.stringify(x));delete MF.x.__x;kind=MF.x.type;MF.kind=kind;
+ if(kind==='out'||kind==='in'){const x=pre&&pre.__x?pre.__x:id?L.tx[id]:Object.assign({type:kind,h:0,cat:'',acc:kind==='out'&&L.set.payAcc&&L.acc[L.set.payAcc]&&!L.acc[L.set.payAcc].arch?L.set.payAcc:L.set.defAcc&&L.acc[L.set.defAcc]&&!L.acc[L.set.defAcc].arch?L.set.defAcc:'',date:today,desc:'',note:'',paid:true},pre||{});MF.x=JSON.parse(JSON.stringify(x));delete MF.x.__x;kind=MF.x.type;MF.kind=kind;
   const top=catOpts(kind),cur=MF.x.cat,par=L.cat[cur]&&L.cat[cur].parent?L.cat[cur].parent:cur;const subs=par?catOpts(kind,par):[];
   h=`${id?`<h3>${T('تعديل','Edit')} ${kind==='out'?T('مصروف','Expense'):T('دخل','Income')}</h3>`:`<div class="kswap">${[['out',T('مصروف','Expense')],['in',T('دخل','Income')],['tr',T('تحويل','Transfer')]].filter(t=>t[0]!=='tr'||Object.keys(L.acc).length>1).map(([k2,l])=>`<button type="button" data-qswap="${k2}" class="${k2===kind?'on':''}">${l}</button>`).join('')}</div>`}
   <div class="two"><div class="f"><label>${T('المبلغ (ر.س)','Amount (SAR)')}</label><input id="m-amt" class="big" inputmode="decimal" autocomplete="off" value="${x.h?x.h/100:''}"></div><div class="f"><label>${T('الوصف','Description')}</label><input id="m-desc" autocomplete="off" value="${esc(x.desc||'')}" placeholder="${kind==='out'?T('مثل: غداء، بنزين','e.g. lunch'):T('مثل: راتب نوفمبر','e.g. salary')}"></div></div>
@@ -1916,6 +1916,7 @@ function mopen(kind,id,pre){MF={kind,id,pre:pre||{}};const s=$('sbox');const tod
   <details class="qmore"${adv?' open':''}><summary>${T('خيارات أكثر','More options')}<small>${T('اللون، الافتراضي، داخل حساب، هدف','Color, default, pocket, goal')}</small></summary>
   <div class="f"><label>${T('اللون','Color')}</label><div class="opts" data-qpick="col"><button type="button" data-v="" class="${a.col?'':'on'}">${T('تلقائي','Auto')}</button>${cols.map(co=>`<button type="button" data-v="${co}" class="cdot sm${a.col===co?' on':''}" style="background:${co}" aria-label="${co}"></button>`).join('')}</div></div>
   <div class="f">${chipRow('def',[['0',T('مو افتراضي','Not default')],['1',T('⭐ ينزل فيه الراتب','⭐ Salary lands here')]],L.set.defAcc===id&&id?'1':'0')}</div>
+  <div class="f">${chipRow('pay',[['0',T('مو للدفع','Not for paying')],['1',T('أدفع منه عادةً','I usually pay from it')]],L.set.payAcc===id&&id?'1':'0')}</div>
   ${(()=>{const tops=Object.entries(L.acc).filter(([k,v])=>k!==id&&!v.parent&&!v.arch);return tops.length&&!(id&&accKids(id).length)?`<div class="f"><label>${T('داخل حساب؟','Inside an account?')}</label>${chipRow('parent',[['',T('لا','No')]].concat(tops.map(([k])=>[k,accName(k)])),a.parent||'')}</div>`:''})()}
   <div class="two"><div class="f"><label>${T('تحط فيها كل شهر','Monthly fill')}</label><input id="m-fill" inputmode="decimal" value="${a.fill?a.fill/100:''}" placeholder="—"></div><div class="f"><label>${T('هدف (المبلغ)','Goal amount')}</label><input id="m-goal" inputmode="decimal" value="${a.goal?a.goal/100:''}" placeholder="—"></div></div>
   <div class="f"><label>${T('متى تحتاج الهدف','Goal date')}</label><input type="date" id="m-gdate" value="${a.gdate||''}"></div>
@@ -1990,7 +1991,7 @@ function msave(){const k=MF.kind,x=MF.x,msg=t=>{$('m-msg').textContent=t};let id
  if(k==='acc'){x.name=mval('m-name');x.bank=mval('m-bank');if(!x.col)delete x.col;if(!x.name&&!x.bank)return msg(T('اكتب اسم الحساب أو البنك','Enter a name or bank'));if(!x.name)x.name=x.bank;if(!x.parent)delete x.parent;{const f=mval('m-fill')?toH(mval('m-fill')):0;if(f>0)x.fill=f;else delete x.fill;const g=mval('m-goal')?toH(mval('m-goal')):0;if(g>0){x.goal=g;x.gdate=mval('m-gdate')||''}else{delete x.goal;delete x.gdate}}
   const want=mval('m-amt')===''?0:toH(mval('m-amt'));if(isNaN(want))return msg(T('اكتب الرصيد صح','Enter a valid balance'));
   if(!id){id=uid();x.open=want;x.ord=Object.keys(L.acc).length}else{x.open=(x.open||0)+(want-accBal(id))}
-  L.acc[id]=x;if(MF.def==='1')L.set.defAcc=id;else if(MF.def==='0'&&L.set.defAcc===id)L.set.defAcc='';toast(T('انحفظ الحساب ✓','Account saved ✓'))}
+  L.acc[id]=x;if(MF.def==='1')L.set.defAcc=id;else if(MF.def==='0'&&L.set.defAcc===id)L.set.defAcc='';if(MF.pay==='1')L.set.payAcc=id;else if(MF.pay==='0'&&L.set.payAcc===id)L.set.payAcc='';toast(T('انحفظ الحساب ✓','Account saved ✓'))}
  if(k==='cat'){x.name=mval('m-name');x.icon=mval('m-icon')||x.icon;if(!x.name)return msg(T('اكتب الاسم','Enter a name'));if(LANG()==='en'&&x.en!==undefined)x.en=x.name;
   if(x.parent&&L.cat[x.parent]&&L.cat[x.parent].parent)x.parent=L.cat[x.parent].parent;
   if(!id){id='c'+uid();x.ord=Object.keys(L.cat).length}L.cat[id]=x;toast(T('انحفظ التصنيف ✓','Saved ✓'))}
@@ -2030,8 +2031,8 @@ function askDelete(kind){const id=MF.id;let txt='',opts='';
  const keep=MF;mopen('confirm',null,{html:`<h3>${T('متأكد؟','Are you sure?')}</h3><p>${txt}</p><div class="acts" style="flex-wrap:wrap">${opts}<button type="button" class="sbtn" data-qback="1">${T('رجوع','Back')}</button></div>`});MF.back=keep}
 function doDelete(what){const b=MF.back,id=b.id;
  if(what==='tx'){delete L.tx[id]}
- if(what==='acc'){delete L.acc[id];if(L.set.defAcc===id)L.set.defAcc=''}
- if(what==='acc-arch'){L.acc[id].arch=true;if(L.set.defAcc===id)L.set.defAcc=''}
+ if(what==='acc'){delete L.acc[id];if(L.set.defAcc===id)L.set.defAcc='';if(L.set.payAcc===id)L.set.payAcc=''}
+ if(what==='acc-arch'){L.acc[id].arch=true;if(L.set.defAcc===id)L.set.defAcc='';if(L.set.payAcc===id)L.set.payAcc=''}
  if(what==='cat'){const mv=$('m-move')?$('m-move').value:'';for(const x of Object.values(L.tx))if(x.cat===id)x.cat=mv||('c_'+(L.cat[id].kind==='in'?'iother':'other'));for(const c of Object.values(L.cat))if(c.parent===id)c.parent='';if(L.bud[id]){if(mv)L.bud[mv]=(L.bud[mv]||0)+L.bud[id];delete L.bud[id]}delete L.cat[id]}
  if(what==='cat-arch')L.cat[id].arch=true;
  if(what==='com'){delete L.com[id]}
@@ -2069,7 +2070,7 @@ document.addEventListener('click',e=>{if(typeof APP_ID==='undefined'||APP_ID!=='
   if(n==='icash'){MF.ic=d.v;return}
   if(n==='paid'){MF.x.paid=d.v==='1'?true:false;if(MF.x.paid)delete MF.x.paid;return}
   if(n==='rep'){MF.rep=d.v;return}
-  if(n==='def'||n==='hide'){MF[n]=d.v;if(n==='hide')MF.x.hide=d.v==='1';return}
+  if(n==='def'||n==='hide'||n==='pay'){MF[n]=d.v;if(n==='hide')MF.x.hide=d.v==='1';return}
   return}
  if(d.qopen){const [k,kind,par]=d.qopen.split(':');mopen(k,null,kind?{kind,par}:{});return}
  if(d.qbv){QBV=d.qbv;render();return}

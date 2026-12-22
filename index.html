@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261222080212"><title>يَقَظة</title>
+<meta name="build" content="20261222085157"><title>يَقَظة</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="يَقَظة"><meta name="application-name" content="يَقَظة"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -1190,7 +1190,7 @@ html[data-mode="night"] .yh-row h1,html[data-mode="night"] header .top h1{color:
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261222080212';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261222085157';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1481,7 +1481,7 @@ function finParse(text){const s=qn(text);if(!s)return null;
  if(type==='tr'&&r.inv){r.acc=L.set.defAcc&&L.set.defAcc!==r.to?L.set.defAcc:Object.keys(L.acc).find(id=>id!==r.to&&!L.acc[id].arch&&L.acc[id].kind!=='inv')||null}
  else if(type==='tr'){const tm=s.match(/\s(?:الي\s|الى\s|لحساب|للحساب|ل(?=\S))\s*(?:حساب\s*)?(.+)$/),fm=s.match(/\sمن\s+(?:حساب\s+)?(.+?)(?=\s(?:الي|الى|لحساب|ل\S)|$)/);
   r.to=tm?accFind(tm[1]):null;r.acc=fm?accFind(fm[1]):null;if(!r.acc)r.acc=L.set.defAcc&&L.set.defAcc!==r.to?L.set.defAcc:Object.keys(L.acc).find(id=>id!==r.to&&!L.acc[id].arch)||null}
- else{const fm=s.match(/(?:من|ب|في|على)\s*(?:حساب\s+)?([a-z0-9\u0600-\u06ff]+(?:\s+[a-z0-9]+)?)/g);let a=null;if(fm)for(const x of fm){a=accFind(x);if(a)break}r.acc=a||L.set.defAcc||'';r.accGuess=!a&&!!r.acc;
+ else{const fm=s.match(/(?:من|ب|في|على)\s*(?:حساب\s+)?([a-z0-9\u0600-\u06ff]+(?:\s+[a-z0-9]+)?)/g);let a=null;if(fm)for(const x of fm){a=accFind(x);if(a)break}const pa=type==='out'&&L.set.payAcc&&L.acc[L.set.payAcc]&&!L.acc[L.set.payAcc].arch?L.set.payAcc:'';r.acc=a||pa||L.set.defAcc||'';r.accGuess=!a&&!!r.acc;
   r.cat=catFind(text,type==='in'?'in':'out')||(type!=='in'&&window.yqIsFood&&yqIsFood(text)&&L.cat.c_rest?'c_rest':'')||('c_'+(type==='in'?'iother':'other'))}
  let d=' '+String(text)+' ';d=d.replace(/\s(\d[\d,٬.٫]*|[٠-٩][٠-٩,٬.٫]*)\s*(الف|ألف)?\s*(ريال|ر\.س|ر س|sar)?(?=\s)/i,' ').replace(/ريال|ر\.س|sar/gi,' ');
  d=d.replace(/^\s*(انا\s+|اليوم\s+|امس\s+|أمس\s+)?(دفعت|اشتريت|صرفت|حطيت|سددت|حولت|استلمت|جاني|نزل|وصلني|شريت)\s*/,' ');

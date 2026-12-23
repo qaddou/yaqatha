@@ -1,5 +1,5 @@
 
-const CACHE = 'yaqatha-v10', FONTS = 'yaqatha-fonts-v1';
+const CACHE = 'yaqatha-v11', FONTS = 'yaqatha-fonts-v1';
 const FILES = ['./', 'index.html', 'luqma.html', 'qirsh.html', 'mufakkira.html', 'manifest.json', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable.png?v=2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -47,10 +47,13 @@ self.addEventListener('push', e => {
     const c = await caches.open('yq-rem');
     try { const r = await c.match('/__rem'); if (r) { const j = await r.json(); kid = !!j.kid; list = j.rem || []; } } catch (x) {}
     try { const r = await c.match('/__shown'); if (r) shown = await r.json(); } catch (x) {}
+    let test = false;
+    try { const r = await c.match('/__test'); if (r) { const j = await r.json(); test = Date.now() - (j.t || 0) < 5 * 60000; await c.delete('/__test'); } } catch (x) {}
     const d = new Date(), m = d.getHours() * 60 + d.getMinutes(), day = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
     const due = list.filter(x => (!x.d || x.d === day) && m - x.hm >= -3 && m - x.hm <= 14 && !shown[day + '|' + x.hm + '|' + (x.t || x.n)]);
     const meal = x => !x.u || /luqma/.test(x.u);
     const items = due.slice(0, 3).map(x => ({ key: day + '|' + x.hm + '|' + (x.t || x.n), t: x.t || ('وقت ' + x.n), b: x.b || (kid ? 'سجّل أكلك بالبطل' : 'سجّل أكلك بلُقمة'), u: x.u || 'luqma.html', tag: meal(x) ? 'yq-meal' : 'yq-' + x.hm + '-' + (x.t || '').length }));
+    if (test) items.unshift({ t: 'وصل التنبيه من السيرفر', b: 'التنبيهات شغالة، وتذكيراتك بتوصلك بوقتها', u: './', tag: 'yq-test' });
     if (!items.length) items.push({ t: 'يَقَظة', b: 'عندك تنبيه', u: './', tag: 'yq-x' });
     for (const it of items) { await self.registration.showNotification(it.t, { body: it.b, icon: 'icon-192.png?v=2', badge: 'icon-192.png?v=2', tag: it.tag, renotify: true, data: { url: it.u }, dir: 'rtl', lang: 'ar' }); if (it.key) shown[it.key] = 1; }
     Object.keys(shown).forEach(k => { if (k.slice(0, 10) < day) delete shown[k]; });

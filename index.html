@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20261222235520"><title>يَقَظة</title>
+<meta name="build" content="20261223064549"><title>Yaqatha</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -1256,7 +1256,7 @@ html[data-mode="night"] .yh-row h1,html[data-mode="night"] header .top h1{color:
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261222235520';
+const APP_ID='nafas',APP_KEY='home',PFX='',BUILD='20261223064549';
 const TABS=null;
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1349,11 +1349,12 @@ function syncUI(st){if(!document.body)return;let b=document.getElementById('yqsy
   b=document.createElement('div');b.id='yqsync';b.setAttribute('aria-hidden','true');b.innerHTML='<i></i>';document.body.appendChild(b)}
  let p=document.getElementById('yqpend');if(!p){p=document.createElement('button');p.type='button';p.id='yqpend';p.hidden=true;p.setAttribute('aria-live','polite');p.addEventListener('click',()=>{syncUI('run');try{push()}catch(e){}try{pull()}catch(e){}});document.body.appendChild(p)}
  const i=b.firstChild;clearTimeout(yqT);
- if(st==='run'){b.className='on';i.style.transition='none';i.style.width='0';void i.offsetWidth;i.style.transition='width 2.5s cubic-bezier(.1,.7,.2,1)';i.style.width='85%'}
+ if(st==='run'){if(Date.now()-(window.yqMan||0)<3000){b.className='on';i.style.transition='none';i.style.width='0';void i.offsetWidth;i.style.transition='width 2.5s cubic-bezier(.1,.7,.2,1)';i.style.width='85%';yqT=setTimeout(()=>{b.className=''},15000)}}
  else if(st==='ok'){if(b.className==='on'){i.style.transition='width .3s ease';i.style.width='100%';yqT=setTimeout(()=>{b.className=''},650)}}
  else if(st==='wait')b.className='';
  const n=yqPendN();if(n&&(st==='wait'||!p.hidden)){p.hidden=false;p.textContent='📴 لسا ما ارتفع '+n+' · جرّب الحين'}else if(!n)p.hidden=true}
 addEventListener('load',()=>{if(!navigator.onLine&&yqPendN())syncUI('wait')});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#refresh,#s-now,#yqpend,[data-yqa="sync"],[data-pfa="sync"],[data-ka="sync"]'))window.yqMan=Date.now()},true);
 async function push(){if(!GAS||!isMain()||busy)return;if(!PEND.length){flushOthers();return}busy=true;syncUI('run');const ks=PEND.slice();
  const rows=ks.filter(k=>ITEMS[k]).map(k=>Object.assign({d:k,u:ITEMS[k].u,j:ITEMS[k].j},rowInfo(k,ITEMS[k].j)));
  try{const j=await gas('apiLifePost',{key:SYNC.pin,rows});

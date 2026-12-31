@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="20270101011327"><title>قِرش</title>
+<meta name="build" content="20270101014102"><title>قِرش</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Yaqatha"><meta name="application-name" content="Yaqatha"><meta name="theme-color" content="#1E1B2E"><link rel="icon" type="image/png" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2"><script>var YQ_API="https://script.google.com/macros/s/AKfycbzLSMMGjTQz0uuofimOuilKH-Gim6K_tj6mKF-lMoL3aY07Fiedj8-YXyRCVOhGXxa3OA/exec";if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});window.yqUpdAll=function(){return Promise.all(["./","index.html","luqma.html","qirsh.html","mufakkira.html"].map(function(p){return fetch(p,{cache:"no-store"}).catch(function(){})}))};window.__act=Date.now();["pointerdown","keydown"].forEach(function(e){addEventListener(e,function(){window.__act=Date.now()},true)});window.yqIdle=function(){return Date.now()-window.__act>20000};</script>
 <style id="yqsps">#yqsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:60px;box-sizing:border-box;overflow:hidden;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;transition:opacity .35s ease}
@@ -1256,7 +1256,8 @@ button.kstrip.knudge{width:100%;border:0;font:inherit;text-align:start;cursor:po
 .kadd{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .kadd.pri{flex:1;background:#D9A441;border-color:#D9A441;color:#1E1B2E}
 .kcatd .kcatbox{padding:0 13px 13px;display:flex;flex-direction:column}
-.kfill{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid #D9A441}.kfill .ktx{flex:1}
+.kfill{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border:1px solid #D9A441}.kfill .ktx{flex:1}
+.kfilld{flex-basis:100%;border-top:1px solid #EFE3C8;padding-top:8px}.kfilld summary{cursor:pointer;font-weight:700;color:#7A5310;list-style-position:inside}.kfilld .muted{font-weight:400;font-size:.9em}.kfr{display:flex;justify-content:space-between;align-items:center;padding:7px 2px;border-bottom:1px dashed #EFE3C8}.kfr:last-child{border-bottom:0}.kfr span{display:flex;align-items:center;gap:6px}
 .kfill .kgo{background:#D9A441;border-color:#D9A441;color:#1E1B2E;font-weight:700}
 
 .ksh-hero{text-align:center;padding:2px 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -1462,7 +1463,7 @@ html[data-mode="night"] .yh-row h1,html[data-mode="night"] header .top h1{color:
 <div class="toast" id="toast"></div>
 <script>
 {
-const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20270101011327';
+const APP_ID='qirsh',APP_KEY='qirsh',PFX='q:',BUILD='20270101014102';
 const TABS=[['sum','📊','الملخص'],['tx','🧾','الحركات'],['bud','🎯','الميزانية'],['acc','🏦','الحسابات']];
 const $=id=>document.getElementById(id);
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -1863,7 +1864,9 @@ function vSum(){const p=ym(QM),b=budget(p),k=TODAY(),dk=QD||k;
   ${own?`<div class="kal"><span>${kic('users',16)} ${own>0?T('لك عند الناس','Owed to you'):T('عليك للناس','You owe')}</span>${kA(own)}</div>`:''}
   ${t.inv?`<div class="kal"><span>${kic('chart',16)} ${T('الاستثمار','Investments')}</span>${kA(t.inv)}</div>`:''}</section>`}
 function fillAsk(){const d=+TODAY().slice(8),pd=+(L.set.payday||0);if(!pd||d<pd||L.set.filled===ym()||L.set.fillLater===TODAY()||!pockets().length)return '';
- return `<section class="kcard kfill"><span class="ktx"><b>${T('حوّلت للمحافظ؟','Moved money to wallets?')}</b><small>${MN(fillTotal())} ${T('ر.س لـ','SAR to')} ${pockets().length} ${T('محافظ','wallets')}</small></span><button type="button" class="kpay kgo" data-qfill="1">${T('حوّلت','Done')}</button><button type="button" class="kpay" data-qflater="1">${T('لاحقًا','Later')}</button></section>`}
+ const src=L.set.defAcc&&L.acc[L.set.defAcc]?L.set.defAcc:'',fl=pockets().filter(([id])=>id!==src);
+ return `<section class="kcard kfill"><span class="ktx"><b>${T('حوّلت للمحافظ؟','Moved money to wallets?')}</b><small>${MN(fl.reduce((a,[,x])=>a+x.fill,0))} ${T('ر.س لـ','SAR to')} ${fl.length} ${T('محافظ','wallets')}</small></span><button type="button" class="kpay kgo" data-qfill="1">${T('حوّلت','Done')}</button><button type="button" class="kpay" data-qflater="1">${T('لاحقًا','Later')}</button>
+ <details class="kfilld"><summary>${T('كم لكل محفظة؟','How much each?')}${src?` <span class="muted">${T('من','from')} ${esc(accName(src))}</span>`:''}</summary>${fl.map(([id,a])=>`<div class="kfr"><span>${adot(id)}${esc(a.name)}</span><b>${MN(a.fill)} ${T('ر.س','SAR')}</b></div>`).join('')}</details></section>`}
 function billsDue(){const me=addDays(TODAY(),30);return Object.values(L.com||{}).filter(c=>!c.arch&&c.on!==false&&c.due&&c.due<=me).reduce((a,c)=>a+c.h,0)}
 function billsNudge(){const d=+TODAY().slice(8),pd=+(L.set.payday||1),on=(d>=pd&&d<pd+5)||d<=5;if(!on)return '';const tot=billsDue();if(!tot)return '';
  return `<button type="button" class="kstrip knudge" data-qgob="bills"><div><b>${T('طلّع فلوس الفواتير','Set aside for bills')}</b><small>${T('المستحق عليك خلال شهر','due within a month')}</small></div>${kA(tot)}</button>`}
